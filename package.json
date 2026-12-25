@@ -1,0 +1,29 @@
+{
+  "name": "com.fomoxa.relay",
+  "version": "0.1.0",
+  "displayName": "Fomoxa Relay",
+  "description": "Rooms over the Fomoxa Relay cloud for games built on com.fomoxa.networking.",
+  "unity": "6000.5",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "fomoxa",
+    "relay",
+    "networking",
+    "multiplayer"
+  ],
+  "author": {
+    "name": "Fomoxa"
+  },
+  "samples": [
+    {
+      "displayName": "Room Screen",
+      "description": "A menu built with UI Toolkit: create a room, join by code, quick join, list the open rooms and explain errors. Drop its prefab into a scene that has a FomoxaRelayTransport.",
+      "path": "Samples~/RoomScreen"
+    }
+  ],
+  "dependencies": {
+    "com.fomoxa.networking": "0.12.1",
+    "com.fomoxa.rpc": "0.1.18",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}

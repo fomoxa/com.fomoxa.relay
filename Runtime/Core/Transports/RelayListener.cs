@@ -1,0 +1,288 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Fomoxa.Net.Transports;
+using Fomoxa.Relay.Edge;
+using Fomoxa.Relay.Wire;
+
+namespace Fomoxa.Relay.Transports
+{
+    internal sealed class RelayListener : IListenerTransport
+    {
+        public static readonly TimeSpan SilenceLimit = TimeSpan.FromSeconds(15);
+
+        private readonly RelayTransportFactory factory;
+        private readonly CancellationTokenSource cancellation = new CancellationTokenSource();
+        private readonly Dictionary<ushort, RelayPeerTransport> peers = new Dictionary<ushort, RelayPeerTransport>();
+        private readonly Queue<RelayPeerTransport> arrivals = new Queue<RelayPeerTransport>();
+        private readonly HashSet<ushort> gone = new HashSet<ushort>();
+        private readonly Dictionary<ushort, object> removals = new Dictionary<ushort, object>();
+        private readonly HashSet<ushort> unsent = new HashSet<ushort>();
+        private readonly HashSet<string> banned = new HashSet<string>(StringComparer.Ordinal);
+        private readonly PreparedRoom? prepared;
+        private Task<CreateRoomResponse>? call;
+        private NodeLink? link;
+        private RelayRoom? room;
+        private TimeSpan nextTry;
+        private int failures;
+        private bool opened;
+        private bool finished;
+        private bool bansNext;
+
+        public RelayListener(RelayTransportFactory factory, PreparedRoom? prepared)
+        {
+            this.factory = factory;
+            this.prepared = prepared;
+            call = prepared == null ? null : Task.FromResult(prepared.Created);
+            nextTry = factory.Now;
+        }
+
+        public AcceptOutcome Accept()
+        {
+            if (arrivals.Count == 0 && !finished)
+            {
+                Advance();
+            }
+
+            while (arrivals.Count > 0)
+            {
+                RelayPeerTransport arrival = arrivals.Dequeue();
+                if (!arrival.HasLeft)
+                {
+                    return AcceptOutcome.Accepted(arrival);
+                }
+            }
+
+            return AcceptOutcome.Pending;
+        }
+
+        public void Dispose()
+        {
+            if (finished)
+            {
+                return;
+            }
+
+            cancellation.Cancel();
+            link?.Leave();
+            link?.CloseGracefully();
+            End();
+        }
+
+        internal SendOutcome Send(ushort peer, ReadOnlySpan<byte> payload) => link?.Send(peer, payload) ?? SendOutcome.Closed;
+
+        internal void Kick(ushort peer)
+        {
+            if (!peers.Remove(peer, out RelayPeerTransport? removed))
+            {
+                return;
+            }
+
+            if (bansNext && removed.DeviceId.Length > 0)
+            {
+                bansNext = false;
+                banned.Add(removed.DeviceId);
+                Remove(peer, new Ban { DeviceId = removed.DeviceId });
+                return;
+            }
+
+            Remove(peer, new Kick { Peer = peer });
+        }
+
+        internal bool Ban(Action disconnect)
+        {
+            bansNext = true;
+            try
+            {
+                disconnect();
+                return !bansNext;
+            }
+            finally
+            {
+                bansNext = false;
+            }
+        }
+
+        private void Advance()
+        {
+            if (link == null)
+            {
+                Ask();
+                return;
+            }
+
+            SendRemovals();
+            link.Tick();
+            while (link.TryReceive(out RelayHeader header, out ReadOnlySpan<byte> body))
+            {
+                Read(header, body);
+            }
+
+            link.GiveUpWhenSilent();
+            if (link.Error != null)
+            {
+                Lose(link.Error);
+            }
+            else if (link.IsOpen && link.Silence >= SilenceLimit)
+            {
+                Lose(new RelayError(RelayErrorCode.Disconnected));
+            }
+            else if (!link.IsOpen && GrantIsOver(factory.Now))
+            {
+                Lose(new RelayError(RelayErrorCode.Unreachable));
+            }
+            else if (link.IsOpen && !opened)
+            {
+                opened = true;
+                factory.Open(room!, this);
+            }
+        }
+
+        private void Ask()
+        {
+            if (call == null)
+            {
+                if (factory.Now < nextTry)
+                {
+                    return;
+                }
+
+                call = prepared?.GrantEndsAt == null ? CreateRoom() : Task.FromResult(prepared.Created);
+            }
+
+            if (!call.IsCompleted)
+            {
+                return;
+            }
+
+            Task<CreateRoomResponse> answered = call;
+            call = null;
+            if (answered.Status != TaskStatus.RanToCompletion)
+            {
+                Lose(RelayErrors.Of(answered));
+                return;
+            }
+
+            CreateRoomResponse created = answered.Result;
+            room = new RelayRoom(created.RoomId, created.RoomCode, created.HostKey);
+            link = factory.Link(new NodeAddress(created.NodeAddress, created.NodePort, created.NodeWebSocketUrl, created.Grant), RelayRole.Host);
+        }
+
+        private Task<CreateRoomResponse> CreateRoom()
+        {
+            RelayTransportSettings settings = factory.Settings;
+            var request = new CreateRoomRequest { RoomToken = settings.RoomToken, Region = settings.Region, Options = prepared?.Options ?? settings.Room };
+            return factory.Edge.CreateRoom(request, cancellation.Token);
+        }
+
+        private bool GrantIsOver(TimeSpan at) => at >= prepared?.GrantEndsAt;
+
+        private void Lose(RelayError error)
+        {
+            TimeSpan again = factory.Now + EdgeRetry.Delay(failures++, factory.Settings.Jitter(), error.RetryAfter);
+            bool isFinal = opened || !EdgeRetry.Allows(error.Code) || GrantIsOver(again);
+            if (isFinal)
+            {
+                End();
+            }
+            else
+            {
+                link = null;
+                nextTry = again;
+            }
+
+            factory.Report(RelayRole.Host, error, isFinal);
+        }
+
+        private void End()
+        {
+            finished = true;
+            link?.Dispose();
+            link = null;
+            foreach (RelayPeerTransport peer in peers.Values)
+            {
+                peer.Leave();
+            }
+
+            peers.Clear();
+            factory.Close(room);
+        }
+
+        private void Remove(ushort peer, object removal)
+        {
+            removals[peer] = removal;
+            unsent.Add(peer);
+        }
+
+        private void SendRemovals()
+        {
+            foreach (ushort peer in unsent)
+            {
+                if (removals.TryGetValue(peer, out object? removal))
+                {
+                    link!.SendControl(removal);
+                }
+            }
+
+            unsent.Clear();
+        }
+
+        private void Read(RelayHeader header, ReadOnlySpan<byte> body)
+        {
+            if (header.Kind == RelayMessageKind.Data)
+            {
+                if (peers.TryGetValue(header.Peer, out RelayPeerTransport? peer))
+                {
+                    peer.Deliver(body);
+                }
+                else if (removals.ContainsKey(header.Peer))
+                {
+                    unsent.Add(header.Peer);
+                }
+
+                return;
+            }
+
+            RelayWire.TryReadControl(body, out object? control);
+            switch (control)
+            {
+                case PeerJoined joined:
+                    Join(joined);
+                    break;
+                case PeerLeft left:
+                    Leave(left.Peer);
+                    break;
+            }
+        }
+
+        private void Join(PeerJoined joined)
+        {
+            if (peers.ContainsKey(joined.Peer) || removals.ContainsKey(joined.Peer) || gone.Contains(joined.Peer))
+            {
+                return;
+            }
+
+            if (banned.Contains(joined.DeviceId))
+            {
+                Remove(joined.Peer, new Ban { DeviceId = joined.DeviceId });
+                return;
+            }
+
+            var peer = new RelayPeerTransport(this, joined);
+            peers.Add(joined.Peer, peer);
+            arrivals.Enqueue(peer);
+        }
+
+        private void Leave(ushort peer)
+        {
+            gone.Add(peer);
+            removals.Remove(peer);
+            if (peers.TryGetValue(peer, out RelayPeerTransport? left))
+            {
+                peers.Remove(peer);
+                left.Leave();
+            }
+        }
+    }
+}

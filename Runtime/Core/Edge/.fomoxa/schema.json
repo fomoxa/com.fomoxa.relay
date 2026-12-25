@@ -1,0 +1,2414 @@
+{
+  "schema_version": 1,
+  "generator": "fomoxac 0.2.4",
+  "fingerprint": "sha256:19e5e57b57f0e6082e0894160ad97d10b7576a6b5019422236e08e96a314a08a",
+  "fingerprint_u64": "0x19E5E57B57F0E608",
+  "models": {
+    "AboutRequest": {
+      "source": "Models/About.cs",
+      "fingerprint": "sha256:46fb0ce88dba6e97110ac511567e92548f3bdc0c4edc72ce6cef1813d6acdde4",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [],
+      "messages": {
+        "rpc": {
+          "id": "0x517F9296",
+          "fingerprint": "sha256:cbf72c5556aaf00565c48d388f13945c110eecc48460fc2427e7fec6d78029c3",
+          "fingerprint_u64": "0xCBF72C5556AAF005",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "AboutResponse": {
+      "source": "Models/About.cs",
+      "fingerprint": "sha256:2b1bbda9d549b5af9afba8a8a9882ea7579a65e206fe952e76612bdb3bc4ab26",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "ServerVersion",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Regions",
+          "type": "Array<RelayRegion>",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x97464336",
+          "fingerprint": "sha256:93fca6240bb67b4fe927b8211fcc4507358eb79ccf1acfc4f5d5ea152984821d",
+          "fingerprint_u64": "0x93FCA6240BB67B4F",
+          "prefixes": [
+            "sha256:383c56ede0f4a07c1c868e233ad7e2ed059cfa4f8f8e37e89c8fba133f589ee9",
+            "sha256:93fca6240bb67b4fe927b8211fcc4507358eb79ccf1acfc4f5d5ea152984821d"
+          ],
+          "prefixes_u64": [
+            "0x383C56EDE0F4A07C",
+            "0x93FCA6240BB67B4F"
+          ],
+          "fields": [
+            {
+              "name": "ServerVersion",
+              "type": "string"
+            },
+            {
+              "name": "Regions",
+              "type": "Array<RelayRegion>"
+            }
+          ]
+        }
+      }
+    },
+    "CreateRoomRequest": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:9bf40b4a4631287cbcafbb7db719355de91979ffe634911a405465c4d911dcb0",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomToken",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Region",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Options",
+          "type": "RoomOptions",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xEF5AA010",
+          "fingerprint": "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7",
+          "fingerprint_u64": "0x2FC651E3A45DCE2A",
+          "prefixes": [
+            "sha256:b65d25fdf2638c8f330f11c6c89e298bd31a964160861df81cea7258312d2f46",
+            "sha256:866d0972f73d3e894e615bdc0b95807e9f25cac7091a0b3ca0edd3d06219366c",
+            "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7"
+          ],
+          "prefixes_u64": [
+            "0xB65D25FDF2638C8F",
+            "0x866D0972F73D3E89",
+            "0x2FC651E3A45DCE2A"
+          ],
+          "fields": [
+            {
+              "name": "RoomToken",
+              "type": "string"
+            },
+            {
+              "name": "Region",
+              "type": "string"
+            },
+            {
+              "name": "Options",
+              "type": "RoomOptions"
+            }
+          ]
+        }
+      }
+    },
+    "CreateRoomResponse": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:56640b3214c7c4d9f92d74ec56b294b08f1243b6f0acff654e17638de8f4a124",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeAddress",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodePort",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeWebSocketUrl",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Grant",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "HostKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xC28E2465",
+          "fingerprint": "sha256:0e3e2a5471fd803dae8a862372966f1376446a8a59f6581c670d7117a69fff74",
+          "fingerprint_u64": "0x0E3E2A5471FD803D",
+          "prefixes": [
+            "sha256:afd150ddb44152146bfa2fcfaaf39bd6c4607df55340510f4a30d047440623bb",
+            "sha256:bafdce455932b20273347235e9ddd8f15b3d7f2d50451eadfe4d07b1be63caba",
+            "sha256:0a3c4d254d86339089d6cefa3d167412522ebf36ee21cdd027ae9299a8caffb9",
+            "sha256:c03766ad0574ee6f2500aca297c0029464a8de64599651ea62ab0582a47759e2",
+            "sha256:1cfdb2db23e0bbb526f40571a2dd636fb75b62b382b9b2e3a623c68b62afb049",
+            "sha256:5582171156d2f6afc43aa4c49c5701d409af17170693f908427e74c312ab7b33",
+            "sha256:0e3e2a5471fd803dae8a862372966f1376446a8a59f6581c670d7117a69fff74"
+          ],
+          "prefixes_u64": [
+            "0xAFD150DDB4415214",
+            "0xBAFDCE455932B202",
+            "0x0A3C4D254D863390",
+            "0xC03766AD0574EE6F",
+            "0x1CFDB2DB23E0BBB5",
+            "0x5582171156D2F6AF",
+            "0x0E3E2A5471FD803D"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "RoomCode",
+              "type": "string"
+            },
+            {
+              "name": "NodeAddress",
+              "type": "string"
+            },
+            {
+              "name": "NodePort",
+              "type": "u16"
+            },
+            {
+              "name": "NodeWebSocketUrl",
+              "type": "string"
+            },
+            {
+              "name": "Grant",
+              "type": "bytes"
+            },
+            {
+              "name": "HostKey",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "DeleteAccountRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:146d09b530226ae1a9486595c8c40806c4de76ab764586f041e3cf56ce3fd686",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [],
+      "messages": {
+        "rpc": {
+          "id": "0x33CFFC33",
+          "fingerprint": "sha256:080e2ac4805c628bfcd51de0ae086d082236f7d0e0c0c37a7fec43300ab355bb",
+          "fingerprint_u64": "0x080E2AC4805C628B",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "EdgeAuth": {
+      "source": "Models/Auth.cs",
+      "fingerprint": "sha256:2a7d78663e9b4545f2051c3bd073d59d525e1900c1d462e137d8f59696deb3e7",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "AppId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "SdkVersion",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "DeviceId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PlayerTicket",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xF1F182CE",
+          "fingerprint": "sha256:9b641799419927b3157bbc4fe81a59d202cbb7d23a339f993f3f16a2a152cf9e",
+          "fingerprint_u64": "0x9B641799419927B3",
+          "prefixes": [
+            "sha256:d28e9bd62be6950b8a11c0a32058c08b1dd2136bf102d2242c17f4339d23ac39",
+            "sha256:b351362d5cc3b3e6a89b697827c15aa66cd7e377e602ddadf01686f92c3c03c8",
+            "sha256:d2c567793bd9392e6dff6ec7a6987b06694d4732fabb12eb0d7bea7ae9a609f2",
+            "sha256:9b641799419927b3157bbc4fe81a59d202cbb7d23a339f993f3f16a2a152cf9e"
+          ],
+          "prefixes_u64": [
+            "0xD28E9BD62BE6950B",
+            "0xB351362D5CC3B3E6",
+            "0xD2C567793BD9392E",
+            "0x9B641799419927B3"
+          ],
+          "fields": [
+            {
+              "name": "AppId",
+              "type": "string"
+            },
+            {
+              "name": "SdkVersion",
+              "type": "string"
+            },
+            {
+              "name": "DeviceId",
+              "type": "string"
+            },
+            {
+              "name": "PlayerTicket",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "EnqueueRequest": {
+      "source": "Models/Matchmaking.cs",
+      "fingerprint": "sha256:dbf3b8bff7057c41a0fd49aa050c3902f67cb4aa07dee982f133f37d2b477184",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Queue",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomToken",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Device",
+          "type": "u8",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Attributes",
+          "type": "Array<RoomProperty>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RegionPings",
+          "type": "Array<RegionPing>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "CanHost",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x26AA26DB",
+          "fingerprint": "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
+          "fingerprint_u64": "0x6AA9784E661DA486",
+          "prefixes": [
+            "sha256:87a83408d218583ddf5b316f82d380392b0be567f59df1def3403e9bd9a5f6a0",
+            "sha256:6e284a905c11cb4043030fbc81cfe3a142d230ebe945fcbf177d39e11792acef",
+            "sha256:52accac2fae7e74e10bf1a6c857924036d4c139823d066f0b0f3b25d5410886a",
+            "sha256:86d2b9c3f22a7954a6faa8ba9caffa6232095c207bbf71d9443161dc210d08dc",
+            "sha256:9e01946d347555a500dc4df31f6ad3b4c233af6a81a2579e5cbde717fcdea9d4",
+            "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b"
+          ],
+          "prefixes_u64": [
+            "0x87A83408D218583D",
+            "0x6E284A905C11CB40",
+            "0x52ACCAC2FAE7E74E",
+            "0x86D2B9C3F22A7954",
+            "0x9E01946D347555A5",
+            "0x6AA9784E661DA486"
+          ],
+          "fields": [
+            {
+              "name": "Queue",
+              "type": "string"
+            },
+            {
+              "name": "RoomToken",
+              "type": "string"
+            },
+            {
+              "name": "Device",
+              "type": "u8"
+            },
+            {
+              "name": "Attributes",
+              "type": "Array<RoomProperty>"
+            },
+            {
+              "name": "RegionPings",
+              "type": "Array<RegionPing>"
+            },
+            {
+              "name": "CanHost",
+              "type": "bool"
+            }
+          ]
+        }
+      }
+    },
+    "EnqueueResponse": {
+      "source": "Models/Matchmaking.cs",
+      "fingerprint": "sha256:1368324b839e16ddb3ca8ee4afaba6913e7e53be9a8d74c0637a1d4933117150",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "TicketId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x1765ACBE",
+          "fingerprint": "sha256:dff301d7a81223265deee20205ebe28ffd0653daa828859a7cd33f14b957d908",
+          "fingerprint_u64": "0xDFF301D7A8122326",
+          "prefixes": [
+            "sha256:dff301d7a81223265deee20205ebe28ffd0653daa828859a7cd33f14b957d908"
+          ],
+          "prefixes_u64": [
+            "0xDFF301D7A8122326"
+          ],
+          "fields": [
+            {
+              "name": "TicketId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "FRpcCtx": {
+      "source": "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs",
+      "fingerprint": "sha256:e0ff630037235c9f66e866365d97d8b358aa6a753bcc3a6c8f3523786031fd4b",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "DeadlineMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "TraceId",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x5AE3B9AC",
+          "fingerprint": "sha256:0e639d9a7ba779ae8c6ecbd3eab9df46fa1c8777022f6f4dc1a9a310a786b8de",
+          "fingerprint_u64": "0x0E639D9A7BA779AE",
+          "prefixes": [
+            "sha256:8001ed8ec14681bb896e0e3622a87304581c5eabb17ee2eefab8b11edf6e49c8",
+            "sha256:0e639d9a7ba779ae8c6ecbd3eab9df46fa1c8777022f6f4dc1a9a310a786b8de"
+          ],
+          "prefixes_u64": [
+            "0x8001ED8EC14681BB",
+            "0x0E639D9A7BA779AE"
+          ],
+          "fields": [
+            {
+              "name": "DeadlineMs",
+              "type": "u32"
+            },
+            {
+              "name": "TraceId",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "FRpcError": {
+      "source": "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs",
+      "fingerprint": "sha256:4ab013d04362bf7b9772ce565a2d9d4cd6385fd22c01060dc6f3247d7678b439",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Code",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "DetailsId",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Details",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xBF94ECC4",
+          "fingerprint": "sha256:d52ba5dd04c646124e63d5f67b9ecb74ac50cd4a9c68a248bb80d2c704a7658f",
+          "fingerprint_u64": "0xD52BA5DD04C64612",
+          "prefixes": [
+            "sha256:a58ea55f6a679084c0e4da8c467ebb0ffc2ef85cbe82fde073adfb832984c4a2",
+            "sha256:4a043b62fdc0e07d53f42ccb409dc3546203f648269e7c4ec534f4475e3ddd7a",
+            "sha256:58ed5cbcd7350354e849778e5edf5276fbcfc8e56e8275a9e22b4f649be2e3c9",
+            "sha256:d52ba5dd04c646124e63d5f67b9ecb74ac50cd4a9c68a248bb80d2c704a7658f"
+          ],
+          "prefixes_u64": [
+            "0xA58EA55F6A679084",
+            "0x4A043B62FDC0E07D",
+            "0x58ED5CBCD7350354",
+            "0xD52BA5DD04C64612"
+          ],
+          "fields": [
+            {
+              "name": "Code",
+              "type": "u32"
+            },
+            {
+              "name": "Message",
+              "type": "string"
+            },
+            {
+              "name": "DetailsId",
+              "type": "u32"
+            },
+            {
+              "name": "Details",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "FRpcHealthRequest": {
+      "source": "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs",
+      "fingerprint": "sha256:2567bc3919bbcdb3c3e56a077d3675dff33abc82c9cf693e66b3314015e1eb50",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Service",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x2F1F7702",
+          "fingerprint": "sha256:39fb89f8eb3207c74c1cfb92868f0bf57173898081fd777c69872c8eb3a77eed",
+          "fingerprint_u64": "0x39FB89F8EB3207C7",
+          "prefixes": [
+            "sha256:39fb89f8eb3207c74c1cfb92868f0bf57173898081fd777c69872c8eb3a77eed"
+          ],
+          "prefixes_u64": [
+            "0x39FB89F8EB3207C7"
+          ],
+          "fields": [
+            {
+              "name": "Service",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "FRpcHealthResponse": {
+      "source": "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs",
+      "fingerprint": "sha256:1eaed86859054484e5c686018407e9ac4298dc1916aebaa09eb8b4c002ebb92d",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Status",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x6648B45C",
+          "fingerprint": "sha256:26b2049d771cfbee1624ff91ac2e23f8e0fcbd76dc9e772db11d278e27d2bb99",
+          "fingerprint_u64": "0x26B2049D771CFBEE",
+          "prefixes": [
+            "sha256:26b2049d771cfbee1624ff91ac2e23f8e0fcbd76dc9e772db11d278e27d2bb99"
+          ],
+          "prefixes_u64": [
+            "0x26B2049D771CFBEE"
+          ],
+          "fields": [
+            {
+              "name": "Status",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "FRpcVoid": {
+      "source": "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs",
+      "fingerprint": "sha256:cd48ee6983d59c6f5f7cfd3f3b2ec2a8c4a0f66c30e22bec805204acdb8bc9a3",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [],
+      "messages": {
+        "rpc": {
+          "id": "0xD4A891C4",
+          "fingerprint": "sha256:2b58fe10f955c83386b3b377b64aa08e695dc84d012a391c80da151205c7bac4",
+          "fingerprint_u64": "0x2B58FE10F955C833",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "JoinRoomByIdRequest": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:26ea0d40d0476a542dc92f91928e385160813dd53eb92265d9a94b5385185c37",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x97794EBE",
+          "fingerprint": "sha256:be42d3ce3ecfd89c6514e1b46f12a834221c69736057331321c9c425ec4d227e",
+          "fingerprint_u64": "0xBE42D3CE3ECFD89C",
+          "prefixes": [
+            "sha256:be42d3ce3ecfd89c6514e1b46f12a834221c69736057331321c9c425ec4d227e"
+          ],
+          "prefixes_u64": [
+            "0xBE42D3CE3ECFD89C"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "JoinRoomRequest": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:24f537815ee8114b2cbeaa80c2be4a1688fae2f5de39abc1085b046f47b8408a",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x1C3656CE",
+          "fingerprint": "sha256:1de8125cd9e7289805015ebc42abdbc2abb0210a38da289d8bc3a5037291a430",
+          "fingerprint_u64": "0x1DE8125CD9E72898",
+          "prefixes": [
+            "sha256:1de8125cd9e7289805015ebc42abdbc2abb0210a38da289d8bc3a5037291a430"
+          ],
+          "prefixes_u64": [
+            "0x1DE8125CD9E72898"
+          ],
+          "fields": [
+            {
+              "name": "RoomCode",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "JoinRoomResponse": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:0db9537d06aa0f15c765fb84cb42137640bc120a46051e29ba665ce572c7a72b",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeAddress",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodePort",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeWebSocketUrl",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Grant",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x5AC6490F",
+          "fingerprint": "sha256:df4d574ccb806c27ba407bd5caa007e7fbeb4a3be48899a145850c25cf90bdc6",
+          "fingerprint_u64": "0xDF4D574CCB806C27",
+          "prefixes": [
+            "sha256:9e971e36dc1a72cffaf235ab9667a0274b0ccf3bb5d1d797541192f95096f5ab",
+            "sha256:293694543a9f80d9d80340db743797a307840756316918f6f703418383da24b4",
+            "sha256:072426ffae9d671682aedbee55523eec2b0a5b064530452a910c8f545ab1349f",
+            "sha256:3e674d5016b495a8a7190574525bb07673169870fbe29ee430923a40cf36c365",
+            "sha256:65495782193ed74a77bcf0b3f3be915078fd936722c173ae0b201bc9d9417e13",
+            "sha256:df4d574ccb806c27ba407bd5caa007e7fbeb4a3be48899a145850c25cf90bdc6"
+          ],
+          "prefixes_u64": [
+            "0x9E971E36DC1A72CF",
+            "0x293694543A9F80D9",
+            "0x072426FFAE9D6716",
+            "0x3E674D5016B495A8",
+            "0x65495782193ED74A",
+            "0xDF4D574CCB806C27"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "RoomCode",
+              "type": "string"
+            },
+            {
+              "name": "NodeAddress",
+              "type": "string"
+            },
+            {
+              "name": "NodePort",
+              "type": "u16"
+            },
+            {
+              "name": "NodeWebSocketUrl",
+              "type": "string"
+            },
+            {
+              "name": "Grant",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "LinkRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:ae84c692f5ca697b4e0c5e2a3d833f5b1679fcca2247e0fda072950f04df9b52",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Provider",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Credential",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Nonce",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xCB6D373C",
+          "fingerprint": "sha256:38f9575558dad8cf34f823ef61e7126331d5bfb9ca78d96134b7fe8511a12ccc",
+          "fingerprint_u64": "0x38F9575558DAD8CF",
+          "prefixes": [
+            "sha256:a12f5fa82318dc062ae96dc9a2a4666188e9ae048f7e115ffe7c371e352c8eda",
+            "sha256:59c191467a859204a08b56c9718eef103199851b2c48712cf89d0029214d2208",
+            "sha256:38f9575558dad8cf34f823ef61e7126331d5bfb9ca78d96134b7fe8511a12ccc"
+          ],
+          "prefixes_u64": [
+            "0xA12F5FA82318DC06",
+            "0x59C191467A859204",
+            "0x38F9575558DAD8CF"
+          ],
+          "fields": [
+            {
+              "name": "Provider",
+              "type": "string"
+            },
+            {
+              "name": "Credential",
+              "type": "bytes"
+            },
+            {
+              "name": "Nonce",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "LinkedProviders": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:be64769f82e2498605b9f9f3b1da0e57db5bd1bca503f79b312cbd29cf980234",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Providers",
+          "type": "Array<string>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Ticket",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "TicketLifetimeMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x529AC481",
+          "fingerprint": "sha256:b8708dda365027a98e07cf7e915cc0fa22ac24dc545a3531d1ea16d9fbb756aa",
+          "fingerprint_u64": "0xB8708DDA365027A9",
+          "prefixes": [
+            "sha256:6b6f4bbd874e171d1b436130325c9e8836881524f3953af24155f188716be4ff",
+            "sha256:72d6c67967b5a0819a48a4be82d346c451593a7cfc68ea017878161f0f41695f",
+            "sha256:b8708dda365027a98e07cf7e915cc0fa22ac24dc545a3531d1ea16d9fbb756aa"
+          ],
+          "prefixes_u64": [
+            "0x6B6F4BBD874E171D",
+            "0x72D6C67967B5A081",
+            "0xB8708DDA365027A9"
+          ],
+          "fields": [
+            {
+              "name": "Providers",
+              "type": "Array<string>"
+            },
+            {
+              "name": "Ticket",
+              "type": "bytes"
+            },
+            {
+              "name": "TicketLifetimeMs",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "ListRoomsRequest": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:2eea2a952ac09ad930a7948848e5b4e0758efbc91db9d798b75e4d93b4f9a551",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Region",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Filter",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PageSize",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "After",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x79F5DFEB",
+          "fingerprint": "sha256:57e07ca86538d619425176992561f1c6f852ffd521ba46d00d9e4185efce7be9",
+          "fingerprint_u64": "0x57E07CA86538D619",
+          "prefixes": [
+            "sha256:2142d5bdde88c5ec94b456676c7286c8b68a8aacaccdcbaed0fb2cb59eecd7ce",
+            "sha256:d01c82b1b9bbd40c62418f42402aa6445c78934802dc66e6212e201599720d02",
+            "sha256:082dfcfb287369146a2b6afdab86dae302537fd46edef6aaba8ca51802b4246f",
+            "sha256:57e07ca86538d619425176992561f1c6f852ffd521ba46d00d9e4185efce7be9"
+          ],
+          "prefixes_u64": [
+            "0x2142D5BDDE88C5EC",
+            "0xD01C82B1B9BBD40C",
+            "0x082DFCFB28736914",
+            "0x57E07CA86538D619"
+          ],
+          "fields": [
+            {
+              "name": "Region",
+              "type": "string"
+            },
+            {
+              "name": "Filter",
+              "type": "string"
+            },
+            {
+              "name": "PageSize",
+              "type": "u16"
+            },
+            {
+              "name": "After",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "ListRoomsResponse": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:a2c4870b47dcd52669bac67f5cd8f98348fc8e5840ddcde58b6c46d7b2fd5747",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Rooms",
+          "type": "Array<ListedRoom>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Next",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x7205F52D",
+          "fingerprint": "sha256:4a6d0c2c6d102f082b233ff1bda9172aefc8a480f4224300feed1a28716309ac",
+          "fingerprint_u64": "0x4A6D0C2C6D102F08",
+          "prefixes": [
+            "sha256:94f611bbe43c18f903ecae7e1f28d5f2aa9fe760a8a67a9f23f24d2a4800ba41",
+            "sha256:4a6d0c2c6d102f082b233ff1bda9172aefc8a480f4224300feed1a28716309ac"
+          ],
+          "prefixes_u64": [
+            "0x94F611BBE43C18F9",
+            "0x4A6D0C2C6D102F08"
+          ],
+          "fields": [
+            {
+              "name": "Rooms",
+              "type": "Array<ListedRoom>"
+            },
+            {
+              "name": "Next",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "ListedRoom": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:b6233ba61f05dd0f71d518e554590e5fbc242bee7e8b3264688b7ec72ec3218c",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Players",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Open",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Properties",
+          "type": "Array<RoomProperty>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "HostGranted",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x5EA276A5",
+          "fingerprint": "sha256:ad19e81b69e5748d3dc90aee79acbe9a1a498b185f20fd2d8dc9f6d59d10edc6",
+          "fingerprint_u64": "0xAD19E81B69E5748D",
+          "prefixes": [
+            "sha256:3ca7d8c334e8be6987d92db251d01ac83f5a3be8d0c3e65bb647d2f388dec3e4",
+            "sha256:a32baed2cd43099e11c75d5f8354e26061ae560064988b1c38af408a0e1bb2c1",
+            "sha256:73782b397efa9c20a625468015502b97be80b9b35ead47c677a960c17d5b74d6",
+            "sha256:c7fbf1a2b35891971a361b64d2717a44acf33567ae10f3c328a1f35f9cf47675",
+            "sha256:82bf2dd37c1c04c78beedac80e276153957f0bf16ddb31910796cb3234a90a55",
+            "sha256:f51bd25cfa13b6f602a548edb252c22d49700db2ca84f7839f4966fdfa667a81",
+            "sha256:ad19e81b69e5748d3dc90aee79acbe9a1a498b185f20fd2d8dc9f6d59d10edc6"
+          ],
+          "prefixes_u64": [
+            "0x3CA7D8C334E8BE69",
+            "0xA32BAED2CD43099E",
+            "0x73782B397EFA9C20",
+            "0xC7FBF1A2B3589197",
+            "0x82BF2DD37C1C04C7",
+            "0xF51BD25CFA13B6F6",
+            "0xAD19E81B69E5748D"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "Name",
+              "type": "string"
+            },
+            {
+              "name": "Players",
+              "type": "u16"
+            },
+            {
+              "name": "MaxPlayers",
+              "type": "u16"
+            },
+            {
+              "name": "Open",
+              "type": "bool"
+            },
+            {
+              "name": "Properties",
+              "type": "Array<RoomProperty>"
+            },
+            {
+              "name": "HostGranted",
+              "type": "bool"
+            }
+          ]
+        }
+      }
+    },
+    "MatchFound": {
+      "source": "Models/Matchmaking.cs",
+      "fingerprint": "sha256:a8b268f4417b63836b1bf70adfd91d153568d85689730f7f4805818a7da6442a",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Host",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeAddress",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodePort",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeWebSocketUrl",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Grant",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "HostKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x77EFBE18",
+          "fingerprint": "sha256:bfa97c191d22b98333148d68ce724ff6e11cb828e4cc64ca3a48159a4fd5af84",
+          "fingerprint_u64": "0xBFA97C191D22B983",
+          "prefixes": [
+            "sha256:77f78e3ee006f2dc81601eb08d48adc40503fe4bf49ac2da2647b4b18eeffcfc",
+            "sha256:5469f87bb895f1bb35127a0341900c220fa748123dc55fcc449c5d8152b84a3e",
+            "sha256:d1a35afc1095182f68909b862693a4ef16a093604926840b9b5b8f1a3d897b60",
+            "sha256:bdd40f6a8c3f6d58e32301545623b717d8f47d077ddb7c6440e5d3cfb6aa7e2a",
+            "sha256:8281d063fc8f0db1fd43ca3bee8804ddbf32f4648f2f07c80b66c24964656818",
+            "sha256:40d222c0d54829249eba96ddcb0d11eaf8a935ba57346d2f53e5c598c42947e8",
+            "sha256:ee8603ee53ef5390832483f5183c6a0b8a5b663670704f56620ac3dff6115735",
+            "sha256:bfa97c191d22b98333148d68ce724ff6e11cb828e4cc64ca3a48159a4fd5af84"
+          ],
+          "prefixes_u64": [
+            "0x77F78E3EE006F2DC",
+            "0x5469F87BB895F1BB",
+            "0xD1A35AFC1095182F",
+            "0xBDD40F6A8C3F6D58",
+            "0x8281D063FC8F0DB1",
+            "0x40D222C0D5482924",
+            "0xEE8603EE53EF5390",
+            "0xBFA97C191D22B983"
+          ],
+          "fields": [
+            {
+              "name": "Host",
+              "type": "bool"
+            },
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "RoomCode",
+              "type": "string"
+            },
+            {
+              "name": "NodeAddress",
+              "type": "string"
+            },
+            {
+              "name": "NodePort",
+              "type": "u16"
+            },
+            {
+              "name": "NodeWebSocketUrl",
+              "type": "string"
+            },
+            {
+              "name": "Grant",
+              "type": "bytes"
+            },
+            {
+              "name": "HostKey",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "QuickJoinRequest": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:6c9a40c570926558d01ccdb5dd4f947796e16f9e96072365a3fed2f833999e24",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Region",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Filter",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Create",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomToken",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Options",
+          "type": "RoomOptions",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x5D4B779A",
+          "fingerprint": "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426",
+          "fingerprint_u64": "0xA7A89CC251B1036E",
+          "prefixes": [
+            "sha256:9713ca5510429d9f4b737f24d2f09f7a56a3a54ae7e3378d53fe988795b8a925",
+            "sha256:dc59d6210bd2f12696b9ea0a46b35dba6fd46ff8e0b92c74965cb9a722881e83",
+            "sha256:2c250c5e019560b5105df9e9d7ff0aac249a87619a6432061515bbc5c0cb4ee5",
+            "sha256:5068e1df3dc8f1702ad86369b671072aca9103c666891dd5cc4aea0d94e286e2",
+            "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426"
+          ],
+          "prefixes_u64": [
+            "0x9713CA5510429D9F",
+            "0xDC59D6210BD2F126",
+            "0x2C250C5E019560B5",
+            "0x5068E1DF3DC8F170",
+            "0xA7A89CC251B1036E"
+          ],
+          "fields": [
+            {
+              "name": "Region",
+              "type": "string"
+            },
+            {
+              "name": "Filter",
+              "type": "string"
+            },
+            {
+              "name": "Create",
+              "type": "bool"
+            },
+            {
+              "name": "RoomToken",
+              "type": "string"
+            },
+            {
+              "name": "Options",
+              "type": "RoomOptions"
+            }
+          ]
+        }
+      }
+    },
+    "QuickJoinResponse": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:56c52c2e4a6aaec2fa4a67b41e2dd899ef7b5b4ddfb06dc811ebafed1b76ea75",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Created",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeAddress",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodePort",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NodeWebSocketUrl",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Grant",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "HostKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x92C5C84B",
+          "fingerprint": "sha256:cef816275235070f4705710ba80e98f450ee7feb10ed592dea48c866899e8d11",
+          "fingerprint_u64": "0xCEF816275235070F",
+          "prefixes": [
+            "sha256:e7ed6426a1e7893be13cae7540b0c1624b5d42271399481385218e4ba8648481",
+            "sha256:eac34a7a85e0af478e84c39c887ee069509be5a64b57a17c2f2e0119c90e5b40",
+            "sha256:ba687eaa2f10a4b8e4ca055d2b1a832cd994167e05a39954fdede085e7d8b94f",
+            "sha256:ae51b893f3221769d9f00c08aa9f7b4027a9c275c073b9eb69f28315540b1afc",
+            "sha256:21dc8f7e64d962e363c9ab7b10ad01734a1032b58e523b3cc1c97e70cf329651",
+            "sha256:cfc114f3873f962f0f801eea1f7fab75a504eae77846e7cad7ac144470856aee",
+            "sha256:f50210cdab5c26bd785a5766530790d8e1cce280a7d20bcba40d77f8ac0ff783",
+            "sha256:cef816275235070f4705710ba80e98f450ee7feb10ed592dea48c866899e8d11"
+          ],
+          "prefixes_u64": [
+            "0xE7ED6426A1E7893B",
+            "0xEAC34A7A85E0AF47",
+            "0xBA687EAA2F10A4B8",
+            "0xAE51B893F3221769",
+            "0x21DC8F7E64D962E3",
+            "0xCFC114F3873F962F",
+            "0xF50210CDAB5C26BD",
+            "0xCEF816275235070F"
+          ],
+          "fields": [
+            {
+              "name": "Created",
+              "type": "bool"
+            },
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "RoomCode",
+              "type": "string"
+            },
+            {
+              "name": "NodeAddress",
+              "type": "string"
+            },
+            {
+              "name": "NodePort",
+              "type": "u16"
+            },
+            {
+              "name": "NodeWebSocketUrl",
+              "type": "string"
+            },
+            {
+              "name": "Grant",
+              "type": "bytes"
+            },
+            {
+              "name": "HostKey",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "RegionNode": {
+      "source": "Models/About.cs",
+      "fingerprint": "sha256:78e4cadea896aa193d7d25a88fa930f7ce3b3004ea4a4ee39e03c1a2e5df6149",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Address",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Port",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "WebSocketUrl",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x17ECCAD0",
+          "fingerprint": "sha256:d23f3172339c715c9376c6d3a792d0047a1e99151ef2cbf2c22ffebe2d2b088f",
+          "fingerprint_u64": "0xD23F3172339C715C",
+          "prefixes": [
+            "sha256:9ff2cee78f1fb08f74c6d182a73c8d5adfe202a9a10d78d452e081c5c9444710",
+            "sha256:bdf0018cfc24c61bd547a6cfe53f0e24233ae5e23e17572495f9d6eae40eacef",
+            "sha256:d23f3172339c715c9376c6d3a792d0047a1e99151ef2cbf2c22ffebe2d2b088f"
+          ],
+          "prefixes_u64": [
+            "0x9FF2CEE78F1FB08F",
+            "0xBDF0018CFC24C61B",
+            "0xD23F3172339C715C"
+          ],
+          "fields": [
+            {
+              "name": "Address",
+              "type": "string"
+            },
+            {
+              "name": "Port",
+              "type": "u16"
+            },
+            {
+              "name": "WebSocketUrl",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "RegionPing": {
+      "source": "Models/Matchmaking.cs",
+      "fingerprint": "sha256:7d2410b83cde31906ad4a40988303691f9bb89fb5aa13c3f329f1c524ef463d6",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Region",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PingMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x2B9D8DA1",
+          "fingerprint": "sha256:938484fd81c1d6cdc740f44af705752fa0c20617e3383c347f37c05690a68bb0",
+          "fingerprint_u64": "0x938484FD81C1D6CD",
+          "prefixes": [
+            "sha256:d031f6ced36953ffb08a3cbcaae3110d1525c0d22b91f5c5f35cbd4f7ea12fb7",
+            "sha256:938484fd81c1d6cdc740f44af705752fa0c20617e3383c347f37c05690a68bb0"
+          ],
+          "prefixes_u64": [
+            "0xD031F6CED36953FF",
+            "0x938484FD81C1D6CD"
+          ],
+          "fields": [
+            {
+              "name": "Region",
+              "type": "string"
+            },
+            {
+              "name": "PingMs",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "RelayFailure": {
+      "source": "Models/Failure.cs",
+      "fingerprint": "sha256:3da8b914e646713554702c580e1a9201700390300425bc2773d06604a7d880a3",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Code",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RetryAfterMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "UntilUnixMs",
+          "type": "u64",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x583A51A4",
+          "fingerprint": "sha256:ef193bcddfd40a7eee393e7437167a4ace50bdc34ac4452aa9b7a66569239443",
+          "fingerprint_u64": "0xEF193BCDDFD40A7E",
+          "prefixes": [
+            "sha256:02f4e6e79f9a87e8ca09d31e872855eb7ff1c14188ee0dac7aa26fcaa532b824",
+            "sha256:029f5a3c01188b87bde883246b6009035633fbb048dcd674df0a1cd502bef665",
+            "sha256:2f94b44f58b0aedf16d0fa62e3eeedc482b288c42ed24adebc7b43fa7e565737",
+            "sha256:ef193bcddfd40a7eee393e7437167a4ace50bdc34ac4452aa9b7a66569239443"
+          ],
+          "prefixes_u64": [
+            "0x02F4E6E79F9A87E8",
+            "0x029F5A3C01188B87",
+            "0x2F94B44F58B0AEDF",
+            "0xEF193BCDDFD40A7E"
+          ],
+          "fields": [
+            {
+              "name": "Code",
+              "type": "u16"
+            },
+            {
+              "name": "Message",
+              "type": "string"
+            },
+            {
+              "name": "RetryAfterMs",
+              "type": "u32"
+            },
+            {
+              "name": "UntilUnixMs",
+              "type": "u64"
+            }
+          ]
+        }
+      }
+    },
+    "RelayRegion": {
+      "source": "Models/About.cs",
+      "fingerprint": "sha256:a164b04bee86f641ec84c91c98e655ba29b40a4dad75855d935b7ddd1614a870",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Nodes",
+          "type": "Array<RegionNode>",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x6C49D6EA",
+          "fingerprint": "sha256:1052fe216b66e76bee73c2429d3c2c11cc5b4ab02b2d9a1a0a70f7aba8fb4ac9",
+          "fingerprint_u64": "0x1052FE216B66E76B",
+          "prefixes": [
+            "sha256:c6aa900e3b607e3741f9068ac89b355af959a2a8f89adca2f1b9e7f99b21840c",
+            "sha256:1052fe216b66e76bee73c2429d3c2c11cc5b4ab02b2d9a1a0a70f7aba8fb4ac9"
+          ],
+          "prefixes_u64": [
+            "0xC6AA900E3B607E37",
+            "0x1052FE216B66E76B"
+          ],
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string"
+            },
+            {
+              "name": "Nodes",
+              "type": "Array<RegionNode>"
+            }
+          ]
+        }
+      }
+    },
+    "RoomOptions": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:9f27f8d311fba467c606b439c6662ecae48275783635562f152c688bccba7080",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Visible",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Open",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "u16",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Properties",
+          "type": "Array<RoomProperty>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "FilteredKeys",
+          "type": "Array<string>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "EmptyRoomMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x6D4797E5",
+          "fingerprint": "sha256:3d9b82977dfcf2111cd619b177c2b76b21a4ab94b34681ca9e7c2dc047065b37",
+          "fingerprint_u64": "0x3D9B82977DFCF211",
+          "prefixes": [
+            "sha256:9325a5847ea67129ee060df25cd210e8b9a42f35a5a7e35547d040b36d4266c9",
+            "sha256:4f7c6e21de31ee87dbca98ef806abfb7feca83ced5cd46b28825165054bb45f6",
+            "sha256:b9915eb4042dd4518818a81cd0888724a7755331172c5f8e8b61d7d664a83403",
+            "sha256:406accb0f98a2d5879b51e83faadbcc851d5c0f1d893073ca2d7fec86d62a997",
+            "sha256:cb74a86b725f928f147970e600163c61d15f107a4936c1e8f52f69235c97ccda",
+            "sha256:eb0730e1a7ba2dce40a7e5725ccf75afc55b3b84e4f060d1177504af4ee1dfa8",
+            "sha256:3d9b82977dfcf2111cd619b177c2b76b21a4ab94b34681ca9e7c2dc047065b37"
+          ],
+          "prefixes_u64": [
+            "0x9325A5847EA67129",
+            "0x4F7C6E21DE31EE87",
+            "0xB9915EB4042DD451",
+            "0x406ACCB0F98A2D58",
+            "0xCB74A86B725F928F",
+            "0xEB0730E1A7BA2DCE",
+            "0x3D9B82977DFCF211"
+          ],
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string"
+            },
+            {
+              "name": "Visible",
+              "type": "bool"
+            },
+            {
+              "name": "Open",
+              "type": "bool"
+            },
+            {
+              "name": "MaxPlayers",
+              "type": "u16"
+            },
+            {
+              "name": "Properties",
+              "type": "Array<RoomProperty>"
+            },
+            {
+              "name": "FilteredKeys",
+              "type": "Array<string>"
+            },
+            {
+              "name": "EmptyRoomMs",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "RoomProperty": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:847b93a260b4cbaeeb00789477d6359d0da00091935e63cf20ce309c3f63cbf8",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Key",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Kind",
+          "type": "u8",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "TextValue",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "NumberValue",
+          "type": "f64",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "FlagValue",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xE92A08ED",
+          "fingerprint": "sha256:f41d46ae732dcf9d06b4c8a984338fe29782d8baa003ef57b10132ccfa29c43d",
+          "fingerprint_u64": "0xF41D46AE732DCF9D",
+          "prefixes": [
+            "sha256:dc1d5f0378de6ddd293290edbff5fc6cd3f2f6178efc46da3681c30ebbf707bd",
+            "sha256:2997922d9b15e8ab140eed39e9c872055f465acc375a7ffc822174bfe574728b",
+            "sha256:0b5f2a90bd416beaf8e8a952a6b61f648e0822364653c8f486f6d32e4a3d6421",
+            "sha256:59d7edd07a25704ac939579094bfb6605496a8559ad342aa2a698848576a4d4b",
+            "sha256:f41d46ae732dcf9d06b4c8a984338fe29782d8baa003ef57b10132ccfa29c43d"
+          ],
+          "prefixes_u64": [
+            "0xDC1D5F0378DE6DDD",
+            "0x2997922D9B15E8AB",
+            "0x0B5F2A90BD416BEA",
+            "0x59D7EDD07A25704A",
+            "0xF41D46AE732DCF9D"
+          ],
+          "fields": [
+            {
+              "name": "Key",
+              "type": "string"
+            },
+            {
+              "name": "Kind",
+              "type": "u8"
+            },
+            {
+              "name": "TextValue",
+              "type": "string"
+            },
+            {
+              "name": "NumberValue",
+              "type": "f64"
+            },
+            {
+              "name": "FlagValue",
+              "type": "bool"
+            }
+          ]
+        }
+      }
+    },
+    "SetRoomPropertiesRequest": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:66a0fdcbef45691e7b6266a04a8f2cc6e451f7065c2a119044e2829e2a9cf9d2",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "HostKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Visible",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Open",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Properties",
+          "type": "Array<RoomProperty>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "FilteredKeys",
+          "type": "Array<string>",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x891B0E52",
+          "fingerprint": "sha256:0b54fb156b2fdb2dfc92eb222a238e505d4e9926e7e4feb167f214ee153b5219",
+          "fingerprint_u64": "0x0B54FB156B2FDB2D",
+          "prefixes": [
+            "sha256:93a947598495d085ed1a5d82912e0765876c11c27cc712f728cba4fdd0bee7d6",
+            "sha256:4cdfdcf1cd5b47d6bdc49bbb27ad85ac81d6a86de03b8bbf092211035ed1dd34",
+            "sha256:7458d9cf8b1b43f08e4177badfde7650472eab7feaeefa3b46b2a356a148edb6",
+            "sha256:6fdf53acbc71950d58215a75f3eb5d0b0ad686960b4c3969d7985e1bb1e5b6b5",
+            "sha256:accd04efef260135866b4dc69c91140fa2128d358d2ab438120c478a82234116",
+            "sha256:536e96ad6ec2dc99a960c6ed3c0de8cd3ac7fe73b62ddba7a0ea213d7168d08c",
+            "sha256:0b54fb156b2fdb2dfc92eb222a238e505d4e9926e7e4feb167f214ee153b5219"
+          ],
+          "prefixes_u64": [
+            "0x93A947598495D085",
+            "0x4CDFDCF1CD5B47D6",
+            "0x7458D9CF8B1B43F0",
+            "0x6FDF53ACBC71950D",
+            "0xACCD04EFEF260135",
+            "0x536E96AD6EC2DC99",
+            "0x0B54FB156B2FDB2D"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "HostKey",
+              "type": "string"
+            },
+            {
+              "name": "Name",
+              "type": "string"
+            },
+            {
+              "name": "Visible",
+              "type": "bool"
+            },
+            {
+              "name": "Open",
+              "type": "bool"
+            },
+            {
+              "name": "Properties",
+              "type": "Array<RoomProperty>"
+            },
+            {
+              "name": "FilteredKeys",
+              "type": "Array<string>"
+            }
+          ]
+        }
+      }
+    },
+    "SetRoomPropertiesResponse": {
+      "source": "Models/Lobby.cs",
+      "fingerprint": "sha256:ee566fc98ab93d00f6bb1f22a5aaef54cdf160d7d661487d842320de70d9a8bb",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Version",
+          "type": "u64",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xFDBBD406",
+          "fingerprint": "sha256:52dcf6b5b1e70d9be83e27cfd4c9d615f2da60e18f2c088bef4dbb7c073a6807",
+          "fingerprint_u64": "0x52DCF6B5B1E70D9B",
+          "prefixes": [
+            "sha256:52dcf6b5b1e70d9be83e27cfd4c9d615f2da60e18f2c088bef4dbb7c073a6807"
+          ],
+          "prefixes_u64": [
+            "0x52DCF6B5B1E70D9B"
+          ],
+          "fields": [
+            {
+              "name": "Version",
+              "type": "u64"
+            }
+          ]
+        }
+      }
+    },
+    "SignInAsRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:06be1c1c8d099378aa17bc3dbba00c16663a1d3d38c5f08f70a0c7df2e101eaa",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Provider",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Credential",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Nonce",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "DeviceKey",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x79B710CE",
+          "fingerprint": "sha256:ecf9dfdb33d1deeaa92a4d1e119ffa10e94bb5fba77a9d0292147fa8889b853f",
+          "fingerprint_u64": "0xECF9DFDB33D1DEEA",
+          "prefixes": [
+            "sha256:0a0f672f27413546758f3ff07e46728e336d945337084311fb7a6b9124a423fc",
+            "sha256:2e3c80b6797748ad0d616a16863f674debdba237f4a528cd58eb0a069f3bb25f",
+            "sha256:3f8b9acee13d93a66d49ae46a7fcd3709566d12ec79012117b8d9338c3f1bfaa",
+            "sha256:ecf9dfdb33d1deeaa92a4d1e119ffa10e94bb5fba77a9d0292147fa8889b853f"
+          ],
+          "prefixes_u64": [
+            "0x0A0F672F27413546",
+            "0x2E3C80B6797748AD",
+            "0x3F8B9ACEE13D93A6",
+            "0xECF9DFDB33D1DEEA"
+          ],
+          "fields": [
+            {
+              "name": "Provider",
+              "type": "string"
+            },
+            {
+              "name": "Credential",
+              "type": "bytes"
+            },
+            {
+              "name": "Nonce",
+              "type": "string"
+            },
+            {
+              "name": "DeviceKey",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "SignInRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:a012090acc5267b3d30e1310571d41d9e96dc2ed79f320cd8c5ffb49adab1b4f",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "DeviceKey",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xD7D90C77",
+          "fingerprint": "sha256:608720408e81ded716c7d7e526c3ffe1f722ba9f7a3b7c05e38be4351546565e",
+          "fingerprint_u64": "0x608720408E81DED7",
+          "prefixes": [
+            "sha256:608720408e81ded716c7d7e526c3ffe1f722ba9f7a3b7c05e38be4351546565e"
+          ],
+          "prefixes_u64": [
+            "0x608720408E81DED7"
+          ],
+          "fields": [
+            {
+              "name": "DeviceKey",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "SignInResponse": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:b8feea8289515a25c5d4871fab80b34a273ada5424073060cbebe6d3a40057a5",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "UserId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "DeviceKey",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Ticket",
+          "type": "bytes",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "TicketLifetimeMs",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Providers",
+          "type": "Array<string>",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xC1C80B64",
+          "fingerprint": "sha256:dc7acdda081cbbd8f9bee44001ce5d2013130a0f8a17d48347366be24d070de7",
+          "fingerprint_u64": "0xDC7ACDDA081CBBD8",
+          "prefixes": [
+            "sha256:7ca457e48bbae641841533a52ece45b479dddc76a2cae874090e8bceededeb4a",
+            "sha256:622d1ded7dba6f2fec5c26626493e3c920debd014aaf8ebaaa25568bd3d3d235",
+            "sha256:5fc04b2a063ecf811f2ce134577c23bde215633cdae844119820db3933bd013e",
+            "sha256:59423e5c7ceabeb73bf9fb2b54f6e5f7668718c157965bbfe4c2d15ed9f0079c",
+            "sha256:dc7acdda081cbbd8f9bee44001ce5d2013130a0f8a17d48347366be24d070de7"
+          ],
+          "prefixes_u64": [
+            "0x7CA457E48BBAE641",
+            "0x622D1DED7DBA6F2F",
+            "0x5FC04B2A063ECF81",
+            "0x59423E5C7CEABEB7",
+            "0xDC7ACDDA081CBBD8"
+          ],
+          "fields": [
+            {
+              "name": "UserId",
+              "type": "string"
+            },
+            {
+              "name": "DeviceKey",
+              "type": "bytes"
+            },
+            {
+              "name": "Ticket",
+              "type": "bytes"
+            },
+            {
+              "name": "TicketLifetimeMs",
+              "type": "u32"
+            },
+            {
+              "name": "Providers",
+              "type": "Array<string>"
+            }
+          ]
+        }
+      }
+    },
+    "SignOutEverywhereRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:4cd2ed9d7cebff065210ea56768780d14074a6161ccea8dde154d94ac54c50b3",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [],
+      "messages": {
+        "rpc": {
+          "id": "0x1771C176",
+          "fingerprint": "sha256:20f087279cf5ab18864f4cf231b233213ac24e4b51db0bdefff28caa171673bb",
+          "fingerprint_u64": "0x20F087279CF5AB18",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "UnlinkRequest": {
+      "source": "Models/Player.cs",
+      "fingerprint": "sha256:2f2004f1a6153050976d8a9475ff6010607ae6153bec896d49a46c5809a0f98f",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Provider",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x431460D5",
+          "fingerprint": "sha256:998f3ae6ce850c1c92f9558f672514a08b86da5b193f9b04072ef36ae765c58a",
+          "fingerprint_u64": "0x998F3AE6CE850C1C",
+          "prefixes": [
+            "sha256:998f3ae6ce850c1c92f9558f672514a08b86da5b193f9b04072ef36ae765c58a"
+          ],
+          "prefixes_u64": [
+            "0x998F3AE6CE850C1C"
+          ],
+          "fields": [
+            {
+              "name": "Provider",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "WatchTicketRequest": {
+      "source": "Models/Matchmaking.cs",
+      "fingerprint": "sha256:524951372b5b420cec838233c984aad08f289692d1424f72983d6da497fb4508",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "TicketId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x23E059C9",
+          "fingerprint": "sha256:cefd4d0000fd5e7feea906bc204dd4b1490ea4e3856f31929a3cd3c1458ccfb8",
+          "fingerprint_u64": "0xCEFD4D0000FD5E7F",
+          "prefixes": [
+            "sha256:cefd4d0000fd5e7feea906bc204dd4b1490ea4e3856f31929a3cd3c1458ccfb8"
+          ],
+          "prefixes_u64": [
+            "0xCEFD4D0000FD5E7F"
+          ],
+          "fields": [
+            {
+              "name": "TicketId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,369 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Fomoxa.Networking;
+using Fomoxa.Networking.Sessions;
+using Fomoxa.Relay.Edge;
+
+namespace Fomoxa.Relay.Transports
+{
+    public sealed class RelayRooms : IDisposable
+    {
+        internal static readonly TimeSpan MatchGrantLifetime = TimeSpan.FromSeconds(15);
+
+        private readonly RelayTransportFactory factory;
+        private readonly RelayTransportRunner runner;
+        private readonly Func<(ServerManager Server, ClientManager Client)> managers;
+        private RoomEntry? pending;
+
+        public RelayRooms(RelayTransportFactory factory, RelayTransportRunner runner, Func<(ServerManager Server, ClientManager Client)> managers)
+        {
+            this.factory = factory ?? throw new ArgumentNullException(nameof(factory));
+            this.runner = runner ?? throw new ArgumentNullException(nameof(runner));
+            this.managers = managers ?? throw new ArgumentNullException(nameof(managers));
+            Matchmaking = new RelayMatchmaking(this);
+            runner.OnRoomOpened += room => Enter(RelayRole.Host, room);
+            runner.OnRoomEntered += room => Enter(RelayRole.Client, room);
+            runner.OnError += Follow;
+        }
+
+        public RelayMatchmaking Matchmaking { get; }
+
+        internal RoomEntry? Match => pending?.IsMatch == true ? pending : null;
+
+        internal TimeSpan Now => factory.Now;
+
+        public Task<RelayRoom> CreateRoom(RoomOptions? options = null, bool asPlayer = true, CancellationToken cancellation = default)
+        {
+            if (!factory.Settings.CanHost)
+            {
+                throw new PlatformNotSupportedException("a game in a browser cannot host a room; create the room in another build of the game and join it here");
+            }
+
+            RoomOptions wanted = options ?? factory.Settings.Room;
+            var request = new CreateRoomRequest { RoomToken = factory.Settings.RoomToken, Region = factory.Settings.Region, Options = wanted };
+            return Begin(
+                RelayRole.Host,
+                asPlayer,
+                cancellation,
+                token => factory.Edge.CreateRoom(request, token),
+                (entry, created) => StartHost(entry, created, wanted));
+        }
+
+        public Task<RelayRoom> JoinRoom(string roomCode, CancellationToken cancellation = default)
+        {
+            if (string.IsNullOrEmpty(roomCode))
+            {
+                throw new ArgumentException("joining a room needs its room code", nameof(roomCode));
+            }
+
+            return Begin(RelayRole.Client, true, cancellation, token => factory.Join(roomCode, token), StartClient);
+        }
+
+        public Task<RelayRoom> QuickJoin(string filter = "", RoomOptions? create = null, bool asPlayer = true, CancellationToken cancellation = default)
+        {
+            RoomOptions? wanted = factory.Settings.CanHost ? create : null;
+            var request = new QuickJoinRequest
+            {
+                Region = factory.Settings.Region,
+                Filter = filter,
+                Create = wanted != null,
+                RoomToken = wanted == null ? "" : factory.Settings.RoomToken,
+                Options = wanted ?? new RoomOptions(),
+            };
+            return Begin(
+                RelayRole.Client,
+                asPlayer,
+                cancellation,
+                token => factory.Edge.QuickJoin(request, token),
+                (entry, found) => StartFound(entry, found, request.Options));
+        }
+
+        public Task<ListRoomsResponse> ListRooms(string filter = "", ushort pageSize = 0, string after = "", CancellationToken cancellation = default)
+        {
+            var request = new ListRoomsRequest { Region = factory.Settings.Region, Filter = filter, PageSize = pageSize, After = after };
+            return factory.Edge.ListRooms(request, cancellation);
+        }
+
+        public Task SetRoomProperties(RoomOptions options, CancellationToken cancellation = default)
+        {
+            if (options == null)
+            {
+                throw new ArgumentNullException(nameof(options));
+            }
+
+            RelayRoom room = factory.Room ?? throw NoOpenRoom();
+            var request = new SetRoomPropertiesRequest
+            {
+                RoomId = room.RoomId,
+                HostKey = room.HostKey,
+                Name = options.Name,
+                Visible = options.Visible,
+                Open = options.Open,
+                Properties = options.Properties,
+                FilteredKeys = options.FilteredKeys,
+            };
+            return factory.Edge.SetRoomProperties(request, cancellation);
+        }
+
+        public void LeaveRoom()
+        {
+            (ServerManager server, ClientManager client) = managers();
+            RoomEntry? entry = pending;
+            pending = null;
+            client.StopConnection();
+            server.StopConnection();
+            entry?.Cancel();
+        }
+
+        public bool Ban(ulong peerId)
+        {
+            RelayListener host = factory.Host ?? throw NoOpenRoom();
+            (ServerManager server, ClientManager client) = managers();
+            return peerId != client.LocalPeerId && host.Ban(() => server.Disconnect(peerId));
+        }
+
+        public void Tick()
+        {
+            RoomEntry? entry = pending;
+            if (entry == null)
+            {
+                return;
+            }
+
+            if (entry.Cancellation.IsCancellationRequested)
+            {
+                Abandon(entry);
+            }
+            else if (!entry.Started)
+            {
+                StartWhenAnswered(entry);
+            }
+            else if (entry.WasStoppedByCore && entry.LastError == null)
+            {
+                Abandon(entry);
+            }
+            else if (entry.WasStoppedByCore || entry.IsOverdue(factory.Now))
+            {
+                runner.Raise(new RelayTransportError(entry.Role, entry.LastError!, true));
+            }
+        }
+
+        public void Dispose()
+        {
+            RoomEntry? entry = pending;
+            pending = null;
+            entry?.Cancel();
+        }
+
+        internal Task<RelayRoom> FindMatch(string queue, IEnumerable<RoomProperty>? attributes, bool asPlayer, CancellationToken cancellation)
+        {
+            RelayTransportSettings settings = factory.Settings;
+            var request = new EnqueueRequest
+            {
+                Queue = queue,
+                RoomToken = settings.CanHost ? settings.RoomToken : "",
+                CanHost = settings.CanHost,
+                Device = (byte)settings.Device,
+                Attributes = attributes?.ToList() ?? new List<RoomProperty>(),
+            };
+            Task<RelayRoom> entered = Begin(
+                RelayRole.Client,
+                asPlayer,
+                cancellation,
+                token => factory.Edge.FindMatch(request, settings.Region, token),
+                StartMatch);
+            pending!.IsMatch = true;
+            return entered;
+        }
+
+        private static InvalidOperationException NoOpenRoom() =>
+            new InvalidOperationException("this game is not the host of an open room");
+
+        private static void RequireNoRoom(ServerManager server, ClientManager client)
+        {
+            if (server.State != ServerState.Stopped || client.State != ConnectionState.Stopped)
+            {
+                throw new InvalidOperationException("the game is already in a room or connected; call LeaveRoom first");
+            }
+        }
+
+        private Task<RelayRoom> Begin<T>(RelayRole role, bool asPlayer, CancellationToken cancellation, Func<CancellationToken, Task<T>> ask, Action<RoomEntry, T> start)
+        {
+            if (pending != null)
+            {
+                throw new InvalidOperationException("the game is already entering a room; wait for that call or call LeaveRoom first");
+            }
+
+            (ServerManager server, ClientManager client) = managers();
+            RequireNoRoom(server, client);
+            client.StopConnection();
+            var entry = new RoomEntry(role, server, client, asPlayer, factory.Now, cancellation);
+            Task<T> answer = ask(entry.Cancellation);
+            entry.Answer = answer;
+            entry.Start = () => start(entry, answer.Result);
+            pending = entry;
+            return entry.Entered;
+        }
+
+        private void StartWhenAnswered(RoomEntry entry)
+        {
+            if (!entry.Answer.IsCompleted)
+            {
+                return;
+            }
+
+            entry.Started = true;
+            if (entry.Answer.Status != TaskStatus.RanToCompletion)
+            {
+                runner.Raise(new RelayTransportError(entry.Role, RelayErrors.Of(entry.Answer), true));
+                return;
+            }
+
+            try
+            {
+                entry.Start();
+            }
+            catch (Exception error)
+            {
+                pending = null;
+                entry.Fail(error);
+            }
+            finally
+            {
+                factory.ForgetPrepared();
+            }
+        }
+
+        private void StartFound(RoomEntry entry, QuickJoinResponse found, RoomOptions options)
+        {
+            if (found.Created)
+            {
+                entry.Role = RelayRole.Host;
+                var created = new CreateRoomResponse
+                {
+                    RoomId = found.RoomId,
+                    RoomCode = found.RoomCode,
+                    NodeAddress = found.NodeAddress,
+                    NodePort = found.NodePort,
+                    NodeWebSocketUrl = found.NodeWebSocketUrl,
+                    Grant = found.Grant,
+                    HostKey = found.HostKey,
+                };
+                StartHost(entry, created, options);
+                return;
+            }
+
+            StartClient(entry, new JoinRoomResponse
+            {
+                RoomId = found.RoomId,
+                RoomCode = found.RoomCode,
+                NodeAddress = found.NodeAddress,
+                NodePort = found.NodePort,
+                NodeWebSocketUrl = found.NodeWebSocketUrl,
+                Grant = found.Grant,
+            });
+        }
+
+        private void StartMatch(RoomEntry entry, MatchFound found)
+        {
+            entry.Renew(factory.Now);
+            entry.Role = found.Host ? RelayRole.Host : RelayRole.Client;
+            Matchmaking.Announce(new RelayRoom(found.RoomId, found.RoomCode, found.HostKey));
+            if (pending != entry)
+            {
+                return;
+            }
+
+            RequireNoRoom(entry.Server, entry.Client);
+            if (found.Host)
+            {
+                var created = new CreateRoomResponse
+                {
+                    RoomId = found.RoomId,
+                    RoomCode = found.RoomCode,
+                    NodeAddress = found.NodeAddress,
+                    NodePort = found.NodePort,
+                    NodeWebSocketUrl = found.NodeWebSocketUrl,
+                    Grant = found.Grant,
+                    HostKey = found.HostKey,
+                };
+                StartHost(entry, created, null, factory.Now + MatchGrantLifetime);
+                return;
+            }
+
+            StartClient(entry, new JoinRoomResponse
+            {
+                RoomId = found.RoomId,
+                RoomCode = found.RoomCode,
+                NodeAddress = found.NodeAddress,
+                NodePort = found.NodePort,
+                NodeWebSocketUrl = found.NodeWebSocketUrl,
+                Grant = found.Grant,
+            });
+        }
+
+        private void StartHost(RoomEntry entry, CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt = null)
+        {
+            factory.Prepare(created, options, grantEndsAt);
+            entry.Server.StartConnection(0);
+        }
+
+        private void StartClient(RoomEntry entry, JoinRoomResponse joined)
+        {
+            RequireNoRoom(entry.Server, entry.Client);
+            factory.Prepare(joined);
+            entry.Client.StartConnection(joined.RoomId, 0);
+        }
+
+        private void Enter(RelayRole role, RelayRoom room)
+        {
+            RoomEntry? entry = pending;
+            if (entry == null || !entry.Started || entry.Role != role || entry.WasStoppedByCore)
+            {
+                return;
+            }
+
+            if (role == RelayRole.Host && entry.AsPlayer && entry.Client.State == ConnectionState.Stopped)
+            {
+                entry.Client.StartConnection(room.RoomId, 0);
+            }
+
+            pending = null;
+            entry.Complete(room);
+        }
+
+        private void Follow(RelayTransportError error)
+        {
+            RoomEntry? entry = pending;
+            if (entry == null || !entry.Started || entry.Role != error.Role)
+            {
+                return;
+            }
+
+            entry.LastError = error.Error;
+            if (error.IsFinal)
+            {
+                pending = null;
+                entry.Fail(new RelayException(error.Error));
+            }
+        }
+
+        private void Abandon(RoomEntry entry)
+        {
+            pending = null;
+            if (entry.Started && entry.Role == RelayRole.Host)
+            {
+                entry.Server.StopConnection();
+            }
+            else if (entry.Started)
+            {
+                entry.Client.StopConnection();
+            }
+
+            entry.Cancel();
+        }
+    }
+}

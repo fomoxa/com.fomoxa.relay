@@ -1,0 +1,968 @@
+{
+  "schema_version": 1,
+  "generator": "fomoxac 0.2.4",
+  "fingerprint": "sha256:a0c0ce62304ebf353d75da201d0d18684120cea53d8839c690863cb0d4be6156",
+  "fingerprint_u64": "0xA0C0CE62304EBF35",
+  "models": {
+    "Ban": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:b4aaf51d879b50189ca6fdb1d4410d0ea2f01e99af74aad392883f2c89e93c08",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "DeviceId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x2AF04F53",
+          "fingerprint": "sha256:850d6d6520c29ef202bb83d376dc1e8193f8a3b17c4745724b6c1b7e50f3cea1",
+          "fingerprint_u64": "0x850D6D6520C29EF2",
+          "prefixes": [
+            "sha256:850d6d6520c29ef202bb83d376dc1e8193f8a3b17c4745724b6c1b7e50f3cea1"
+          ],
+          "prefixes_u64": [
+            "0x850D6D6520C29EF2"
+          ],
+          "fields": [
+            {
+              "name": "DeviceId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "DirectClosed": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:adebcaf8bd965d461c068428280163d23d6e9226a550d1dc0879d34a4bc0d630",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [],
+      "messages": {
+        "wire": {
+          "id": "0x7260FBBD",
+          "fingerprint": "sha256:f98672e21fd5de2427fd9141723be3c052f322a1647ce587e3d6e1f2880080b3",
+          "fingerprint_u64": "0xF98672E21FD5DE24",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "DirectKey": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:b4db08ff221da2c736b153e8a7014b0d1bd63f70782457f7f0f822d661dc22b3",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Peer",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Epoch",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Key",
+          "type": "bytes",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Address",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "LocalAddress",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0xA43C092C",
+          "fingerprint": "sha256:3de334567f475113d2aa7cb5926a92cd129cd2380ebf91aa5065b6d4739c8793",
+          "fingerprint_u64": "0x3DE334567F475113",
+          "prefixes": [
+            "sha256:e5ebf00d83b409986461736ebfcf5527f0c55a76284ef19229c5489deb1d091c",
+            "sha256:f82955f1a728bcd27ff5ea59d7a26dab80a1eb38561a4590826dcfc50822fa19",
+            "sha256:e4451641b07eb340c39e05b2710dde367b428d90b323eb99d64e4241e606252e",
+            "sha256:e80c6d1e7ab6049c4b1c957eb018fb3a60d41dfb21defe2bf590c0ace7e2b54b",
+            "sha256:3de334567f475113d2aa7cb5926a92cd129cd2380ebf91aa5065b6d4739c8793"
+          ],
+          "prefixes_u64": [
+            "0xE5EBF00D83B40998",
+            "0xF82955F1A728BCD2",
+            "0xE4451641B07EB340",
+            "0xE80C6D1E7AB6049C",
+            "0x3DE334567F475113"
+          ],
+          "fields": [
+            {
+              "name": "Peer",
+              "type": "u16"
+            },
+            {
+              "name": "Epoch",
+              "type": "u32"
+            },
+            {
+              "name": "Key",
+              "type": "bytes"
+            },
+            {
+              "name": "Address",
+              "type": "string"
+            },
+            {
+              "name": "LocalAddress",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "DirectKeyReceived": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:ee352d1604e2a99b0d16476935b016a89c24500d90cc1d17c80c3052ce68d59d",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Peer",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Epoch",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x6985127C",
+          "fingerprint": "sha256:99698d0ab04774b244f7920d26b8cc91fe9f6c18c6a99eadea2bb9a0a3c10533",
+          "fingerprint_u64": "0x99698D0AB04774B2",
+          "prefixes": [
+            "sha256:a79ce5c0599cdd7ef3956d19164c9c3ec06c3c9cb96640d504aa5c7f626839d1",
+            "sha256:99698d0ab04774b244f7920d26b8cc91fe9f6c18c6a99eadea2bb9a0a3c10533"
+          ],
+          "prefixes_u64": [
+            "0xA79CE5C0599CDD7E",
+            "0x99698D0AB04774B2"
+          ],
+          "fields": [
+            {
+              "name": "Peer",
+              "type": "u16"
+            },
+            {
+              "name": "Epoch",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "DirectOffer": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:45a810a62cd6907153d57580fd6cb0eaaee810b5b03c34c38d502ac78291845b",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "SessionId",
+          "type": "u64",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "NatPort",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0xA3C219E7",
+          "fingerprint": "sha256:5011146c749921779239cf55bc70f7cce2ec9ab603fec2bc3d5f9176885cf580",
+          "fingerprint_u64": "0x5011146C74992177",
+          "prefixes": [
+            "sha256:e95d3e4687d0a1df7a200cc42dad1d57ee3fc970ee1d113bdba9c8616abea76a",
+            "sha256:5011146c749921779239cf55bc70f7cce2ec9ab603fec2bc3d5f9176885cf580"
+          ],
+          "prefixes_u64": [
+            "0xE95D3E4687D0A1DF",
+            "0x5011146C74992177"
+          ],
+          "fields": [
+            {
+              "name": "SessionId",
+              "type": "u64"
+            },
+            {
+              "name": "NatPort",
+              "type": "u16"
+            }
+          ]
+        }
+      }
+    },
+    "DirectProbe": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:3d5c15bc315940247dc93951dd56c16bb63ad1f04e4c1dcd9e71ace4212abd51",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Stamp",
+          "type": "u64",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "NodeRttMs",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Padding",
+          "type": "bytes",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x56D88236",
+          "fingerprint": "sha256:2d9ed5853b2d65b0f2b90f17caa20879c3e90fd144e4def2f13b595c4e718ebc",
+          "fingerprint_u64": "0x2D9ED5853B2D65B0",
+          "prefixes": [
+            "sha256:7f2a33a7e39dbdf040c7766eb0342e20600374ce97dd5c8ef205c4953561eea3",
+            "sha256:8e40985012b26b9f306999a55a118f3fec90730bd6ae39d518913ec422b0364e",
+            "sha256:2d9ed5853b2d65b0f2b90f17caa20879c3e90fd144e4def2f13b595c4e718ebc"
+          ],
+          "prefixes_u64": [
+            "0x7F2A33A7E39DBDF0",
+            "0x8E40985012B26B9F",
+            "0x2D9ED5853B2D65B0"
+          ],
+          "fields": [
+            {
+              "name": "Stamp",
+              "type": "u64"
+            },
+            {
+              "name": "NodeRttMs",
+              "type": "u32"
+            },
+            {
+              "name": "Padding",
+              "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "DirectProbeAnswer": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:3dcd56713d336c4623d2bec8c299b858073793e4ddc9745acb0fb1e023ad9351",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Stamp",
+          "type": "u64",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x6F75A9F4",
+          "fingerprint": "sha256:ac496273a28abccaa24778b1a0095ca7282e928b09366e760fa69f6e3d09b4ea",
+          "fingerprint_u64": "0xAC496273A28ABCCA",
+          "prefixes": [
+            "sha256:ac496273a28abccaa24778b1a0095ca7282e928b09366e760fa69f6e3d09b4ea"
+          ],
+          "prefixes_u64": [
+            "0xAC496273A28ABCCA"
+          ],
+          "fields": [
+            {
+              "name": "Stamp",
+              "type": "u64"
+            }
+          ]
+        }
+      }
+    },
+    "DirectReady": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:566026116000af95460254a227b5c511e005060de3115f023923cea48d4e1300",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Stamp",
+          "type": "u64",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "LocalAddress",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x6AABBBC6",
+          "fingerprint": "sha256:541bea8d5870fdb120482999404eaff9cf38f129e8f1535506ee30cb89764f5e",
+          "fingerprint_u64": "0x541BEA8D5870FDB1",
+          "prefixes": [
+            "sha256:e42b6216b200aea7c118a26b18a2b97ccdcca0f11436718460f84a4b048e2ff0",
+            "sha256:541bea8d5870fdb120482999404eaff9cf38f129e8f1535506ee30cb89764f5e"
+          ],
+          "prefixes_u64": [
+            "0xE42B6216B200AEA7",
+            "0x541BEA8D5870FDB1"
+          ],
+          "fields": [
+            {
+              "name": "Stamp",
+              "type": "u64"
+            },
+            {
+              "name": "LocalAddress",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "DirectReport": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:370495d28b956951d270cacc97651a1771a130824a219f2b841d8fecef858ce9",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Platform",
+          "type": "u8",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Result",
+          "type": "u8",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "OpeningMs",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "DirectRttMs",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "RelayRttMs",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "SilentFalls",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "SlowFalls",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x0641EDFD",
+          "fingerprint": "sha256:0588535df946d799fed724773a7570dd0eaba86fd1386e94c4d52b9b25462e63",
+          "fingerprint_u64": "0x0588535DF946D799",
+          "prefixes": [
+            "sha256:f4009471b0ab970152667fd0d607fd64c47e10bcc22042add6c61304f158b912",
+            "sha256:cdfd368d59510c161d1a0df9ebd5ee22e79b892615b17556a29cb10d9dc43036",
+            "sha256:4ae9d7b069163d665221aec17653552ab1cb9fe359507bae44389162b6de619e",
+            "sha256:44d89a72795813d881c2b0a32bb7d51de24e124b530a7bf5786a75bb6f180e97",
+            "sha256:2e7c030b843d5b55d1d18825abf127eee093c88e7a58c6b4cc0522fa17228bdc",
+            "sha256:532a6be055465beafd8bb0d54f8b422b53d910f4ee3d805c959a5f1f604dea8f",
+            "sha256:0588535df946d799fed724773a7570dd0eaba86fd1386e94c4d52b9b25462e63"
+          ],
+          "prefixes_u64": [
+            "0xF4009471B0AB9701",
+            "0xCDFD368D59510C16",
+            "0x4AE9D7B069163D66",
+            "0x44D89A72795813D8",
+            "0x2E7C030B843D5B55",
+            "0x532A6BE055465BEA",
+            "0x0588535DF946D799"
+          ],
+          "fields": [
+            {
+              "name": "Platform",
+              "type": "u8"
+            },
+            {
+              "name": "Result",
+              "type": "u8"
+            },
+            {
+              "name": "OpeningMs",
+              "type": "u32"
+            },
+            {
+              "name": "DirectRttMs",
+              "type": "u32"
+            },
+            {
+              "name": "RelayRttMs",
+              "type": "u32"
+            },
+            {
+              "name": "SilentFalls",
+              "type": "u32"
+            },
+            {
+              "name": "SlowFalls",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "Kick": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:39c917ea4c79e2ebcc53936e687d64dd194c313b7c5e531a0b568def752afe46",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Peer",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0xC2E0A5D2",
+          "fingerprint": "sha256:5365c9a71f213ae9dc8dbccb152ab2d4a1eebaf711c5ea0efe4ad1f2233ea123",
+          "fingerprint_u64": "0x5365C9A71F213AE9",
+          "prefixes": [
+            "sha256:5365c9a71f213ae9dc8dbccb152ab2d4a1eebaf711c5ea0efe4ad1f2233ea123"
+          ],
+          "prefixes_u64": [
+            "0x5365C9A71F213AE9"
+          ],
+          "fields": [
+            {
+              "name": "Peer",
+              "type": "u16"
+            }
+          ]
+        }
+      }
+    },
+    "PeerJoined": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:9c10feab48f4321590c40139068dbe5a63e9a1e79ab4f8720e9b4ec8b2597b67",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Peer",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "DeviceId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0xDF428B4E",
+          "fingerprint": "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3",
+          "fingerprint_u64": "0x2124EF9B971C8199",
+          "prefixes": [
+            "sha256:45dbd9622bb6bde7de6dd1bdd4d2479886cedfee07028e15f295cfd1fb43b003",
+            "sha256:37fff69c70299aa666fdb270bc12cd1bb93eb81779fe288d028d2a78a4ac7e18",
+            "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3"
+          ],
+          "prefixes_u64": [
+            "0x45DBD9622BB6BDE7",
+            "0x37FFF69C70299AA6",
+            "0x2124EF9B971C8199"
+          ],
+          "fields": [
+            {
+              "name": "Peer",
+              "type": "u16"
+            },
+            {
+              "name": "DeviceId",
+              "type": "string"
+            },
+            {
+              "name": "UserId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PeerLeft": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:a3b82603b4a63b7f7ff8ab91670dfa883750153148d0e6a5b6b2b9fef6825131",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Peer",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Reason",
+          "type": "u8",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0xF3D935BF",
+          "fingerprint": "sha256:abd269768a6083e326ddc27ef03d9228384ce12cc7a63e01019057b00f0364a1",
+          "fingerprint_u64": "0xABD269768A6083E3",
+          "prefixes": [
+            "sha256:9f402289e50a910205a61780813f7a3f275f6baa307ed19d303cf5b79dac573c",
+            "sha256:abd269768a6083e326ddc27ef03d9228384ce12cc7a63e01019057b00f0364a1"
+          ],
+          "prefixes_u64": [
+            "0x9F402289E50A9102",
+            "0xABD269768A6083E3"
+          ],
+          "fields": [
+            {
+              "name": "Peer",
+              "type": "u16"
+            },
+            {
+              "name": "Reason",
+              "type": "u8"
+            }
+          ]
+        }
+      }
+    },
+    "Ping": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:d5b2663e086e4183f542d03fae9488deb3872fb5f3f4c64c95b6fd0be3f6ff0a",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [],
+      "messages": {
+        "wire": {
+          "id": "0xB03A9F86",
+          "fingerprint": "sha256:2091e26a58f6fb4738f85bc552026c65e398d974b28a0a0337bc7a0d66671817",
+          "fingerprint_u64": "0x2091E26A58F6FB47",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "Pong": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:6bfbadf14a6b2ad6c2a6f6e6f5f3d57461525d466871d851ab8418525a9afe0e",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [],
+      "messages": {
+        "wire": {
+          "id": "0x6F9E37A8",
+          "fingerprint": "sha256:6464b8a2362d6ee5421a7fdb8c4ba2608dd39dc00cc91d4bdb2a5e9c5443ca18",
+          "fingerprint_u64": "0x6464B8A2362D6EE5",
+          "prefixes": [],
+          "prefixes_u64": [],
+          "fields": []
+        }
+      }
+    },
+    "Refused": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:30818757b709921cfa94fcc73ad3809489094042753243cbab103d6e5c46b83f",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Code",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x311C797D",
+          "fingerprint": "sha256:18be951bc44acfe084e7c8fa4a308cac62758f886f36bd8b64684c0aded7ccda",
+          "fingerprint_u64": "0x18BE951BC44ACFE0",
+          "prefixes": [
+            "sha256:18be951bc44acfe084e7c8fa4a308cac62758f886f36bd8b64684c0aded7ccda"
+          ],
+          "prefixes_u64": [
+            "0x18BE951BC44ACFE0"
+          ],
+          "fields": [
+            {
+              "name": "Code",
+              "type": "u16"
+            }
+          ]
+        }
+      }
+    },
+    "RelayGrantData": {
+      "source": "Models/Grant.cs",
+      "fingerprint": "sha256:3caad9b478d0de591714ffb17925c7f007509bad4e11b07877d697fd245e5950",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "AppId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Role",
+          "type": "u8",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "ReservationId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "DirectAllowed",
+          "type": "bool",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "DeviceId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "HostGrantId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "EmptyRoomMs",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "SessionPacketsPerSecond",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "SessionBytesPerSecond",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "AppSessions",
+          "type": "u32",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "Lobby",
+          "type": "bytes",
+          "codecs": [
+            "wire"
+          ]
+        },
+        {
+          "name": "LobbyVersion",
+          "type": "u64",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x4A20A008",
+          "fingerprint": "sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85",
+          "fingerprint_u64": "0xBC0CA2C81C54AB01",
+          "prefixes": [
+            "sha256:80ad9675a8cd678152785974cd7530f71841bf397ead55d388ca3d2c2e2cbe25",
+            "sha256:7c44e69481761396b38d0172884cad669b7d1238d02b74ab3b96fe4556e85e28",
+            "sha256:9445377c1ee15bd6ff18f40bb2aabf936f6adfed7450b6356a1bf77926e90278",
+            "sha256:ee10195bb826c43b99089ae6506f5ae261d069bb7067f439e246a620862030d2",
+            "sha256:415d1f839cd0b98099de4de0b7e70f0058e9a556cbacc1f5c8348d779dc58912",
+            "sha256:c1d7d8befba0ad85d5149618a3a66afd927f597b700b995849b82c0e2ad7809c",
+            "sha256:4f645c0d91a2b4bda07b8a9dfb5e63216a85cb4b4c269d781eb49a9b1c8a583f",
+            "sha256:0e7c73e0a2bb0d38d412c23c3128d4f7f63d5494bee7959d5ae71f5f9067900a",
+            "sha256:fc8f751eb3bbe1fa04fad304c2ef7fd9ef432290c254b3115468ff6cc591b682",
+            "sha256:368b480488d2747b410c739ab18180dd484fd59bca11d34e3d0d93c72a5b5a16",
+            "sha256:fd508e0b56036f2077741b19a2176f2c4f1d63798708becd98a83b8d288fa7eb",
+            "sha256:34d0702237473b4adb9124d0bb209a1c4b7d76df68cc3ba63e5ba2579cae8711",
+            "sha256:8b67f01090feb0b8f81e26b2b07b97d81384a85c0daeaba2c5b3185866a2b87c",
+            "sha256:867202725a77d205ccac5859f7a046a984d017e2ed2549809a5a41d792fb541a",
+            "sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85"
+          ],
+          "prefixes_u64": [
+            "0x80AD9675A8CD6781",
+            "0x7C44E69481761396",
+            "0x9445377C1EE15BD6",
+            "0xEE10195BB826C43B",
+            "0x415D1F839CD0B980",
+            "0xC1D7D8BEFBA0AD85",
+            "0x4F645C0D91A2B4BD",
+            "0x0E7C73E0A2BB0D38",
+            "0xFC8F751EB3BBE1FA",
+            "0x368B480488D2747B",
+            "0xFD508E0B56036F20",
+            "0x34D0702237473B4A",
+            "0x8B67F01090FEB0B8",
+            "0x867202725A77D205",
+            "0xBC0CA2C81C54AB01"
+          ],
+          "fields": [
+            {
+              "name": "AppId",
+              "type": "string"
+            },
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "Role",
+              "type": "u8"
+            },
+            {
+              "name": "ReservationId",
+              "type": "string"
+            },
+            {
+              "name": "DirectAllowed",
+              "type": "bool"
+            },
+            {
+              "name": "DeviceId",
+              "type": "string"
+            },
+            {
+              "name": "HostGrantId",
+              "type": "string"
+            },
+            {
+              "name": "UserId",
+              "type": "string"
+            },
+            {
+              "name": "MaxPlayers",
+              "type": "u16"
+            },
+            {
+              "name": "EmptyRoomMs",
+              "type": "u32"
+            },
+            {
+              "name": "SessionPacketsPerSecond",
+              "type": "u32"
+            },
+            {
+              "name": "SessionBytesPerSecond",
+              "type": "u32"
+            },
+            {
+              "name": "AppSessions",
+              "type": "u32"
+            },
+            {
+              "name": "Lobby",
+              "type": "bytes"
+            },
+            {
+              "name": "LobbyVersion",
+              "type": "u64"
+            }
+          ]
+        }
+      }
+    },
+    "RoomClosed": {
+      "source": "Models/Control.cs",
+      "fingerprint": "sha256:772926443b510695c1fa5daa2aaa10c16297c9923c7be2906e17c32a8b82668d",
+      "codecs": [
+        "wire"
+      ],
+      "fields": [
+        {
+          "name": "Code",
+          "type": "u16",
+          "codecs": [
+            "wire"
+          ]
+        }
+      ],
+      "messages": {
+        "wire": {
+          "id": "0x6E798808",
+          "fingerprint": "sha256:6b28254fd3c7a6d48c484629966ef18e6db96d30b1ce5020456eb8f52d9cfd20",
+          "fingerprint_u64": "0x6B28254FD3C7A6D4",
+          "prefixes": [
+            "sha256:6b28254fd3c7a6d48c484629966ef18e6db96d30b1ce5020456eb8f52d9cfd20"
+          ],
+          "prefixes_u64": [
+            "0x6B28254FD3C7A6D4"
+          ],
+          "fields": [
+            {
+              "name": "Code",
+              "type": "u16"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Rooms
+
+A room lives on the machine of the player who created it: the host. The host runs the game for everyone, and the other players are clients.
+
+The calls are in `Fomoxa.Relay`. `RelayRoom` is in `Fomoxa.Relay.Transports`, and `RoomOptions` and `RoomProperty` are in `Fomoxa.Relay.Edge`.
+
+## Create a room
+
+`CreateRoom` returns when the room is open. The host also plays, unless you pass `asPlayer: false`.
+
+```csharp
+public async Task<string> OpenRoom()
+{
+    RelayRoom room = await FomoxaRelay.CreateRoom(new RoomOptions
+    {
+        Name = "Friday night",
+        MaxPlayers = 8,
+        Visible = false,
+    });
+    return room.RoomCode;
+}
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `Name` | empty | Shown in the room list |
+| `MaxPlayers` | 16 | From 2 to 256, with the host |
+| `Visible` | `true` | Whether the room list and quick join can find it. The code always works |
+| `Open` | `true` | Whether new players may enter |
+| `Properties` | none | Your own values, such as the map or the mode |
+| `FilteredKeys` | none | The properties that the room list shows and filters by |
+| `EmptyRoomMs` | 600000 | How long the room stays open while only the host is in it; `0` means as long as the host stays |
+
+A build needs a room token to create rooms. A build without one can still join them.
+
+## Join by code
+
+```csharp
+public async Task EnterRoom(string code)
+{
+    RelayRoom room = await FomoxaRelay.JoinRoom(code);
+    Debug.Log($"In room {room.RoomCode}, as {(room.IsHost ? "the host" : "a client")}");
+}
+```
+
+A code has six characters. Players may type it in lower case, with spaces or dashes, and may take `O` for `0` or `I` for `1`.
+
+## Change a room
+
+Only the host can do this. The call replaces the name, `Visible`, `Open`, the properties and the filtered keys all at once, so pass the ones you want to keep. `MaxPlayers` and `EmptyRoomMs` cannot change.
+
+```csharp
+public Task CloseTheDoor(RoomOptions current)
+{
+    current.Open = false;
+    return FomoxaRelay.SetRoomProperties(current);
+}
+```
+
+## Leave, and notice the end
+
+`LeaveRoom` stops the connection. When the host leaves, the room ends for everyone. It does not move to another player.
+
+Once you are in a room, trouble arrives through the event of the transport. `IsFinal` means that the connection has been stopped, so show your menu again:
+
+```csharp
+private void OnEnable() => FomoxaRelay.Transport.OnError += Tell;
+
+private void OnDisable() => FomoxaRelay.Transport.OnError -= Tell;
+
+private void Tell(RelayTransportError trouble)
+{
+    if (trouble.IsFinal)
+    {
+        Debug.Log($"The room is over: {trouble.Error.Message}");
+    }
+}
+```
+
+## Cancel
+
+Every call takes a `CancellationToken`. `LeaveRoom` also cancels a call that is still waiting. While you are in a room, or on the way into one, another call throws `InvalidOperationException`.

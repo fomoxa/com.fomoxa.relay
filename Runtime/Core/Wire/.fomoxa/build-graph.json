@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "generator": "fomoxac 0.2.4",
+  "schema_fingerprint": "sha256:a0c0ce62304ebf353d75da201d0d18684120cea53d8839c690863cb0d4be6156",
+  "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
+  "sources": {
+    "Models/Control.cs": {
+      "models": [
+        "Ban",
+        "DirectClosed",
+        "DirectKey",
+        "DirectKeyReceived",
+        "DirectOffer",
+        "DirectProbe",
+        "DirectProbeAnswer",
+        "DirectReady",
+        "DirectReport",
+        "Kick",
+        "PeerJoined",
+        "PeerLeft",
+        "Ping",
+        "Pong",
+        "Refused",
+        "RoomClosed"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayWireCodecs/BanWireCodec.cs",
+          "model": "Ban",
+          "codec": "wire",
+          "fingerprint": "sha256:850d6d6520c29ef202bb83d376dc1e8193f8a3b17c4745724b6c1b7e50f3cea1",
+          "sha256": "daedf999cfe3ab25c61c341d7b5eb5d588fee87b75105cb374f3ed3c55566038"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectClosedWireCodec.cs",
+          "model": "DirectClosed",
+          "codec": "wire",
+          "fingerprint": "sha256:f98672e21fd5de2427fd9141723be3c052f322a1647ce587e3d6e1f2880080b3",
+          "sha256": "fd6ad5bbffcde2932df52d37347c3fd99c2d95a3a9b475882e68e4ca80319bff"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectKeyWireCodec.cs",
+          "model": "DirectKey",
+          "codec": "wire",
+          "fingerprint": "sha256:3de334567f475113d2aa7cb5926a92cd129cd2380ebf91aa5065b6d4739c8793",
+          "sha256": "635a6b236cd4e9c0a9834b3f576a3fdbf079c9940f28aa66054b8ef54d3bccd5"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectKeyReceivedWireCodec.cs",
+          "model": "DirectKeyReceived",
+          "codec": "wire",
+          "fingerprint": "sha256:99698d0ab04774b244f7920d26b8cc91fe9f6c18c6a99eadea2bb9a0a3c10533",
+          "sha256": "9003ecd66db5f294945d6af1f8a8432f0250df95b1b1147b540e1f937199250c"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectOfferWireCodec.cs",
+          "model": "DirectOffer",
+          "codec": "wire",
+          "fingerprint": "sha256:5011146c749921779239cf55bc70f7cce2ec9ab603fec2bc3d5f9176885cf580",
+          "sha256": "9e4b3aef9a47ea6005dc2d388bfba007663a3a2986141521159f10bd29eab29e"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectProbeWireCodec.cs",
+          "model": "DirectProbe",
+          "codec": "wire",
+          "fingerprint": "sha256:2d9ed5853b2d65b0f2b90f17caa20879c3e90fd144e4def2f13b595c4e718ebc",
+          "sha256": "64a1e6ac24f753249fc0fa2ed38299d803426cf22263cbce5eebca7790836602"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectProbeAnswerWireCodec.cs",
+          "model": "DirectProbeAnswer",
+          "codec": "wire",
+          "fingerprint": "sha256:ac496273a28abccaa24778b1a0095ca7282e928b09366e760fa69f6e3d09b4ea",
+          "sha256": "62e7da2cfdc98a0d6134ed8fe1462d4403791f81d0d0907d13f2dde8367d872c"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectReadyWireCodec.cs",
+          "model": "DirectReady",
+          "codec": "wire",
+          "fingerprint": "sha256:541bea8d5870fdb120482999404eaff9cf38f129e8f1535506ee30cb89764f5e",
+          "sha256": "71f65b2ae87cfd1e23dd57810ad0117669c53cbca7e3f2fcb4bef355c242847d"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/DirectReportWireCodec.cs",
+          "model": "DirectReport",
+          "codec": "wire",
+          "fingerprint": "sha256:0588535df946d799fed724773a7570dd0eaba86fd1386e94c4d52b9b25462e63",
+          "sha256": "530b3b67628bc78fad4cb1f33192fc41bb5cab7a0a24609fa2098f035c4ebf37"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/KickWireCodec.cs",
+          "model": "Kick",
+          "codec": "wire",
+          "fingerprint": "sha256:5365c9a71f213ae9dc8dbccb152ab2d4a1eebaf711c5ea0efe4ad1f2233ea123",
+          "sha256": "6ffe81d7583cc77485ace2cea3b04ef2c502606fb41e5490adaed0fb5d9c41b6"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/PeerJoinedWireCodec.cs",
+          "model": "PeerJoined",
+          "codec": "wire",
+          "fingerprint": "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3",
+          "sha256": "81988c688afdbbb40b6daeb6046d026295cd24f40614459b777ec75b80759b6f"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/PeerLeftWireCodec.cs",
+          "model": "PeerLeft",
+          "codec": "wire",
+          "fingerprint": "sha256:abd269768a6083e326ddc27ef03d9228384ce12cc7a63e01019057b00f0364a1",
+          "sha256": "b6c1e41f84962bb793365480aa5c5ab92beb71166ebcb2ec5bf28b953690221b"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/PingWireCodec.cs",
+          "model": "Ping",
+          "codec": "wire",
+          "fingerprint": "sha256:2091e26a58f6fb4738f85bc552026c65e398d974b28a0a0337bc7a0d66671817",
+          "sha256": "e679bcdcc246cfe2e2dcb1674f4988dbdd36596a70f020a68c669e8e2c399d6e"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/PongWireCodec.cs",
+          "model": "Pong",
+          "codec": "wire",
+          "fingerprint": "sha256:6464b8a2362d6ee5421a7fdb8c4ba2608dd39dc00cc91d4bdb2a5e9c5443ca18",
+          "sha256": "a30c331a444fbd3a99d1049efe78f810ea8cccd309da87b771e4b68e27b8d0c0"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/RefusedWireCodec.cs",
+          "model": "Refused",
+          "codec": "wire",
+          "fingerprint": "sha256:18be951bc44acfe084e7c8fa4a308cac62758f886f36bd8b64684c0aded7ccda",
+          "sha256": "6f047282be0ecc96dd12350d0f698d73b9768809ea2ada4f204f669674447c9c"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/RoomClosedWireCodec.cs",
+          "model": "RoomClosed",
+          "codec": "wire",
+          "fingerprint": "sha256:6b28254fd3c7a6d48c484629966ef18e6db96d30b1ce5020456eb8f52d9cfd20",
+          "sha256": "b7e3c4dd4bcf7fe2aa334a5b1b7938e1116c4c656546e0adce29964dbc4e24fb"
+        }
+      ]
+    },
+    "Models/Grant.cs": {
+      "models": [
+        "RelayGrantData"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayWireCodecs/RelayGrantDataWireCodec.cs",
+          "model": "RelayGrantData",
+          "codec": "wire",
+          "fingerprint": "sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85",
+          "sha256": "428addeb56fbb862e2e4c23d1a4a49d05f579711ee6b84a7eb1a7159aa463fe9"
+        }
+      ]
+    }
+  },
+  "shared": [
+    {
+      "path": "FomoxaRelayWireCodecs/Runtime.cs",
+      "kind": "runtime",
+      "sha256": "899aa035a6f3530a1ab8b8c380d7e5101e5ef28532a316bd56acb8a0eb5d9165"
+    },
+    {
+      "path": "FomoxaRelayWireCodecs/Handshake.cs",
+      "kind": "handshake",
+      "sha256": "8913a1ff0846f530e55523460e40cc391f42b20e88386378591bf599c2f0390d"
+    }
+  ]
+}

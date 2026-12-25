@@ -1,0 +1,21 @@
+{
+    "name": "Fomoxa.Relay.Core",
+    "rootNamespace": "Fomoxa.Relay",
+    "references": [
+        "Fomoxa.Networking",
+        "Fomoxa.Rpc"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Fomoxa.Attributes.dll",
+        "Fomoxa.Net.dll",
+        "BouncyCastle.Cryptography.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

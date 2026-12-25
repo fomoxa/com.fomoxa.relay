@@ -1,0 +1,4 @@
+fomoxac = "0.2.4"
+src = ["Models", "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels"]
+out = "FomoxaRelayEdgeCodecs"
+net_schema = true

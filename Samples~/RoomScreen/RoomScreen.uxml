@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="RoomScreen.uss" />
+    <ui:VisualElement class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="menu" class="menu">
+            <ui:VisualElement name="actions">
+                <ui:VisualElement name="new-room" class="line">
+                    <ui:TextField name="room-name" class="field" max-length="64" placeholder-text="Room name" />
+                    <ui:Button name="create" class="action" text="Create room" />
+                </ui:VisualElement>
+                <ui:VisualElement class="line">
+                    <ui:TextField name="room-code" class="field" placeholder-text="Room code" />
+                    <ui:Button name="join" class="action" text="Join" />
+                </ui:VisualElement>
+                <ui:Button name="quick-join" text="Quick join" />
+                <ui:Button name="find-match" text="Find match" />
+                <ui:VisualElement class="line">
+                    <ui:Label class="title" text="Rooms" />
+                    <ui:Button name="refresh" class="action" text="Refresh" />
+                </ui:VisualElement>
+                <ui:ScrollView name="rooms" class="rooms" />
+                <ui:Label name="rooms-status" class="quiet" />
+                <ui:Button name="more" text="More rooms" />
+            </ui:VisualElement>
+            <ui:Label name="wait-status" class="quiet" />
+            <ui:Button name="cancel" text="Cancel" />
+            <ui:Label name="message" class="message" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bar" class="bar">
+            <ui:Label name="opened-code" class="code" />
+            <ui:Button name="copy" text="Copy" />
+            <ui:Button name="leave" text="Leave" />
+            <ui:Label name="bar-status" class="quiet" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

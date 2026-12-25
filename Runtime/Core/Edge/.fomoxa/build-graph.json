@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "generator": "fomoxac 0.2.4",
+  "schema_fingerprint": "sha256:19e5e57b57f0e6082e0894160ad97d10b7576a6b5019422236e08e96a314a08a",
+  "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
+  "sources": {
+    "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs": {
+      "models": [
+        "FRpcCtx",
+        "FRpcError",
+        "FRpcHealthRequest",
+        "FRpcHealthResponse",
+        "FRpcVoid"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/FRpcCtxRpcCodec.cs",
+          "model": "FRpcCtx",
+          "codec": "rpc",
+          "fingerprint": "sha256:0e639d9a7ba779ae8c6ecbd3eab9df46fa1c8777022f6f4dc1a9a310a786b8de",
+          "sha256": "d1ffc2cd6f77f8234f894768d00107bc5061f17741661cc3ff9eee688b017123"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/FRpcErrorRpcCodec.cs",
+          "model": "FRpcError",
+          "codec": "rpc",
+          "fingerprint": "sha256:d52ba5dd04c646124e63d5f67b9ecb74ac50cd4a9c68a248bb80d2c704a7658f",
+          "sha256": "87b5b27d43cfb303754c68adbaa745c6685a056ef4eb53485c1495dfc466db41"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/FRpcHealthRequestRpcCodec.cs",
+          "model": "FRpcHealthRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:39fb89f8eb3207c74c1cfb92868f0bf57173898081fd777c69872c8eb3a77eed",
+          "sha256": "af5bbf400fa5ba4753b661b1a950bf8334552bb7ee88cf7111f65aa7a5f96384"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/FRpcHealthResponseRpcCodec.cs",
+          "model": "FRpcHealthResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:26b2049d771cfbee1624ff91ac2e23f8e0fcbd76dc9e772db11d278e27d2bb99",
+          "sha256": "6c48018e83f3e2819c0de1869a5bc8c6013b1d39712dace54b0d3208f96dc037"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/FRpcVoidRpcCodec.cs",
+          "model": "FRpcVoid",
+          "codec": "rpc",
+          "fingerprint": "sha256:2b58fe10f955c83386b3b377b64aa08e695dc84d012a391c80da151205c7bac4",
+          "sha256": "b77bdedeca11b64b2be2f8ad0bf49ec22c8bf7226bf9ac0be1b890ce9f02342c"
+        }
+      ]
+    },
+    "Models/About.cs": {
+      "models": [
+        "AboutRequest",
+        "AboutResponse",
+        "RegionNode",
+        "RelayRegion"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/AboutRequestRpcCodec.cs",
+          "model": "AboutRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:cbf72c5556aaf00565c48d388f13945c110eecc48460fc2427e7fec6d78029c3",
+          "sha256": "111c36683351c984bf3aa63c905b4cdbd8703104b125531a1221910045910e77"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/AboutResponseRpcCodec.cs",
+          "model": "AboutResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:93fca6240bb67b4fe927b8211fcc4507358eb79ccf1acfc4f5d5ea152984821d",
+          "sha256": "e0a266ecf721607577efa56efbed8295f98e0713538c1e31accbf4ef504819c9"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/RegionNodeRpcCodec.cs",
+          "model": "RegionNode",
+          "codec": "rpc",
+          "fingerprint": "sha256:d23f3172339c715c9376c6d3a792d0047a1e99151ef2cbf2c22ffebe2d2b088f",
+          "sha256": "f4d161f880bc38e08b9c5a6dd690323fdce5b6940de55189295992f8738e5b69"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/RelayRegionRpcCodec.cs",
+          "model": "RelayRegion",
+          "codec": "rpc",
+          "fingerprint": "sha256:1052fe216b66e76bee73c2429d3c2c11cc5b4ab02b2d9a1a0a70f7aba8fb4ac9",
+          "sha256": "5eca99b8a8170d6440183b6ab0244e4b0c54f03ff2fa134e3b56959ce1aaed52"
+        }
+      ]
+    },
+    "Models/Auth.cs": {
+      "models": [
+        "EdgeAuth"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/EdgeAuthRpcCodec.cs",
+          "model": "EdgeAuth",
+          "codec": "rpc",
+          "fingerprint": "sha256:9b641799419927b3157bbc4fe81a59d202cbb7d23a339f993f3f16a2a152cf9e",
+          "sha256": "ebed569a6980b7524f7f756100256feba0200725e28b9ce1d65cf220537ed82f"
+        }
+      ]
+    },
+    "Models/Failure.cs": {
+      "models": [
+        "RelayFailure"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/RelayFailureRpcCodec.cs",
+          "model": "RelayFailure",
+          "codec": "rpc",
+          "fingerprint": "sha256:ef193bcddfd40a7eee393e7437167a4ace50bdc34ac4452aa9b7a66569239443",
+          "sha256": "66ad18768c92032e3a7f181610658532264f48d81083946affecf25f949cb4a7"
+        }
+      ]
+    },
+    "Models/Lobby.cs": {
+      "models": [
+        "ListRoomsRequest",
+        "ListRoomsResponse",
+        "ListedRoom",
+        "QuickJoinRequest",
+        "QuickJoinResponse",
+        "SetRoomPropertiesRequest",
+        "SetRoomPropertiesResponse"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/ListRoomsRequestRpcCodec.cs",
+          "model": "ListRoomsRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:57e07ca86538d619425176992561f1c6f852ffd521ba46d00d9e4185efce7be9",
+          "sha256": "bcb90844002e194a7b50675c6bd811a25932c97eb3a28fb26b1f4f597264f90a"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/ListRoomsResponseRpcCodec.cs",
+          "model": "ListRoomsResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:4a6d0c2c6d102f082b233ff1bda9172aefc8a480f4224300feed1a28716309ac",
+          "sha256": "61b51eb774f9dece2294fa3e34b10a618a9d6b9146efa763abe8610daac9dd36"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/ListedRoomRpcCodec.cs",
+          "model": "ListedRoom",
+          "codec": "rpc",
+          "fingerprint": "sha256:ad19e81b69e5748d3dc90aee79acbe9a1a498b185f20fd2d8dc9f6d59d10edc6",
+          "sha256": "57ce6bf7b62a9b5bee0f180f1e226bd0ef8fd82199d1190341c017fbb6bde045"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/QuickJoinRequestRpcCodec.cs",
+          "model": "QuickJoinRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426",
+          "sha256": "66620bf873a89ba9905a3041a483aaa2d639e6bc4a1524e8f5742cd1a6fba1d1"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/QuickJoinResponseRpcCodec.cs",
+          "model": "QuickJoinResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:cef816275235070f4705710ba80e98f450ee7feb10ed592dea48c866899e8d11",
+          "sha256": "1c921f1e31c9c24dbe98bb967279f292ad66921aae7628acba608dfb5dc8e773"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SetRoomPropertiesRequestRpcCodec.cs",
+          "model": "SetRoomPropertiesRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:0b54fb156b2fdb2dfc92eb222a238e505d4e9926e7e4feb167f214ee153b5219",
+          "sha256": "1238d8f3d9c78c1b128eb20c5a36b18e05a82eb2e1fccf8d0903e23a0f6968cc"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SetRoomPropertiesResponseRpcCodec.cs",
+          "model": "SetRoomPropertiesResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:52dcf6b5b1e70d9be83e27cfd4c9d615f2da60e18f2c088bef4dbb7c073a6807",
+          "sha256": "b9d51ba5d99095e5fa9452ed931b7a9fed8e7d7b45bfec5c5a8ebfb10741e204"
+        }
+      ]
+    },
+    "Models/Matchmaking.cs": {
+      "models": [
+        "EnqueueRequest",
+        "EnqueueResponse",
+        "MatchFound",
+        "RegionPing",
+        "WatchTicketRequest"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/EnqueueRequestRpcCodec.cs",
+          "model": "EnqueueRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
+          "sha256": "25131748f9eab30c67baa3578ede70743d8cef4a842af5bb5c581934b8514bf5"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/EnqueueResponseRpcCodec.cs",
+          "model": "EnqueueResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:dff301d7a81223265deee20205ebe28ffd0653daa828859a7cd33f14b957d908",
+          "sha256": "985d99eb60fa1115414094953b5ce181411ccea9c322f506b7504e724e7872a7"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/MatchFoundRpcCodec.cs",
+          "model": "MatchFound",
+          "codec": "rpc",
+          "fingerprint": "sha256:bfa97c191d22b98333148d68ce724ff6e11cb828e4cc64ca3a48159a4fd5af84",
+          "sha256": "099612b65b72e74787add3f554611bd1705a96b9f1ac7961d80481eba72ecf45"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/RegionPingRpcCodec.cs",
+          "model": "RegionPing",
+          "codec": "rpc",
+          "fingerprint": "sha256:938484fd81c1d6cdc740f44af705752fa0c20617e3383c347f37c05690a68bb0",
+          "sha256": "cab014041941837b0aad5cfe81978b2718a4fe6560b639c25a34b3c9acab82b6"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/WatchTicketRequestRpcCodec.cs",
+          "model": "WatchTicketRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:cefd4d0000fd5e7feea906bc204dd4b1490ea4e3856f31929a3cd3c1458ccfb8",
+          "sha256": "4329e7a9b2e3c599f10f089e7f363027c0a14b8e30458eae816e240a813f71ff"
+        }
+      ]
+    },
+    "Models/Player.cs": {
+      "models": [
+        "DeleteAccountRequest",
+        "LinkRequest",
+        "LinkedProviders",
+        "SignInAsRequest",
+        "SignInRequest",
+        "SignInResponse",
+        "SignOutEverywhereRequest",
+        "UnlinkRequest"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/DeleteAccountRequestRpcCodec.cs",
+          "model": "DeleteAccountRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:080e2ac4805c628bfcd51de0ae086d082236f7d0e0c0c37a7fec43300ab355bb",
+          "sha256": "9ecf19e405b47e97071df0f1ec852e27a29bfdf5416aa310061e79463301b0e1"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/LinkRequestRpcCodec.cs",
+          "model": "LinkRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:38f9575558dad8cf34f823ef61e7126331d5bfb9ca78d96134b7fe8511a12ccc",
+          "sha256": "846d712fe499f814d9a502210bd7a17b5aa5494e1eb3b7558538cecd4812d6d0"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/LinkedProvidersRpcCodec.cs",
+          "model": "LinkedProviders",
+          "codec": "rpc",
+          "fingerprint": "sha256:b8708dda365027a98e07cf7e915cc0fa22ac24dc545a3531d1ea16d9fbb756aa",
+          "sha256": "c5eaee1ddc061fb133a9dffbd1768b13a4350c72a9ee92b197d9da221f34a85b"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SignInAsRequestRpcCodec.cs",
+          "model": "SignInAsRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:ecf9dfdb33d1deeaa92a4d1e119ffa10e94bb5fba77a9d0292147fa8889b853f",
+          "sha256": "e35642d2d954286ccb18e153cf7edbfc672d451ba4be97c2a437a60700d1ab78"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SignInRequestRpcCodec.cs",
+          "model": "SignInRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:608720408e81ded716c7d7e526c3ffe1f722ba9f7a3b7c05e38be4351546565e",
+          "sha256": "ded4816aa4fe284057ae7caa17a498ead0141ae79329e0c9510fcd7195fb180e"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SignInResponseRpcCodec.cs",
+          "model": "SignInResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:dc7acdda081cbbd8f9bee44001ce5d2013130a0f8a17d48347366be24d070de7",
+          "sha256": "7f802ead9c776743a54888e715c675dc9ba11eb3a2d49a9c4a1499629bf5af4d"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/SignOutEverywhereRequestRpcCodec.cs",
+          "model": "SignOutEverywhereRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:20f087279cf5ab18864f4cf231b233213ac24e4b51db0bdefff28caa171673bb",
+          "sha256": "fd8c7e652027836d45bd873787962810c8cfe7a3fbd33a7432f2a7e06b068c71"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/UnlinkRequestRpcCodec.cs",
+          "model": "UnlinkRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:998f3ae6ce850c1c92f9558f672514a08b86da5b193f9b04072ef36ae765c58a",
+          "sha256": "550a09c76787002c63f352baba4b4405b815e5da3dd3c438327e8897dd7bac50"
+        }
+      ]
+    },
+    "Models/Room.cs": {
+      "models": [
+        "CreateRoomRequest",
+        "CreateRoomResponse",
+        "JoinRoomByIdRequest",
+        "JoinRoomRequest",
+        "JoinRoomResponse",
+        "RoomOptions",
+        "RoomProperty"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/CreateRoomRequestRpcCodec.cs",
+          "model": "CreateRoomRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7",
+          "sha256": "4500c2042a67661e6179a9e9d3ba86f356dd7919fb81c01ce2652ba04a53fe20"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/CreateRoomResponseRpcCodec.cs",
+          "model": "CreateRoomResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:0e3e2a5471fd803dae8a862372966f1376446a8a59f6581c670d7117a69fff74",
+          "sha256": "1032f9b2ef88e5319ca16e0c5ecf473b2d6935844bf7aa93fecea498868795ff"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/JoinRoomByIdRequestRpcCodec.cs",
+          "model": "JoinRoomByIdRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:be42d3ce3ecfd89c6514e1b46f12a834221c69736057331321c9c425ec4d227e",
+          "sha256": "d518abf581d53c4ae7e1898787a0122c61d6bf9cd9298df37f6d1b94cddab628"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/JoinRoomRequestRpcCodec.cs",
+          "model": "JoinRoomRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:1de8125cd9e7289805015ebc42abdbc2abb0210a38da289d8bc3a5037291a430",
+          "sha256": "ebbbc6372ab241dcfc04724d11ad5d577feb119eb9fcbd9f72e3b854cacbddc6"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/JoinRoomResponseRpcCodec.cs",
+          "model": "JoinRoomResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:df4d574ccb806c27ba407bd5caa007e7fbeb4a3be48899a145850c25cf90bdc6",
+          "sha256": "215f72fe1fbbc4dbf57123c6b08b0c4e0303cc027951b0cc396539af83b1e35a"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/RoomOptionsRpcCodec.cs",
+          "model": "RoomOptions",
+          "codec": "rpc",
+          "fingerprint": "sha256:3d9b82977dfcf2111cd619b177c2b76b21a4ab94b34681ca9e7c2dc047065b37",
+          "sha256": "68b39e71367ae0d9926d787123fa6b35217e6498317281d32ee760f43da1d170"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/RoomPropertyRpcCodec.cs",
+          "model": "RoomProperty",
+          "codec": "rpc",
+          "fingerprint": "sha256:f41d46ae732dcf9d06b4c8a984338fe29782d8baa003ef57b10132ccfa29c43d",
+          "sha256": "5f273fe6397698ef1e21c753888b09f56006b4eebbced082cd82f64786abfd9a"
+        }
+      ]
+    }
+  },
+  "shared": [
+    {
+      "path": "FomoxaRelayEdgeCodecs/Runtime.cs",
+      "kind": "runtime",
+      "sha256": "11a26017180c0395378c2dd8f686a142b2a853b7c4bcde6046e13357703d8f1d"
+    },
+    {
+      "path": "FomoxaRelayEdgeCodecs/Handshake.cs",
+      "kind": "handshake",
+      "sha256": "b9b751743c04e01bffdb2dd297da30d01eb3929670f0a2e0fdfaf62a20d72234"
+    },
+    {
+      "path": "FomoxaRelayEdgeCodecs/NetSchema.cs",
+      "kind": "net_schema",
+      "sha256": "fd0a382ae1cf10c6bd6342ed415244312df33d23f923092405847aa9edfa27ec"
+    }
+  ]
+}

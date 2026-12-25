@@ -1,0 +1,3 @@
+fomoxac = "0.2.4"
+src = ["Models"]
+out = "FomoxaRelayWireCodecs"

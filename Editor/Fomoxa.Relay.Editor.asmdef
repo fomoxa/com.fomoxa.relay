@@ -1,0 +1,19 @@
+{
+    "name": "Fomoxa.Relay.Editor",
+    "rootNamespace": "Fomoxa.Relay.Editor",
+    "references": [
+        "Fomoxa.Relay",
+        "Fomoxa.Relay.Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
