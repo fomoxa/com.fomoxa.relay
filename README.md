@@ -1,6 +1,6 @@
 # Fomoxa Relay for Unity
 
-`com.fomoxa.relay` connects the players of a Unity game over the internet without a server of your own. One player hosts a room, the others join it with a short code, from a room list or through matchmaking. Every player connects out to the relay, so nobody opens a port on a router.
+`com.fomoxa.relay` connects the players of a Unity game over the internet without a server of your own. One player hosts a room, and the others join it with a short code, from a room list or through matchmaking. Every player connects out to the relay, so nobody has to open a port on a router.
 
 The package is a transport for [`com.fomoxa.networking`](https://github.com/fomoxa/com.fomoxa.networking). Spawning, state, RPCs and prediction work as they do in that package.
 
@@ -9,14 +9,14 @@ The package is a transport for [`com.fomoxa.networking`](https://github.com/fomo
 | Version | 0.1.0 |
 | Needs | `com.fomoxa.networking` 0.12.1 and `com.fomoxa.rpc` 0.1.18 |
 | Unity | 6000.5 or later |
-| Platforms | Those of `com.fomoxa.networking`. A WebGL build can join rooms but cannot host them |
+| Platforms | The same as `com.fomoxa.networking`, except that a WebGL build cannot host rooms, only join them |
 | License | Source-available, for use with the Fomoxa Relay cloud only |
 
-The Fomoxa Relay cloud is not open to the public yet. You can read and compile the package today, but a game needs an AppId from the dashboard to create or join rooms.
+The Fomoxa Relay cloud is not open to the public yet. The package compiles without it, but a game can only create or join rooms with an AppId from the relay's dashboard, which opens together with the cloud.
 
 ## Installation
 
-Unity does not install the dependencies of a package that comes from a Git URL, so add all three packages to the `dependencies` of `Packages/manifest.json`:
+The relay depends on two packages that are not in Unity's own registry, and Unity cannot find them by itself. Add all three to the `dependencies` of `Packages/manifest.json`:
 
 ```json
 "com.fomoxa.networking": "https://github.com/fomoxa/com.fomoxa.networking.git#0.12.1",
@@ -24,11 +24,11 @@ Unity does not install the dependencies of a package that comes from a Git URL, 
 "com.fomoxa.relay": "https://github.com/fomoxa/com.fomoxa.relay.git"
 ```
 
-Unity needs Git on your machine to download them.
+Git must be installed on your machine.
 
 ## Creating and joining a room
 
-Add **Fomoxa Relay Transport** to the object that holds your `NetworkManager`, give it a **Relay Settings** asset with your AppId and room token, and choose it in the **Transport** field. Then call `FomoxaRelay` from your menu:
+Add **Fomoxa Relay Transport** to the object that holds your `NetworkManager`, and choose it in the **Transport** field of the `NetworkManager`. Create its settings with **Assets > Create > Fomoxa > Relay Settings**, enter the AppId and the room token from the dashboard, and assign the asset to the transport. After that, call `FomoxaRelay` from your menu:
 
 ```csharp
 using Fomoxa.Relay;
@@ -64,13 +64,13 @@ public sealed class Menu : MonoBehaviour
 }
 ```
 
-These calls start and stop the server and the client of the `NetworkManager`, so remove your own calls to `StartConnection`.
+These calls start the server and the client of the `NetworkManager`, so remove your own calls to `StartConnection`. `FomoxaRelay.LeaveRoom()` stops them.
 
 For a menu without code, import the **Room Screen** sample in the Package Manager and drop its prefab into the scene.
 
 ## Documentation
 
-- [Getting started](Documentation~/index.md)
+- [Getting started](Documentation~/index.md). Its first step installs from a registry that is not online yet; use the Git URLs above.
 - [Rooms](Documentation~/rooms.md)
 - [Room list and quick join](Documentation~/lobby.md)
 - [Matchmaking](Documentation~/matchmaking.md)
