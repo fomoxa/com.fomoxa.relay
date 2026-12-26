@@ -105,7 +105,9 @@ namespace Fomoxa.Relay.Transports
                 Properties = options.Properties,
                 FilteredKeys = options.FilteredKeys,
             };
-            return factory.Edge.SetRoomProperties(request, cancellation);
+            Task<SetRoomPropertiesResponse> change = factory.Edge.SetRoomProperties(request, cancellation);
+            factory.Host?.Follow(change, options);
+            return change;
         }
 
         public void LeaveRoom()

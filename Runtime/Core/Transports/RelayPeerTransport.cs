@@ -76,7 +76,10 @@ namespace Fomoxa.Relay.Transports
 
             closed = true;
             inbound.Clear();
-            listener.Kick(peer);
+            if (!HasLeft)
+            {
+                listener.Kick(peer);
+            }
         }
 
         internal void Deliver(ReadOnlySpan<byte> body)

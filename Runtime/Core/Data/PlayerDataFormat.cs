@@ -51,6 +51,6 @@ namespace Fomoxa.Relay
             chosen ?? Default ?? throw new InvalidOperationException($"outside Unity the store does not know how to write an object; give it an {nameof(IPlayerDataFormat)} with {nameof(PlayerDataStore)}.{nameof(PlayerDataStore.Format)}");
 
         private static PlayerDataException Wrong(PlayerDataItem item, string expected, Exception? cause = null) =>
-            new PlayerDataException(PlayerDataErrorCode.WrongFormat, $"the item {item.Group}/{item.Name} of {item.UserId} is not {expected}", cause: cause);
+            new PlayerDataException(PlayerDataErrorCode.WrongFormat, $"the item {item.Group}/{item.Name} of {item.Slot.Owner} is not {expected}", cause: cause);
     }
 }

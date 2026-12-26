@@ -24,6 +24,7 @@ namespace Fomoxa.Relay.Transports
         private Task<CreateRoomResponse>? call;
         private NodeLink? link;
         private RelayRoom? room;
+        private RoomDescription? description;
         private TimeSpan nextTry;
         private int failures;
         private bool opened;
@@ -37,6 +38,8 @@ namespace Fomoxa.Relay.Transports
             call = prepared == null ? null : Task.FromResult(prepared.Created);
             nextTry = factory.Now;
         }
+
+        private RoomOptions WantedOptions => prepared?.Options ?? factory.Settings.Room;
 
         public AcceptOutcome Accept()
         {
@@ -90,6 +93,8 @@ namespace Fomoxa.Relay.Transports
             Remove(peer, new Kick { Peer = peer });
         }
 
+        internal void Follow(Task change, RoomOptions wanted) => description?.Follow(change, wanted);
+
         internal bool Ban(Action disconnect)
         {
             bansNext = true;
@@ -135,6 +140,7 @@ namespace Fomoxa.Relay.Transports
             else if (link.IsOpen && !opened)
             {
                 opened = true;
+                description ??= new RoomDescription(WantedOptions);
                 factory.Open(room!, this);
             }
         }
@@ -172,14 +178,24 @@ namespace Fomoxa.Relay.Transports
         private Task<CreateRoomResponse> CreateRoom()
         {
             RelayTransportSettings settings = factory.Settings;
-            var request = new CreateRoomRequest { RoomToken = settings.RoomToken, Region = settings.Region, Options = prepared?.Options ?? settings.Room };
+            var request = new CreateRoomRequest { RoomToken = settings.RoomToken, Region = settings.Region, Options = description?.Current ?? WantedOptions };
             return factory.Edge.CreateRoom(request, cancellation.Token);
         }
 
         private bool GrantIsOver(TimeSpan at) => at >= prepared?.GrantEndsAt;
 
+        private bool Reopens(RelayError error) =>
+            opened && error.Code == RelayErrorCode.Disconnected && factory.Settings.ReopenLostRoom && prepared?.GrantEndsAt == null;
+
         private void Lose(RelayError error)
         {
+            if (Reopens(error))
+            {
+                CloseRoom();
+                opened = false;
+                failures = 0;
+            }
+
             TimeSpan again = factory.Now + EdgeRetry.Delay(failures++, factory.Settings.Jitter(), error.RetryAfter);
             bool isFinal = opened || !EdgeRetry.Allows(error.Code) || GrantIsOver(again);
             if (isFinal)
@@ -198,6 +214,11 @@ namespace Fomoxa.Relay.Transports
         private void End()
         {
             finished = true;
+            CloseRoom();
+        }
+
+        private void CloseRoom()
+        {
             link?.Dispose();
             link = null;
             foreach (RelayPeerTransport peer in peers.Values)
@@ -206,7 +227,11 @@ namespace Fomoxa.Relay.Transports
             }
 
             peers.Clear();
+            gone.Clear();
+            removals.Clear();
+            unsent.Clear();
             factory.Close(room);
+            room = null;
         }
 
         private void Remove(ushort peer, object removal)

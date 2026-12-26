@@ -14,19 +14,22 @@ Every player has **items**. An item sits in a **group**, has a name, and holds b
 |---|---|
 | The name of a group or an item | 64 letters, digits, dots, hyphens and underscores, but not `.` or `..` |
 | One item | 256 KiB |
-| All items of one player | 2,000 items and 5 MiB together |
+| All items of one player, or of one shared space | 2,000 items and 5 MiB together |
 | Calls of one app | 3,000 a minute; each 64 KiB written counts as one, and a page with values as sixteen |
 
 The size of an item is its bytes, its two names, and 100 bytes more.
 
 The player must have [signed in](players.md) once.
 
+Data of a whole group, such as an island or the chest of a guild, goes into a shared space instead; see "Data of a whole group" below.
+
 Your plan comes with some storage for all your apps together, counted in GB of 1,000,000,000 bytes. You see how much is used, and buy more by the GB, on **Plan and balance** in the dashboard. Reading and writing cost nothing. What you store is added up once a minute, so a full account can go a little over, and more storage works within seconds of buying it.
 
 ## When a player or a game goes
 
 - A player who [deletes the account](players.md), or whom you delete, loses all data within a few minutes. Guests who stay away for 12 months go the same way.
-- Deleting an app deletes the data of all its players.
+- A shared space stays until your game deletes it, also when a player deletes the account.
+- Deleting an app deletes the data of all its players and shared spaces.
 - Our backups keep deleted data for up to 35 days more.
 
 You can download everything an app stores: press **Download all** on **Plan and balance**, or call the API with a secret key.
@@ -41,7 +44,8 @@ The file has one JSON object a line. Every player comes with the ids at the logi
 ```text
 {"player":"usr_A","createdUnixMs":1798000000000,"identities":[{"provider":"steam","subject":"76561198000000001"}]}
 {"player":"usr_A","group":"bag","item":"coins","version":91,"changedUnixMs":1798000000000,"value":"MjUw"}
-{"end":true,"players":1,"items":1}
+{"space":"island_42","group":"stock","item":"wood","version":92,"changedUnixMs":1798000000000,"value":"NjA="}
+{"end":true,"players":1,"spaces":1,"items":2}
 ```
 
 A file without the last line is not complete; download it again. Encrypted values are encrypted in the file too.
@@ -170,6 +174,53 @@ Everything is saved in one step or not at all, and your function runs again when
 - When the network drops, the store tries again for up to 30 seconds and never writes twice. If no answer came in that time it throws `Unreachable`; the write may have arrived, so read the item before you do it again.
 - On WebGL the constructor throws, because a page cannot keep a secret key.
 
+### Data of a whole group
+
+An island that friends build together belongs to none of them. Put it into a shared space, which has groups and items like a player. Your game chooses the id, and the first write makes the space:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Fomoxa.Relay;
+
+public static class Islands
+{
+    [Serializable]
+    public sealed class Map
+    {
+        public List<string> buildings = new List<string>();
+    }
+
+    public static Task<Map> Build(PlayerDataStore data, string islandId, string building) =>
+        data.Shared(islandId).Change<Map>("map", "main", map => map.buildings.Add(building));
+
+    public static Task<bool> GiveWood(PlayerDataStore data, string userId, string islandId, int amount)
+    {
+        var bag = new PlayerDataSlot(userId, "bag", "wood");
+        PlayerDataSlot stock = PlayerDataSlot.Shared(islandId, "stock", "wood");
+        return data.TryChange(new[] { bag, stock }, items =>
+        {
+            if (items.TryAdd(bag, -amount) == null)
+            {
+                return false;
+            }
+
+            items.Add(stock, amount);
+            return true;
+        });
+    }
+}
+```
+
+`Shared` returns the same calls as the store, without the `userId`. `PlayerDataSlot.Shared` lets one change touch players and spaces together, so no wood is lost or doubled.
+
+- Fomoxa does not know who is in a group. Save the id of the space with each player, and let your server check who may change what.
+- A misspelt id is no error: reading finds nothing, and writing makes another space.
+- `DeleteAll` deletes a space. One whose last item you delete is gone too.
+- Store only the `UserId` of a player there, and no names or messages: when that player deletes the account, the space stays as it is.
+- On the **Players** tab of your app, **Look into a shared space** opens one by its id.
+
 ### Whose data it is
 
 A server learns the `UserId` of each player before it lets them in. Put this component next to the `NetworkManager` and drag it into its **Authenticator** field:
@@ -218,11 +269,11 @@ Make the root key once, with `Convert.ToBase64String(PlayerDataKeys.NewRootKey()
 
 - We still see the ids of the players, the names of groups and items, the sizes, and when something was written. Put nothing private in a name.
 - An encrypted value is 36 bytes longer, so it holds at most 262,108 bytes of yours.
-- A value that no key opens, or that somebody moved to another player or item, throws `Undecryptable`. It is never handed to you as if it were fine.
+- A value that no key opens, or that somebody moved to another player, shared space or item, throws `Undecryptable`. It is never handed to you as if it were fine.
 - An older value of the same item still opens. Encryption does not show that somebody put yesterday's value back.
 - **To encrypt a group that already has data**, pass `readsPlain: true`. Values that are still plain are read as they are, and encrypted the next time you save them. Take it away when all are done: until then somebody who can write to the storage could put a plain value in place of yours.
 - **To change the key**, give the new one the next number and keep the old one for reading: `new PlayerDataKeys(2, newKey).AlsoReads(1, oldKey)`. Everything you save from then on uses key 2.
-- `keys.KeyOf(appId, userId, group)` gives the key of one group of one player. It opens nothing else.
+- `keys.KeyOf(appId, userId, group)` gives the key of one group of one player, and `keys.SharedKeyOf(appId, spaceId, group)` that of a shared space. It opens nothing else.
 
 ### Looking at the data of one player
 
@@ -301,9 +352,15 @@ This is how `PlayerDataStore` encrypts, for a program that is not written in C#.
 - **Key:** 32 bytes of HKDF-SHA256 from the root key, without a salt. The info is `fomoxa player data key 1`, the AppId, the UserId and the group, joined.
 - **Associated data:** bytes 0–7, then the AppId, the UserId, the group and the item, joined.
 
+In a shared space, the info is `fomoxa shared data key 1`, the AppId, the id of the space and the group. The associated data is bytes 0–7, then the word `shared`, the AppId, the id of the space, the group and the item.
+
 ## Everything of a player
 
 `GET /players/{userId}/data` lists the items, 100 at a time. Add `?group=bag` for one group, and `?values=true` to get the values in base64 as well; a page then holds at most 1 MiB. When `next` is not `null`, send it as `after` to get the following page.
+
+## Shared spaces
+
+A shared space has the same calls under `/spaces/{spaceId}/data` in place of `/players/{userId}/data`. `DELETE /spaces/{spaceId}/data` deletes all of it. In a batch, a write names a `spaceId` or a `userId`, never both, and one batch may mix them.
 
 ## When a call is refused
 
@@ -311,8 +368,9 @@ This is how `PlayerDataStore` encrypts, for a program that is not written in C#.
 |---|---|
 | `playerDataChanged` | Read again and decide again |
 | `playerDataFull` | This player has as much data as one player may have. Deleting and shrinking still work |
+| `sharedDataFull` | This shared space has as much data as one space may have. Deleting and shrinking still work |
 | `playerDataInvalid` | A name, a condition, the base64 or a size is wrong; the message says which |
-| `playerDataNotFound` | The player has no such item. A new player has none, so start from nothing |
+| `playerDataNotFound` | There is no such item. A new player has none, so start from nothing |
 | `storageFull` | All games of your account together use their storage. Reading, deleting and saving smaller values go on; buy more on **Plan and balance** |
 | `accountUnpaid` | Pay the open invoices. Until then your games can only read, and later not even that; see above |
 | `playerNotFound` | The player never signed in, or deleted the account |

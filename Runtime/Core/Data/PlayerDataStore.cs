@@ -57,14 +57,10 @@ namespace Fomoxa.Relay
             return this;
         }
 
-        public Task<PlayerDataItem?> Read(string userId, string group, string name, CancellationToken cancellation = default)
-        {
-            string path = PlayerDataPath.Item(
-                PlayerDataPath.Name(userId, nameof(userId)),
-                PlayerDataPath.Name(group, nameof(group)),
-                PlayerDataPath.Name(name, nameof(name)));
-            return ReadItem(path, userId, group, name, cancellation);
-        }
+        public SharedData Shared(string spaceId) => new SharedData(this, PlayerDataPath.Name(spaceId, nameof(spaceId)));
+
+        public Task<PlayerDataItem?> Read(string userId, string group, string name, CancellationToken cancellation = default) =>
+            Read(new PlayerDataSlot(userId, group, name), cancellation);
 
         public async Task<T?> Read<T>(string userId, string group, string name, CancellationToken cancellation = default)
             where T : class, new() =>
@@ -73,32 +69,29 @@ namespace Fomoxa.Relay
         public async Task<long> ReadNumber(string userId, string group, string name, CancellationToken cancellation = default) =>
             (await Read(userId, group, name, cancellation))?.AsNumber() ?? 0;
 
-        public Task<IReadOnlyList<PlayerDataItem>> ReadAll(string userId, string? group = null, CancellationToken cancellation = default)
-        {
-            string path = $"players/{Uri.EscapeDataString(PlayerDataPath.Name(userId, nameof(userId)))}/data?values=true";
-            return ReadPages(userId, group == null ? path : $"{path}&group={Uri.EscapeDataString(group)}", cancellation);
-        }
+        public Task<IReadOnlyList<PlayerDataItem>> ReadAll(string userId, string? group = null, CancellationToken cancellation = default) =>
+            ReadPages((itemGroup, name) => new PlayerDataSlot(userId, itemGroup, name), PlayerDataPath.Player(PlayerDataPath.Name(userId, nameof(userId))), group, cancellation);
 
-        public async Task<PlayerDataItem> Create(string userId, string group, string name, byte[] value, CancellationToken cancellation = default) =>
-            (await Commit(new PlayerDataBatch().Create(userId, group, name, value), cancellation))[0]!;
+        public Task<PlayerDataItem> Create(string userId, string group, string name, byte[] value, CancellationToken cancellation = default) =>
+            WriteOne(new PlayerDataBatch().Create(userId, group, name, value), cancellation);
 
-        public async Task<PlayerDataItem> Create<T>(string userId, string group, string name, T value, CancellationToken cancellation = default)
+        public Task<PlayerDataItem> Create<T>(string userId, string group, string name, T value, CancellationToken cancellation = default)
             where T : class, new() =>
-            (await Commit(new PlayerDataBatch().Create(userId, group, name, value), cancellation))[0]!;
+            WriteOne(new PlayerDataBatch().Create(userId, group, name, value), cancellation);
 
-        public async Task<PlayerDataItem> Save(PlayerDataItem read, byte[] value, CancellationToken cancellation = default) =>
-            (await Commit(new PlayerDataBatch().Save(read, value), cancellation))[0]!;
+        public Task<PlayerDataItem> Save(PlayerDataItem read, byte[] value, CancellationToken cancellation = default) =>
+            WriteOne(new PlayerDataBatch().Save(read, value), cancellation);
 
-        public async Task<PlayerDataItem> Save<T>(PlayerDataItem read, T value, CancellationToken cancellation = default)
+        public Task<PlayerDataItem> Save<T>(PlayerDataItem read, T value, CancellationToken cancellation = default)
             where T : class, new() =>
-            (await Commit(new PlayerDataBatch().Save(read, value), cancellation))[0]!;
+            WriteOne(new PlayerDataBatch().Save(read, value), cancellation);
 
-        public async Task<PlayerDataItem> Overwrite(string userId, string group, string name, byte[] value, CancellationToken cancellation = default) =>
-            (await Commit(new PlayerDataBatch().Overwrite(userId, group, name, value), cancellation))[0]!;
+        public Task<PlayerDataItem> Overwrite(string userId, string group, string name, byte[] value, CancellationToken cancellation = default) =>
+            WriteOne(new PlayerDataBatch().Overwrite(userId, group, name, value), cancellation);
 
-        public async Task<PlayerDataItem> Overwrite<T>(string userId, string group, string name, T value, CancellationToken cancellation = default)
+        public Task<PlayerDataItem> Overwrite<T>(string userId, string group, string name, T value, CancellationToken cancellation = default)
             where T : class, new() =>
-            (await Commit(new PlayerDataBatch().Overwrite(userId, group, name, value), cancellation))[0]!;
+            WriteOne(new PlayerDataBatch().Overwrite(userId, group, name, value), cancellation);
 
         public Task Delete(PlayerDataItem read, CancellationToken cancellation = default) =>
             Commit(new PlayerDataBatch().Delete(read), cancellation);
@@ -114,39 +107,12 @@ namespace Fomoxa.Relay
             return Write(writes, cancellation);
         }
 
-        public async Task<PlayerDataItem?> Change(string userId, string group, string name, Func<byte[]?, byte[]?> change, CancellationToken cancellation = default)
-        {
-            Require(change);
-            var slot = new PlayerDataSlot(userId, group, name);
-            IReadOnlyList<PlayerDataItem?>? saved = await ChangeSlots(
-                new[] { slot },
-                items =>
-                {
-                    byte[]? value = change(items.Read(slot));
-                    if (value == null)
-                    {
-                        items.Delete(slot);
-                    }
-                    else
-                    {
-                        items.Write(slot, value);
-                    }
+        public Task<PlayerDataItem?> Change(string userId, string group, string name, Func<byte[]?, byte[]?> change, CancellationToken cancellation = default) =>
+            Change(new PlayerDataSlot(userId, group, name), change, cancellation);
 
-                    return true;
-                },
-                cancellation);
-            return saved!.SingleOrDefault();
-        }
-
-        public async Task<T> Change<T>(string userId, string group, string name, Action<T> change, CancellationToken cancellation = default)
-            where T : class, new()
-        {
-            Require(change);
-            var slot = new PlayerDataSlot(userId, group, name);
-            T value = null!;
-            await Change(new[] { slot }, items => { value = items.Change(slot, change); }, cancellation);
-            return value;
-        }
+        public Task<T> Change<T>(string userId, string group, string name, Action<T> change, CancellationToken cancellation = default)
+            where T : class, new() =>
+            Change(new PlayerDataSlot(userId, group, name), change, cancellation);
 
         [Obsolete(NothingToWaitFor, true)]
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -155,31 +121,14 @@ namespace Fomoxa.Relay
             throw new NotSupportedException();
 
         public Task<bool> TryChange<T>(string userId, string group, string name, Func<T, bool> change, CancellationToken cancellation = default)
-            where T : class, new()
-        {
-            Require(change);
-            var slot = new PlayerDataSlot(userId, group, name);
-            return TryChange(
-                new[] { slot },
-                items =>
-                {
-                    bool isWanted = false;
-                    items.Change<T>(slot, value => { isWanted = change(value); });
-                    return isWanted;
-                },
-                cancellation);
-        }
+            where T : class, new() =>
+            TryChange(new PlayerDataSlot(userId, group, name), change, cancellation);
 
-        public async Task<long> Add(string userId, string group, string name, long amount, CancellationToken cancellation = default) =>
-            (await TryAdd(userId, group, name, amount, long.MinValue, cancellation))!.Value;
+        public Task<long> Add(string userId, string group, string name, long amount, CancellationToken cancellation = default) =>
+            Add(new PlayerDataSlot(userId, group, name), amount, cancellation);
 
-        public async Task<long?> TryAdd(string userId, string group, string name, long amount, long atLeast = 0, CancellationToken cancellation = default)
-        {
-            var slot = new PlayerDataSlot(userId, group, name);
-            long? sum = null;
-            await TryChange(new[] { slot }, items => (sum = items.TryAdd(slot, amount, atLeast)) != null, cancellation);
-            return sum;
-        }
+        public Task<long?> TryAdd(string userId, string group, string name, long amount, long atLeast = 0, CancellationToken cancellation = default) =>
+            TryAdd(new PlayerDataSlot(userId, group, name), amount, atLeast, cancellation);
 
         public Task Change(IEnumerable<PlayerDataSlot> slots, Action<PlayerDataItems> change, CancellationToken cancellation = default)
         {
@@ -206,6 +155,118 @@ namespace Fomoxa.Relay
         }
 
         public void Dispose() => site.Dispose();
+
+        internal async Task<PlayerDataItem> WriteOne(PlayerDataBatch batch, CancellationToken cancellation) =>
+            (await Commit(batch, cancellation))[0]!;
+
+        internal Task DeleteSpace(string spaceId, CancellationToken cancellation) =>
+            Asked(site.Delete(PlayerDataPath.Space(spaceId)), cancellation);
+
+        internal async Task<PlayerDataItem?> Change(PlayerDataSlot slot, Func<byte[]?, byte[]?> change, CancellationToken cancellation)
+        {
+            Require(change);
+            IReadOnlyList<PlayerDataItem?>? saved = await ChangeSlots(
+                new[] { slot },
+                items =>
+                {
+                    byte[]? value = change(items.Read(slot));
+                    if (value == null)
+                    {
+                        items.Delete(slot);
+                    }
+                    else
+                    {
+                        items.Write(slot, value);
+                    }
+
+                    return true;
+                },
+                cancellation);
+            return saved!.SingleOrDefault();
+        }
+
+        internal async Task<T> Change<T>(PlayerDataSlot slot, Action<T> change, CancellationToken cancellation)
+            where T : class, new()
+        {
+            Require(change);
+            T value = null!;
+            await Change(new[] { slot }, items => { value = items.Change(slot, change); }, cancellation);
+            return value;
+        }
+
+        internal Task<bool> TryChange<T>(PlayerDataSlot slot, Func<T, bool> change, CancellationToken cancellation)
+            where T : class, new()
+        {
+            Require(change);
+            return TryChange(
+                new[] { slot },
+                items =>
+                {
+                    bool isWanted = false;
+                    items.Change<T>(slot, value => { isWanted = change(value); });
+                    return isWanted;
+                },
+                cancellation);
+        }
+
+        internal async Task<long> Add(PlayerDataSlot slot, long amount, CancellationToken cancellation) =>
+            (await TryAdd(slot, amount, long.MinValue, cancellation))!.Value;
+
+        internal async Task<long?> TryAdd(PlayerDataSlot slot, long amount, long atLeast, CancellationToken cancellation)
+        {
+            long? sum = null;
+            await TryChange(new[] { slot }, items => (sum = items.TryAdd(slot, amount, atLeast)) != null, cancellation);
+            return sum;
+        }
+
+        internal async Task<PlayerDataItem?> Read(PlayerDataSlot slot, CancellationToken cancellation)
+        {
+            Answer answer;
+            try
+            {
+                answer = await Asked(site.Get(PlayerDataPath.Item(slot)), cancellation);
+            }
+            catch (PlayerDataException missing) when (missing.IsNoItem)
+            {
+                return null;
+            }
+
+            string tag = answer.Tag?.Trim('"') ?? "";
+            return long.TryParse(tag, NumberStyles.None, CultureInfo.InvariantCulture, out long version)
+                ? new PlayerDataItem(slot, version, Opened(slot, answer.Body), format)
+                : throw Answer.Unreadable();
+        }
+
+        internal async Task<IReadOnlyList<PlayerDataItem>> ReadPages(Func<string, string, PlayerDataSlot> slotOf, string root, string? wanted, CancellationToken cancellation)
+        {
+            string path = wanted == null ? $"{root}?values=true" : $"{root}?values=true&group={Uri.EscapeDataString(wanted)}";
+            var items = new List<PlayerDataItem>();
+            string? next = null;
+            do
+            {
+                string address = next == null ? path : $"{path}&after={Uri.EscapeDataString(next)}";
+                Answer answer = await Asked(site.Get(address), cancellation);
+                Dictionary<string, object?> page = answer.Fields();
+                try
+                {
+                    foreach (object? listed in (List<object?>)page["items"]!)
+                    {
+                        var item = (Dictionary<string, object?>)listed!;
+                        PlayerDataSlot slot = slotOf((string)item["group"]!, (string)item["item"]!);
+                        byte[] value = Opened(slot, Convert.FromBase64String((string)item["value"]!));
+                        items.Add(new PlayerDataItem(slot, (long)item["version"]!, value, format));
+                    }
+
+                    next = (string?)page["next"];
+                }
+                catch (Exception odd) when (odd is KeyNotFoundException or InvalidCastException or NullReferenceException or FormatException)
+                {
+                    throw Answer.Unreadable(odd);
+                }
+            }
+            while (next != null);
+            return items;
+        }
 
         private static void Require(Delegate change)
         {
@@ -258,7 +319,7 @@ namespace Fomoxa.Relay
                 read.AddRange(await Task.WhenAll(slots
                     .Skip(read.Count)
                     .Take(ReadsAtOnce)
-                    .Select(slot => Read(slot.UserId, slot.Group, slot.Name, cancellation))));
+                    .Select(slot => Read(slot, cancellation))));
             }
 
             return read.ToArray();
@@ -268,55 +329,6 @@ namespace Fomoxa.Relay
         {
             string body = Body(writes);
             return Saved(writes, await Asked(site.Post("player-data/batch", body), cancellation));
-        }
-
-        private async Task<PlayerDataItem?> ReadItem(string path, string userId, string group, string name, CancellationToken cancellation)
-        {
-            Answer answer;
-            try
-            {
-                answer = await Asked(site.Get(path), cancellation);
-            }
-            catch (PlayerDataException missing) when (missing.IsNoItem)
-            {
-                return null;
-            }
-
-            string tag = answer.Tag?.Trim('"') ?? "";
-            return long.TryParse(tag, NumberStyles.None, CultureInfo.InvariantCulture, out long version)
-                ? new PlayerDataItem(userId, group, name, version, Opened(userId, group, name, answer.Body), format)
-                : throw Answer.Unreadable();
-        }
-
-        private async Task<IReadOnlyList<PlayerDataItem>> ReadPages(string userId, string path, CancellationToken cancellation)
-        {
-            var items = new List<PlayerDataItem>();
-            string? next = null;
-            do
-            {
-                string address = next == null ? path : $"{path}&after={Uri.EscapeDataString(next)}";
-                Answer answer = await Asked(site.Get(address), cancellation);
-                Dictionary<string, object?> page = answer.Fields();
-                try
-                {
-                    foreach (object? listed in (List<object?>)page["items"]!)
-                    {
-                        var item = (Dictionary<string, object?>)listed!;
-                        string group = (string)item["group"]!;
-                        string name = (string)item["item"]!;
-                        byte[] value = Opened(userId, group, name, Convert.FromBase64String((string)item["value"]!));
-                        items.Add(new PlayerDataItem(userId, group, name, (long)item["version"]!, value, format));
-                    }
-
-                    next = (string?)page["next"];
-                }
-                catch (Exception odd) when (odd is KeyNotFoundException or InvalidCastException or NullReferenceException or FormatException)
-                {
-                    throw Answer.Unreadable(odd);
-                }
-            }
-            while (next != null);
-            return items;
         }
 
         private async Task<Answer> Asked(Func<HttpRequestMessage> request, CancellationToken cancellation)
@@ -353,25 +365,25 @@ namespace Fomoxa.Relay
             }
         }
 
-        private byte[] Opened(string userId, string group, string name, byte[] value)
+        private byte[] Opened(PlayerDataSlot slot, byte[] value)
         {
-            if (!encrypted.TryGetValue(group, out (PlayerDataKeys Keys, bool ReadsPlain) held))
+            if (!encrypted.TryGetValue(slot.Group, out (PlayerDataKeys Keys, bool ReadsPlain) held))
             {
                 return value;
             }
 
-            if (PlayerDataCipher.TryOpen(held.Keys, appId, userId, group, name, value, out byte[] plain))
+            if (PlayerDataCipher.TryOpen(held.Keys, appId, slot, value, out byte[] plain))
             {
                 return plain;
             }
 
             return held.ReadsPlain && !PlayerDataCipher.IsSealed(value)
                 ? value
-                : throw new PlayerDataException(PlayerDataErrorCode.Undecryptable, $"no key of the group {group} opens the item {name} of {userId}");
+                : throw new PlayerDataException(PlayerDataErrorCode.Undecryptable, $"no key of the group {slot.Group} opens the item {slot.Name} of {slot.Owner}");
         }
 
-        private byte[] Sealed(PlayerDataWrite write) => encrypted.TryGetValue(write.Group, out (PlayerDataKeys Keys, bool ReadsPlain) held)
-            ? PlayerDataCipher.Seal(held.Keys, appId, write.UserId, write.Group, write.Name, write.Value!)
+        private byte[] Sealed(PlayerDataWrite write) => encrypted.TryGetValue(write.Slot.Group, out (PlayerDataKeys Keys, bool ReadsPlain) held)
+            ? PlayerDataCipher.Seal(held.Keys, appId, write.Slot, write.Value!)
             : write.Value!;
 
         private string Body(PlayerDataWrite[] writes)
@@ -380,9 +392,10 @@ namespace Fomoxa.Relay
             for (int index = 0; index < writes.Length; index++)
             {
                 PlayerDataWrite write = writes[index];
-                body.Append(index == 0 ? "{\"userId\":" : ",{\"userId\":").Text(write.UserId);
-                body.Append(",\"group\":").Text(write.Group);
-                body.Append(",\"item\":").Text(write.Name);
+                PlayerDataSlot slot = write.Slot;
+                body.Append(index == 0 ? "{" : ",{").Append(slot.SpaceId == null ? "\"userId\":" : "\"spaceId\":").Text(slot.SpaceId ?? slot.UserId!);
+                body.Append(",\"group\":").Text(slot.Group);
+                body.Append(",\"item\":").Text(slot.Name);
                 body.Append(write.Value == null ? ",\"delete\":true" : $",\"value\":\"{Convert.ToBase64String(Sealed(write))}\"");
                 if (write.MustBeAbsent)
                 {
@@ -413,7 +426,7 @@ namespace Fomoxa.Relay
                 if (write.Value != null)
                 {
                     long version = versions[index] is long given ? given : throw Answer.Unreadable();
-                    items[index] = new PlayerDataItem(write.UserId, write.Group, write.Name, version, write.Value, format);
+                    items[index] = new PlayerDataItem(write.Slot, version, write.Value, format);
                 }
             }
 

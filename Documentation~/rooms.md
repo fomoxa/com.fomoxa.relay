@@ -77,6 +77,12 @@ private void Tell(RelayTransportError trouble)
 }
 ```
 
+## Keep the server when the room is lost
+
+When a relay server is replaced or the network fails, the host loses its room and the SDK stops the server. Set `FomoxaRelay.Transport.ReopenLostRoom = true`, or tick **Reopen Lost Room** on the transport, to keep it running: every player leaves, the SDK opens a new room with the same options and the latest `SetRoomProperties`, and `OnRoomOpened` gives you the new code. `OnError` reports the loss with `IsFinal` set to `false`.
+
+The players have to find the new room. Give it a property that never changes and let them call `QuickJoin` with a filter for it. A room from matchmaking, a room that was empty for too long and a host you removed in the dashboard are not opened again.
+
 ## Cancel
 
 Every call takes a `CancellationToken`. `LeaveRoom` also cancels a call that is still waiting. While you are in a room, or on the way into one, another call throws `InvalidOperationException`.

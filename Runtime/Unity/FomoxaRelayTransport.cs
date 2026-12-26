@@ -20,6 +20,7 @@ namespace Fomoxa.Relay
         [SerializeField] private NetworkManager? networkManager;
         [SerializeField, Range(FewestPlayers, MostPlayers)] private int maxPlayers = RoomOptions.DefaultMaxPlayers;
         [SerializeField] private bool visibleInLobby = true;
+        [SerializeField] private bool reopenLostRoom;
 
         private RoomOptions? room;
         private RelayTransportSettings? transportSettings;
@@ -63,6 +64,19 @@ namespace Fomoxa.Relay
                 if (transportSettings != null)
                 {
                     transportSettings.Room = room;
+                }
+            }
+        }
+
+        public bool ReopenLostRoom
+        {
+            get => reopenLostRoom;
+            set
+            {
+                reopenLostRoom = value;
+                if (transportSettings != null)
+                {
+                    transportSettings.ReopenLostRoom = value;
                 }
             }
         }
@@ -115,6 +129,7 @@ namespace Fomoxa.Relay
                 RoomToken = settings.RoomToken,
                 Region = settings.Region,
                 Room = Room,
+                ReopenLostRoom = reopenLostRoom,
                 UseUdp = !RunsInBrowser && !UdpBlocked,
                 CanHost = !RunsInBrowser,
                 Device = (RelayDevice)SystemInfo.deviceType,

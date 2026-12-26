@@ -10,36 +10,50 @@ namespace Fomoxa.Relay
         internal IReadOnlyList<PlayerDataWrite> Writes => writes;
 
         public PlayerDataBatch Create(string userId, string group, string name, byte[] value) =>
-            Add(new PlayerDataWrite(userId, group, name, Required(value), null, mustBeAbsent: true));
+            Create(new PlayerDataSlot(userId, group, name), value);
+
+        public PlayerDataBatch Create(PlayerDataSlot slot, byte[] value) =>
+            Add(new PlayerDataWrite(slot, Required(value), null, mustBeAbsent: true));
 
         public PlayerDataBatch Create<T>(string userId, string group, string name, T value)
             where T : class, new() =>
-            Add(new PlayerDataWrite(userId, group, name, null, null, mustBeAbsent: true, Required(value)));
+            Create(new PlayerDataSlot(userId, group, name), value);
+
+        public PlayerDataBatch Create<T>(PlayerDataSlot slot, T value)
+            where T : class, new() =>
+            Add(new PlayerDataWrite(slot, null, null, mustBeAbsent: true, Required(value)));
 
         public PlayerDataBatch Save(PlayerDataItem read, byte[] value)
         {
             Require(read);
-            return Add(new PlayerDataWrite(read.UserId, read.Group, read.Name, Required(value), read.Version, mustBeAbsent: false));
+            return Add(new PlayerDataWrite(read.Slot, Required(value), read.Version, mustBeAbsent: false));
         }
 
         public PlayerDataBatch Save<T>(PlayerDataItem read, T value)
             where T : class, new()
         {
             Require(read);
-            return Add(new PlayerDataWrite(read.UserId, read.Group, read.Name, null, read.Version, mustBeAbsent: false, Required(value)));
+            return Add(new PlayerDataWrite(read.Slot, null, read.Version, mustBeAbsent: false, Required(value)));
         }
 
         public PlayerDataBatch Overwrite(string userId, string group, string name, byte[] value) =>
-            Add(new PlayerDataWrite(userId, group, name, Required(value), null, mustBeAbsent: false));
+            Overwrite(new PlayerDataSlot(userId, group, name), value);
+
+        public PlayerDataBatch Overwrite(PlayerDataSlot slot, byte[] value) =>
+            Add(new PlayerDataWrite(slot, Required(value), null, mustBeAbsent: false));
 
         public PlayerDataBatch Overwrite<T>(string userId, string group, string name, T value)
             where T : class, new() =>
-            Add(new PlayerDataWrite(userId, group, name, null, null, mustBeAbsent: false, Required(value)));
+            Overwrite(new PlayerDataSlot(userId, group, name), value);
+
+        public PlayerDataBatch Overwrite<T>(PlayerDataSlot slot, T value)
+            where T : class, new() =>
+            Add(new PlayerDataWrite(slot, null, null, mustBeAbsent: false, Required(value)));
 
         public PlayerDataBatch Delete(PlayerDataItem read)
         {
             Require(read);
-            return Add(new PlayerDataWrite(read.UserId, read.Group, read.Name, null, read.Version, mustBeAbsent: false));
+            return Add(new PlayerDataWrite(read.Slot, null, read.Version, mustBeAbsent: false));
         }
 
         private static T Required<T>(T value)
@@ -64,22 +78,16 @@ namespace Fomoxa.Relay
     {
         private readonly object? model;
 
-        public PlayerDataWrite(string userId, string group, string name, byte[]? value, long? version, bool mustBeAbsent, object? model = null)
+        public PlayerDataWrite(PlayerDataSlot slot, byte[]? value, long? version, bool mustBeAbsent, object? model = null)
         {
-            UserId = PlayerDataPath.Name(userId, nameof(userId));
-            Group = PlayerDataPath.Name(group, nameof(group));
-            Name = PlayerDataPath.Name(name, nameof(name));
+            Slot = slot ?? throw new ArgumentNullException(nameof(slot));
             Value = value == null ? null : (byte[])value.Clone();
             Version = version;
             MustBeAbsent = mustBeAbsent;
             this.model = model;
         }
 
-        public string UserId { get; }
-
-        public string Group { get; }
-
-        public string Name { get; }
+        public PlayerDataSlot Slot { get; }
 
         public byte[]? Value { get; }
 
@@ -88,22 +96,6 @@ namespace Fomoxa.Relay
         public bool MustBeAbsent { get; }
 
         public PlayerDataWrite InBytes(IPlayerDataFormat? format) =>
-            model == null ? this : new PlayerDataWrite(UserId, Group, Name, PlayerDataFormat.Write(format, model), Version, MustBeAbsent);
-    }
-
-    internal static class PlayerDataPath
-    {
-        public static string Name(string name, string parameter)
-        {
-            if (string.IsNullOrEmpty(name) || name == "." || name == "..")
-            {
-                throw new ArgumentException("a name is not empty and not . or ..", parameter);
-            }
-
-            return name;
-        }
-
-        public static string Item(string userId, string group, string name) =>
-            $"players/{Uri.EscapeDataString(userId)}/data/{Uri.EscapeDataString(group)}/{Uri.EscapeDataString(name)}";
+            model == null ? this : new PlayerDataWrite(Slot, PlayerDataFormat.Write(format, model), Version, MustBeAbsent);
     }
 }

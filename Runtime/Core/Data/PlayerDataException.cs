@@ -19,6 +19,7 @@ namespace Fomoxa.Relay
         Undecryptable = 11,
         AccountUnpaid = 12,
         WrongFormat = 13,
+        SharedFull = 14,
     }
 
     public sealed class PlayerDataException : Exception

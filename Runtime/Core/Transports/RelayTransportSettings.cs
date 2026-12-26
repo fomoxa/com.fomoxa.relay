@@ -14,6 +14,8 @@ namespace Fomoxa.Relay.Transports
 
         public RoomOptions Room { get; set; } = new RoomOptions();
 
+        public bool ReopenLostRoom { get; set; }
+
         public bool UseUdp { get; set; } = true;
 
         public bool CanHost { get; set; } = true;

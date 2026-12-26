@@ -87,7 +87,7 @@ namespace Fomoxa.Relay
                 }
                 else if (value != null)
                 {
-                    batch.Create(slots[place].UserId, slots[place].Group, slots[place].Name, value);
+                    batch.Create(slots[place], value);
                 }
             }
 
@@ -95,7 +95,7 @@ namespace Fomoxa.Relay
         }
 
         private void Put(PlayerDataSlot slot, byte[] value) =>
-            now[PlaceOf(slot)] = new PlayerDataItem(slot.UserId, slot.Group, slot.Name, 0, value, format);
+            now[PlaceOf(slot)] = new PlayerDataItem(slot, 0, value, format);
 
         private int PlaceOf(PlayerDataSlot slot)
         {

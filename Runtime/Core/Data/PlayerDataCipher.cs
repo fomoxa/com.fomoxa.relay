@@ -17,34 +17,39 @@ namespace Fomoxa.Relay.Data
         private const int BoundLength = MarkLength + sizeof(uint);
         private const int HeaderLength = BoundLength + NonceLength;
         private const int TagLength = 16;
-        private const string KeyPurpose = "fomoxa player data key 1";
+        private const string PlayerKeyPurpose = "fomoxa player data key 1";
+        private const string SharedKeyPurpose = "fomoxa shared data key 1";
+        private const string SharedPlace = "shared";
 
         private static readonly byte[] Mark = Encoding.ASCII.GetBytes("FPD1");
         private static readonly SecureRandom Random = new SecureRandom();
 
-        public static byte[] KeyOf(byte[] rootKey, string appId, string userId, string group)
+        public static byte[] KeyOf(byte[] rootKey, string appId, PlayerDataSlot slot)
         {
+            byte[] info = slot.SpaceId == null
+                ? Joined(PlayerKeyPurpose, appId, slot.UserId!, slot.Group)
+                : Joined(SharedKeyPurpose, appId, slot.SpaceId, slot.Group);
             var hkdf = new HkdfBytesGenerator(new Sha256Digest());
-            hkdf.Init(new HkdfParameters(rootKey, null, Joined(KeyPurpose, appId, userId, group)));
+            hkdf.Init(new HkdfParameters(rootKey, null, info));
             var key = new byte[PlayerDataKeys.KeyLength];
             hkdf.GenerateBytes(key, 0, key.Length);
             return key;
         }
 
-        public static byte[] Seal(PlayerDataKeys keys, string appId, string userId, string group, string name, byte[] plain)
+        public static byte[] Seal(PlayerDataKeys keys, string appId, PlayerDataSlot slot, byte[] plain)
         {
             var nonce = new byte[NonceLength];
             Random.NextBytes(nonce);
-            return Seal(keys, appId, userId, group, name, plain, nonce);
+            return Seal(keys, appId, slot, plain, nonce);
         }
 
-        public static byte[] Seal(PlayerDataKeys keys, string appId, string userId, string group, string name, byte[] plain, byte[] nonce)
+        public static byte[] Seal(PlayerDataKeys keys, string appId, PlayerDataSlot slot, byte[] plain, byte[] nonce)
         {
             var sealedValue = new byte[HeaderLength + plain.Length + TagLength];
             Mark.CopyTo(sealedValue, 0);
             BinaryPrimitives.WriteUInt32LittleEndian(sealedValue.AsSpan(MarkLength), keys.Number);
             nonce.CopyTo(sealedValue, BoundLength);
-            ChaCha20Poly1305 aead = Start(true, keys.KeyOf(appId, userId, group), sealedValue, Joined(appId, userId, group, name));
+            ChaCha20Poly1305 aead = Start(true, KeyOf(keys.Root, appId, slot), sealedValue, PlaceOf(appId, slot));
             int written = aead.ProcessBytes(plain, 0, plain.Length, sealedValue, HeaderLength);
             aead.DoFinal(sealedValue, HeaderLength + written);
             return sealedValue;
@@ -52,7 +57,7 @@ namespace Fomoxa.Relay.Data
 
         public static bool IsSealed(byte[] value) => value.Length >= HeaderLength + TagLength && value.AsSpan(0, MarkLength).SequenceEqual(Mark);
 
-        public static bool TryOpen(PlayerDataKeys keys, string appId, string userId, string group, string name, byte[] value, out byte[] plain)
+        public static bool TryOpen(PlayerDataKeys keys, string appId, PlayerDataSlot slot, byte[] value, out byte[] plain)
         {
             plain = Array.Empty<byte>();
             if (!IsSealed(value) || !keys.TryRoot(BinaryPrimitives.ReadUInt32LittleEndian(value.AsSpan(MarkLength)), out byte[] rootKey))
@@ -60,7 +65,7 @@ namespace Fomoxa.Relay.Data
                 return false;
             }
 
-            ChaCha20Poly1305 aead = Start(false, KeyOf(rootKey, appId, userId, group), value, Joined(appId, userId, group, name));
+            ChaCha20Poly1305 aead = Start(false, KeyOf(rootKey, appId, slot), value, PlaceOf(appId, slot));
             var opened = new byte[value.Length - HeaderLength - TagLength];
             try
             {
@@ -86,6 +91,10 @@ namespace Fomoxa.Relay.Data
             aead.ProcessAadBytes(place, 0, place.Length);
             return aead;
         }
+
+        private static byte[] PlaceOf(string appId, PlayerDataSlot slot) => slot.SpaceId == null
+            ? Joined(appId, slot.UserId!, slot.Group, slot.Name)
+            : Joined(SharedPlace, appId, slot.SpaceId, slot.Group, slot.Name);
 
         private static byte[] Joined(params string[] parts) => Encoding.UTF8.GetBytes(string.Join("\0", parts));
     }

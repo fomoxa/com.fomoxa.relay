@@ -8,6 +8,7 @@ namespace Fomoxa.Relay
     public sealed class PlayerDataKeys
     {
         public const int KeyLength = 32;
+        private const string AnyName = "any";
         private readonly Dictionary<uint, byte[]> roots = new Dictionary<uint, byte[]>();
 
         public PlayerDataKeys(uint number, byte[] rootKey)
@@ -32,9 +33,14 @@ namespace Fomoxa.Relay
         }
 
         public byte[] KeyOf(string appId, string userId, string group) =>
-            PlayerDataCipher.KeyOf(roots[Number], appId, userId, group);
+            PlayerDataCipher.KeyOf(Root, appId, new PlayerDataSlot(userId, group, AnyName));
+
+        public byte[] SharedKeyOf(string appId, string spaceId, string group) =>
+            PlayerDataCipher.KeyOf(Root, appId, PlayerDataSlot.Shared(spaceId, group, AnyName));
 
         public override string ToString() => $"key {Number} of {roots.Count}";
+
+        internal byte[] Root => roots[Number];
 
         internal bool TryRoot(uint number, out byte[] rootKey) => roots.TryGetValue(number, out rootKey!);
 

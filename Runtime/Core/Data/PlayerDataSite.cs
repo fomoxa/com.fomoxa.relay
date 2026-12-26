@@ -53,6 +53,8 @@ namespace Fomoxa.Relay.Data
 
         public Func<HttpRequestMessage> Get(string path) => () => new HttpRequestMessage(HttpMethod.Get, root + path);
 
+        public Func<HttpRequestMessage> Delete(string path) => () => new HttpRequestMessage(HttpMethod.Delete, root + path);
+
         public Func<HttpRequestMessage> Post(string path, string json) => () => new HttpRequestMessage(HttpMethod.Post, root + path)
         {
             Content = new StringContent(json, new UTF8Encoding(false), "application/json"),
@@ -120,6 +122,7 @@ namespace Fomoxa.Relay.Data
         {
             "playerDataChanged" => PlayerDataErrorCode.Changed,
             "playerDataFull" => PlayerDataErrorCode.PlayerFull,
+            "sharedDataFull" => PlayerDataErrorCode.SharedFull,
             "storageFull" => PlayerDataErrorCode.StorageFull,
             "accountUnpaid" => PlayerDataErrorCode.AccountUnpaid,
             "playerNotFound" => PlayerDataErrorCode.PlayerNotFound,

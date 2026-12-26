@@ -1,26 +1,26 @@
-using System;
-
 namespace Fomoxa.Relay
 {
     public sealed class PlayerDataItem
     {
         private readonly IPlayerDataFormat? format;
 
-        internal PlayerDataItem(string userId, string group, string name, long version, byte[] value, IPlayerDataFormat? format)
+        internal PlayerDataItem(PlayerDataSlot slot, long version, byte[] value, IPlayerDataFormat? format)
         {
-            UserId = userId;
-            Group = group;
-            Name = name;
+            Slot = slot;
             Version = version;
             Value = value;
             this.format = format;
         }
 
-        public string UserId { get; }
+        public PlayerDataSlot Slot { get; }
 
-        public string Group { get; }
+        public string? UserId => Slot.UserId;
 
-        public string Name { get; }
+        public string? SpaceId => Slot.SpaceId;
+
+        public string Group => Slot.Group;
+
+        public string Name => Slot.Name;
 
         public long Version { get; }
 
@@ -31,6 +31,6 @@ namespace Fomoxa.Relay
 
         public long AsNumber() => PlayerDataFormat.ReadNumber(this);
 
-        public override string ToString() => $"{UserId}/{Group}/{Name}, version {Version}, {Value.Length} bytes";
+        public override string ToString() => $"{Slot}, version {Version}, {Value.Length} bytes";
     }
 }
