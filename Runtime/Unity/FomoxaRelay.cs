@@ -24,6 +24,8 @@ namespace Fomoxa.Relay
 
         public static RelayMatchmaking Matchmaking => Transport.Rooms.Matchmaking;
 
+        public static RelayHostChange HostChange => Transport.Rooms.HostChange;
+
         public static RelayPlayers Players => Transport.Players;
 
         public static Task<RelayRoom> CreateRoom(RoomOptions? options = null, bool asPlayer = true, CancellationToken cancellation = default) =>
@@ -45,6 +47,8 @@ namespace Fomoxa.Relay
             Transport.Rooms.SetRoomProperties(options, cancellation);
 
         public static void LeaveRoom() => Transport.Rooms.LeaveRoom();
+
+        public static void CloseRoom() => Transport.Rooms.CloseRoom();
 
         public static bool Ban(ulong peerId) => Transport.Rooms.Ban(peerId);
 

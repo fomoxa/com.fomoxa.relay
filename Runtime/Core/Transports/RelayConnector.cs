@@ -11,7 +11,7 @@ namespace Fomoxa.Relay.Transports
     {
         private readonly RelayTransportFactory factory;
         private readonly string address;
-        private readonly bool rejoining;
+        private readonly RelayRoom? left;
         private readonly TimeSpan rejoinEnds;
         private readonly CancellationTokenSource cancellation = new CancellationTokenSource();
         private Task<JoinRoomResponse>? call;
@@ -21,12 +21,12 @@ namespace Fomoxa.Relay.Transports
         private int failures;
         private bool finished;
 
-        public RelayConnector(RelayTransportFactory factory, string address, bool rejoining, JoinRoomResponse? prepared)
+        public RelayConnector(RelayTransportFactory factory, string address, RelayRoom? left, JoinRoomResponse? prepared)
         {
             this.factory = factory;
             call = prepared == null ? null : Task.FromResult(prepared);
             this.address = address;
-            this.rejoining = rejoining;
+            this.left = left;
             nextTry = factory.Now;
             rejoinEnds = nextTry + EdgeRetry.Patience;
         }
@@ -63,7 +63,7 @@ namespace Fomoxa.Relay.Transports
             }
 
             factory.Enter(address, room!);
-            transport = new RelayClientTransport(factory, address, link);
+            transport = new RelayClientTransport(factory, address, link, room!);
             link = null;
             finished = true;
             return ConnectStatus.Connected;
@@ -86,7 +86,7 @@ namespace Fomoxa.Relay.Transports
                     return ConnectStatus.Pending;
                 }
 
-                call = factory.Join(address, cancellation.Token);
+                call = left == null ? factory.Join(address, cancellation.Token) : factory.Edge.ReturnToRoom(left.RoomId, cancellation.Token);
             }
 
             if (!call.IsCompleted)
@@ -103,13 +103,13 @@ namespace Fomoxa.Relay.Transports
 
             JoinRoomResponse joined = answered.Result;
             room = new RelayRoom(joined.RoomId, joined.RoomCode, "");
-            link = factory.Link(new NodeAddress(joined.NodeAddress, joined.NodePort, joined.NodeWebSocketUrl, joined.Grant), RelayRole.Client);
+            link = factory.Link(new NodeAddress(joined.NodeAddress, joined.NodePort, joined.NodeWebSocketUrl, joined.Grant), RelayRole.Client, NodeLink.PingInterval);
             return ConnectStatus.Pending;
         }
 
         private ConnectStatus Refuse(RelayError error)
         {
-            if (rejoining && (error.Code == RelayErrorCode.RoomFull || error.Code == RelayErrorCode.RoomNotFound))
+            if (left != null && (error.Code == RelayErrorCode.RoomFull || error.Code == RelayErrorCode.RoomNotFound))
             {
                 TimeSpan next = factory.Now + EdgeRetry.Delay(failures++, factory.Settings.Jitter(), error.RetryAfter);
                 if (next < rejoinEnds)
@@ -120,13 +120,13 @@ namespace Fomoxa.Relay.Transports
             }
 
             finished = true;
-            bool isFinal = !EdgeRetry.Allows(error.Code);
+            bool isFinal = !EdgeRetry.Allows(error.Code) || (left != null && error.Code == RelayErrorCode.HostChanging);
             if (isFinal)
             {
                 factory.Forget(address);
             }
 
-            factory.Report(RelayRole.Client, error, isFinal);
+            factory.Report(RelayRole.Client, error, isFinal, left);
             return isFinal ? ConnectStatus.Pending : ConnectStatus.Failed;
         }
     }

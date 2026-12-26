@@ -31,6 +31,8 @@ namespace Fomoxa.Relay.Transports
 
         internal event Action<RelayRoom>? OnRoomEntered;
 
+        internal Func<RelayTransportError, bool>? Settles { get; set; }
+
         public void Tick()
         {
             edge.Tick();
@@ -48,6 +50,11 @@ namespace Fomoxa.Relay.Transports
 
         internal void Raise(RelayTransportError error)
         {
+            if (Settles?.Invoke(error) == true)
+            {
+                return;
+            }
+
             if (error.IsFinal)
             {
                 stop(error.Role);

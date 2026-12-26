@@ -4,9 +4,9 @@
 // source: Models/Grant.cs
 // model: RelayGrantData
 // codec: wire
-// fingerprint: sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85
+// fingerprint: sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-24T10:29:23Z
+// generated-at: 2026-12-26T15:10:14Z
 
 namespace FomoxaRelayWireCodecs
 {
@@ -30,6 +30,8 @@ namespace FomoxaRelayWireCodecs
 /// <item><description><c>AppSessions</c>: <c>u32</c></description></item>
 /// <item><description><c>Lobby</c>: <c>bytes</c></description></item>
 /// <item><description><c>LobbyVersion</c>: <c>u64</c></description></item>
+/// <item><description><c>HostChange</c>: <c>bool</c></description></item>
+/// <item><description><c>Generation</c>: <c>u32</c></description></item>
 /// </list>
 /// </remarks>
 public static class RelayGrantDataWireCodec
@@ -42,7 +44,7 @@ public static class RelayGrantDataWireCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0xBC0CA2C81C54AB01;
+    public const ulong Fingerprint = 0x7654DD886DFE6C38;
 
     /// <summary>Writes the <c>wire</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Wire.RelayGrantData value)
@@ -62,6 +64,8 @@ public static class RelayGrantDataWireCodec
         writer.WriteU32(value.AppSessions);
         writer.WriteBytes(value.Lobby);
         writer.WriteU64(value.LobbyVersion);
+        writer.WriteBool(value.HostChange);
+        writer.WriteU32(value.Generation);
     }
 
     /// <summary>Reads the <c>wire</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -153,6 +157,8 @@ public static class RelayGrantDataWireCodec
         }
         value.Lobby = lobbyValue;
         value.LobbyVersion = reader.FieldAbsent() ? 0 : reader.ReadU64();
+        value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
+        value.Generation = reader.FieldAbsent() ? 0 : reader.ReadU32();
     }
 }
 

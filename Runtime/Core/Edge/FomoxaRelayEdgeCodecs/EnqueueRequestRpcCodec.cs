@@ -4,9 +4,9 @@
 // source: Models/Matchmaking.cs
 // model: EnqueueRequest
 // codec: rpc
-// fingerprint: sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b
+// fingerprint: sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-24T10:29:23Z
+// generated-at: 2026-12-26T15:10:29Z
 
 namespace FomoxaRelayEdgeCodecs
 {
@@ -21,6 +21,7 @@ namespace FomoxaRelayEdgeCodecs
 /// <item><description><c>Attributes</c>: <c>Array&lt;RoomProperty&gt;</c></description></item>
 /// <item><description><c>RegionPings</c>: <c>Array&lt;RegionPing&gt;</c></description></item>
 /// <item><description><c>CanHost</c>: <c>bool</c></description></item>
+/// <item><description><c>HostChange</c>: <c>bool</c></description></item>
 /// </list>
 /// </remarks>
 public static class EnqueueRequestRpcCodec
@@ -33,7 +34,7 @@ public static class EnqueueRequestRpcCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0x6AA9784E661DA486;
+    public const ulong Fingerprint = 0xFB9DD54116A4F364;
 
     /// <summary>Writes the <c>rpc</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Edge.EnqueueRequest value)
@@ -52,6 +53,7 @@ public static class EnqueueRequestRpcCodec
             RegionPingRpcCodec.Encode(writer, element);
         }
         writer.WriteBool(value.CanHost);
+        writer.WriteBool(value.HostChange);
     }
 
     /// <summary>Reads the <c>rpc</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -125,6 +127,7 @@ public static class EnqueueRequestRpcCodec
         ArrayField.Trim(regionPingsValueList, regionPingsValueCount);
         value.RegionPings = regionPingsValueList;
         value.CanHost = reader.FieldAbsent() ? false : reader.ReadBool();
+        value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
     }
 }
 

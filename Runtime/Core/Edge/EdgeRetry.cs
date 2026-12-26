@@ -13,6 +13,7 @@ namespace Fomoxa.Relay.Edge
             RelayErrorCode.RateLimited => true,
             RelayErrorCode.ServiceUnavailable => true,
             RelayErrorCode.RegionFull => true,
+            RelayErrorCode.HostChanging => true,
             RelayErrorCode.Unreachable => true,
             RelayErrorCode.Disconnected => true,
             _ => false,

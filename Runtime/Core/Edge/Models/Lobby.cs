@@ -93,6 +93,10 @@ namespace Fomoxa.Relay.Edge
         [Network("RoomOptions")]
         [Codec("rpc")]
         public RoomOptions Options { get; set; } = new RoomOptions();
+
+        [Network("bool")]
+        [Codec("rpc")]
+        public bool HostChange { get; set; }
     }
 
     [Network]

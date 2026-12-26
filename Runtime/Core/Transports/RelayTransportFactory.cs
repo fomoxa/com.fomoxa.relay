@@ -13,6 +13,7 @@ namespace Fomoxa.Relay.Transports
     {
         private readonly NodeDoors doors;
         private string? enteredAddress;
+        private RelayRoom? enteredRoom;
         private PreparedRoom? preparedRoom;
         private JoinRoomResponse? preparedEntry;
 
@@ -33,6 +34,8 @@ namespace Fomoxa.Relay.Transports
 
         internal event Action<RelayRoom>? OnRoomEntered;
 
+        internal event Action<RelayListener>? OnListening;
+
         public RelayRoom? Room { get; private set; }
 
         public bool UdpBlocked => doors.UdpBlocked;
@@ -40,6 +43,8 @@ namespace Fomoxa.Relay.Transports
         public int FrameBudget => RelayWire.FrameBudget;
 
         internal RelayListener? Host { get; private set; }
+
+        internal RelayListener? Listener { get; private set; }
 
         internal EdgeClient Edge { get; }
 
@@ -50,7 +55,9 @@ namespace Fomoxa.Relay.Transports
         public IListenerTransport CreateListener(ushort port, out ushort boundPort)
         {
             boundPort = port;
-            return new RelayListener(this, preparedRoom);
+            Listener = new RelayListener(this, preparedRoom);
+            OnListening?.Invoke(Listener);
+            return Listener;
         }
 
         public ITransportConnector CreateConnector(string address, ushort port)
@@ -60,7 +67,7 @@ namespace Fomoxa.Relay.Transports
                 throw new ArgumentException("the address of a relay connection is a room code or a room id", nameof(address));
             }
 
-            return new RelayConnector(this, address, address == enteredAddress, preparedEntry);
+            return new RelayConnector(this, address, address == enteredAddress ? enteredRoom : null, preparedEntry);
         }
 
         internal Task<JoinRoomResponse> Join(string address, CancellationToken cancellation) =>
@@ -68,10 +75,10 @@ namespace Fomoxa.Relay.Transports
                 ? Edge.JoinRoomById(new JoinRoomByIdRequest { RoomId = address }, cancellation)
                 : Edge.JoinRoom(new JoinRoomRequest { RoomCode = address }, cancellation);
 
-        internal NodeLink Link(NodeAddress node, RelayRole role) => new NodeLink(doors, node, role, Settings.Platform, Settings.OpenDirect, Settings.Clock);
+        internal NodeLink Link(NodeAddress node, RelayRole role, TimeSpan pingInterval) => new NodeLink(doors, node, role, Settings.Platform, Settings.OpenDirect, Settings.Clock, pingInterval);
 
-        internal void Prepare(CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt = null) =>
-            preparedRoom = new PreparedRoom(created, options, grantEndsAt);
+        internal void Prepare(CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt = null, bool isTakenOver = false) =>
+            preparedRoom = new PreparedRoom(created, options, grantEndsAt, isTakenOver);
 
         internal void Prepare(JoinRoomResponse joined) => preparedEntry = joined;
 
@@ -84,6 +91,7 @@ namespace Fomoxa.Relay.Transports
         internal void Enter(string address, RelayRoom room)
         {
             enteredAddress = address;
+            enteredRoom = room;
             OnRoomEntered?.Invoke(room);
         }
 
@@ -111,7 +119,7 @@ namespace Fomoxa.Relay.Transports
             }
         }
 
-        internal void Report(RelayRole role, RelayError error, bool isFinal) =>
-            OnError?.Invoke(new RelayTransportError(role, error, isFinal));
+        internal void Report(RelayRole role, RelayError error, bool isFinal, RelayRoom? room = null) =>
+            OnError?.Invoke(new RelayTransportError(role, error, isFinal, room));
     }
 }

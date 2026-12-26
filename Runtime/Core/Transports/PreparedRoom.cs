@@ -5,11 +5,12 @@ namespace Fomoxa.Relay.Transports
 {
     internal sealed class PreparedRoom
     {
-        public PreparedRoom(CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt)
+        public PreparedRoom(CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt, bool isTakenOver)
         {
             Created = created;
             Options = options;
             GrantEndsAt = grantEndsAt;
+            IsTakenOver = isTakenOver;
         }
 
         public CreateRoomResponse Created { get; }
@@ -17,5 +18,7 @@ namespace Fomoxa.Relay.Transports
         public RoomOptions? Options { get; }
 
         public TimeSpan? GrantEndsAt { get; }
+
+        public bool IsTakenOver { get; }
     }
 }

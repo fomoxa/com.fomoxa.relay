@@ -8,11 +8,12 @@ namespace Fomoxa.Relay.Transports
 
     public sealed class RelayTransportError
     {
-        internal RelayTransportError(RelayRole role, RelayError error, bool isFinal)
+        internal RelayTransportError(RelayRole role, RelayError error, bool isFinal, RelayRoom? room = null)
         {
             Role = role;
             Error = error;
             IsFinal = isFinal;
+            Room = room;
         }
 
         public RelayRole Role { get; }
@@ -20,6 +21,8 @@ namespace Fomoxa.Relay.Transports
         public RelayError Error { get; }
 
         public bool IsFinal { get; }
+
+        internal RelayRoom? Room { get; }
 
         public override string ToString() => $"{Role}: {Error}";
     }

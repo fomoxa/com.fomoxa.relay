@@ -65,5 +65,13 @@ namespace Fomoxa.Relay.Wire
         [Network("u64")]
         [Codec("wire")]
         public ulong LobbyVersion { get; set; }
+
+        [Network("bool")]
+        [Codec("wire")]
+        public bool HostChange { get; set; }
+
+        [Network("u32")]
+        [Codec("wire")]
+        public uint Generation { get; set; }
     }
 }

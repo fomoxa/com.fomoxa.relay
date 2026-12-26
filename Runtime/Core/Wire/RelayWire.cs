@@ -44,6 +44,14 @@ namespace Fomoxa.Relay.Wire
         public const ushort DirectProbeId = 14;
         public const ushort DirectProbeAnswerId = 15;
         public const ushort DirectReportId = 16;
+        public const ushort BackupPartId = 17;
+        public const ushort BackupPartReceivedId = 18;
+        public const ushort BackupWantedId = 19;
+        public const ushort RoomReadyId = 20;
+
+        public const int BackupPartBytes = 1024;
+        public const int MaxBackupParts = 64;
+        public const int MaxBackupBytes = BackupPartBytes * MaxBackupParts;
 
         public const byte WayNotFound = 1;
         public const byte WayOpen = 2;
@@ -140,6 +148,22 @@ namespace Fomoxa.Relay.Wire
                 case DirectReport directReport:
                     writer.WriteU16(DirectReportId);
                     DirectReportWireCodec.Encode(writer, directReport);
+                    break;
+                case BackupPart backupPart:
+                    writer.WriteU16(BackupPartId);
+                    BackupPartWireCodec.Encode(writer, backupPart);
+                    break;
+                case BackupPartReceived backupPartReceived:
+                    writer.WriteU16(BackupPartReceivedId);
+                    BackupPartReceivedWireCodec.Encode(writer, backupPartReceived);
+                    break;
+                case BackupWanted backupWanted:
+                    writer.WriteU16(BackupWantedId);
+                    BackupWantedWireCodec.Encode(writer, backupWanted);
+                    break;
+                case RoomReady roomReady:
+                    writer.WriteU16(RoomReadyId);
+                    RoomReadyWireCodec.Encode(writer, roomReady);
                     break;
                 default:
                     throw new ArgumentException($"{control.GetType().Name} is not a Wire control message", nameof(control));
@@ -252,6 +276,26 @@ namespace Fomoxa.Relay.Wire
                         var directReport = new DirectReport();
                         DirectReportWireCodec.Decode(ref reader, ref directReport);
                         control = directReport;
+                        return true;
+                    case BackupPartId:
+                        var backupPart = new BackupPart();
+                        BackupPartWireCodec.Decode(ref reader, ref backupPart);
+                        control = backupPart;
+                        return true;
+                    case BackupPartReceivedId:
+                        var backupPartReceived = new BackupPartReceived();
+                        BackupPartReceivedWireCodec.Decode(ref reader, ref backupPartReceived);
+                        control = backupPartReceived;
+                        return true;
+                    case BackupWantedId:
+                        var backupWanted = new BackupWanted();
+                        BackupWantedWireCodec.Decode(ref reader, ref backupWanted);
+                        control = backupWanted;
+                        return true;
+                    case RoomReadyId:
+                        var roomReady = new RoomReady();
+                        RoomReadyWireCodec.Decode(ref reader, ref roomReady);
+                        control = roomReady;
                         return true;
                     default:
                         return false;

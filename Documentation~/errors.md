@@ -34,6 +34,7 @@ The SDK already tries again for up to 30 seconds when trying again can help. Whe
 | `RoomNotFound` | No open room has this code, or no room matched |
 | `RoomFull` | Every place is taken |
 | `RoomClosed` | The room does not take new players, or it has ended |
+| `HostChanging` | The host left, and the room is moving to another player's machine |
 | `Kicked` | The player was removed from the room |
 | `Banned` | The player is banned from the room or from the app |
 | `NoMatchFound` | The longest wait of the queue is over |

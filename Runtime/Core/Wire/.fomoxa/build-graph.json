@@ -1,11 +1,14 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "schema_fingerprint": "sha256:a0c0ce62304ebf353d75da201d0d18684120cea53d8839c690863cb0d4be6156",
+  "schema_fingerprint": "sha256:06229cbb834bdb9d5b6fafd200988ad308f208365a0b14a73cd18aa5b83bcf41",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "Models/Control.cs": {
       "models": [
+        "BackupPart",
+        "BackupPartReceived",
+        "BackupWanted",
         "Ban",
         "DirectClosed",
         "DirectKey",
@@ -21,9 +24,31 @@
         "Ping",
         "Pong",
         "Refused",
-        "RoomClosed"
+        "RoomClosed",
+        "RoomReady"
       ],
       "outputs": [
+        {
+          "path": "FomoxaRelayWireCodecs/BackupPartWireCodec.cs",
+          "model": "BackupPart",
+          "codec": "wire",
+          "fingerprint": "sha256:56594e4dffa453507277bc0de120d96fd6eb80c13f06639505ca74b415c78a64",
+          "sha256": "e84fb5616614a4cbe6231d73e868be2a4d7cda2f7a07ba4fa06e126041313fc9"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/BackupPartReceivedWireCodec.cs",
+          "model": "BackupPartReceived",
+          "codec": "wire",
+          "fingerprint": "sha256:13eac3a3c536f36c8058649d1a584f2cb290e1875fb79466637665b57cd9796f",
+          "sha256": "0cd2b5a429f6da7027f877aa0f7326a23a394a2d349e562b38037ad700669428"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/BackupWantedWireCodec.cs",
+          "model": "BackupWanted",
+          "codec": "wire",
+          "fingerprint": "sha256:5f6f36ac303d99c5bca47a6cabe32b934c3ab52ba53a7465225feb22cbbe438b",
+          "sha256": "83e06c65f29b5d2404e4cb2652045f2e128ec9d11801a4e292c7a1886a59c159"
+        },
         {
           "path": "FomoxaRelayWireCodecs/BanWireCodec.cs",
           "model": "Ban",
@@ -135,6 +160,13 @@
           "codec": "wire",
           "fingerprint": "sha256:6b28254fd3c7a6d48c484629966ef18e6db96d30b1ce5020456eb8f52d9cfd20",
           "sha256": "b7e3c4dd4bcf7fe2aa334a5b1b7938e1116c4c656546e0adce29964dbc4e24fb"
+        },
+        {
+          "path": "FomoxaRelayWireCodecs/RoomReadyWireCodec.cs",
+          "model": "RoomReady",
+          "codec": "wire",
+          "fingerprint": "sha256:60d4fb7bcad2ab85efb223eda4ada879c94bcecd5c69a36ef85823b0eebe7871",
+          "sha256": "8db061208117fd81743b16de0e85f8a25b1dea633a7cb112ce88f2e10e5b82bb"
         }
       ]
     },
@@ -147,8 +179,8 @@
           "path": "FomoxaRelayWireCodecs/RelayGrantDataWireCodec.cs",
           "model": "RelayGrantData",
           "codec": "wire",
-          "fingerprint": "sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85",
-          "sha256": "428addeb56fbb862e2e4c23d1a4a49d05f579711ee6b84a7eb1a7159aa463fe9"
+          "fingerprint": "sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5",
+          "sha256": "c37f188d775107b93c86512774b713af90ebc5f968c59f51f688c9fc58c062fc"
         }
       ]
     }
@@ -162,7 +194,7 @@
     {
       "path": "FomoxaRelayWireCodecs/Handshake.cs",
       "kind": "handshake",
-      "sha256": "8913a1ff0846f530e55523460e40cc391f42b20e88386378591bf599c2f0390d"
+      "sha256": "bbeb74f8fd0cbb9b744d054cae1fe242dafbcad50073682c725cd60546487274"
     }
   ]
 }

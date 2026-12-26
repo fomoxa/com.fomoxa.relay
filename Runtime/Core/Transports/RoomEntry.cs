@@ -44,6 +44,8 @@ namespace Fomoxa.Relay.Transports
 
         public bool Started { get; set; }
 
+        public RoomReturn? Return { get; set; }
+
         public RelayError? LastError { get; set; }
 
         public CancellationToken Cancellation => cancellation.Token;

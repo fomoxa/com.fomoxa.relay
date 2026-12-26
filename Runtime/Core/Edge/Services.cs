@@ -37,6 +37,9 @@ namespace Fomoxa.Relay.Edge.Services
         CreateRoomResponse CreateRoom(CreateRoomRequest request);
 
         [Unary(Details = new[] { typeof(RelayFailure) })]
+        CreateRoomResponse TakeOverRoom(TakeOverRoomRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
         JoinRoomResponse JoinRoom(JoinRoomRequest request);
 
         [Unary(Details = new[] { typeof(RelayFailure) })]

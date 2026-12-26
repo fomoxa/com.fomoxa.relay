@@ -25,6 +25,8 @@ namespace Fomoxa.Relay.Edge
 
         public RelayError? LastError { get; set; }
 
+        public bool WaitsForHost { get; set; } = true;
+
         public CancellationToken Cancellation { get; }
 
         public abstract bool WaitsForRegion { get; }

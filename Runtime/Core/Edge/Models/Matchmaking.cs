@@ -43,6 +43,10 @@ namespace Fomoxa.Relay.Edge
         [Network("bool")]
         [Codec("rpc")]
         public bool CanHost { get; set; }
+
+        [Network("bool")]
+        [Codec("rpc")]
+        public bool HostChange { get; set; }
     }
 
     [Network]

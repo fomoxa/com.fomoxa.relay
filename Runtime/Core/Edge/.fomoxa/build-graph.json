@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "schema_fingerprint": "sha256:19e5e57b57f0e6082e0894160ad97d10b7576a6b5019422236e08e96a314a08a",
+  "schema_fingerprint": "sha256:d3dd6729dc6e809703fae411d2a72dc1380677b952599b347abde44583a2a05e",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs": {
@@ -152,8 +152,8 @@
           "path": "FomoxaRelayEdgeCodecs/QuickJoinRequestRpcCodec.cs",
           "model": "QuickJoinRequest",
           "codec": "rpc",
-          "fingerprint": "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426",
-          "sha256": "66620bf873a89ba9905a3041a483aaa2d639e6bc4a1524e8f5742cd1a6fba1d1"
+          "fingerprint": "sha256:99300b328ea380f32c888bc1b4280436a21d9a6bfe5c7f6fb57cd52211e1e28d",
+          "sha256": "8c0b074ab4da40df376b4e59f269cf0cc5faba361cdb98429462a6b4d103d211"
         },
         {
           "path": "FomoxaRelayEdgeCodecs/QuickJoinResponseRpcCodec.cs",
@@ -191,8 +191,8 @@
           "path": "FomoxaRelayEdgeCodecs/EnqueueRequestRpcCodec.cs",
           "model": "EnqueueRequest",
           "codec": "rpc",
-          "fingerprint": "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
-          "sha256": "25131748f9eab30c67baa3578ede70743d8cef4a842af5bb5c581934b8514bf5"
+          "fingerprint": "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9",
+          "sha256": "9e11ef63ffa62808dcd5f6f311fe92bb12a2e96392c22881302527052c5835d1"
         },
         {
           "path": "FomoxaRelayEdgeCodecs/EnqueueResponseRpcCodec.cs",
@@ -302,15 +302,16 @@
         "JoinRoomRequest",
         "JoinRoomResponse",
         "RoomOptions",
-        "RoomProperty"
+        "RoomProperty",
+        "TakeOverRoomRequest"
       ],
       "outputs": [
         {
           "path": "FomoxaRelayEdgeCodecs/CreateRoomRequestRpcCodec.cs",
           "model": "CreateRoomRequest",
           "codec": "rpc",
-          "fingerprint": "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7",
-          "sha256": "4500c2042a67661e6179a9e9d3ba86f356dd7919fb81c01ce2652ba04a53fe20"
+          "fingerprint": "sha256:7e8c2b1bc70d966cae70944935561022b30e082b33a837b4c14bfb26e61a30d3",
+          "sha256": "5b4bb0e8915e2e320a20b8767494fe439bdb4407e4bedc5ad8ce1803e1c8a097"
         },
         {
           "path": "FomoxaRelayEdgeCodecs/CreateRoomResponseRpcCodec.cs",
@@ -353,6 +354,13 @@
           "codec": "rpc",
           "fingerprint": "sha256:f41d46ae732dcf9d06b4c8a984338fe29782d8baa003ef57b10132ccfa29c43d",
           "sha256": "5f273fe6397698ef1e21c753888b09f56006b4eebbced082cd82f64786abfd9a"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/TakeOverRoomRequestRpcCodec.cs",
+          "model": "TakeOverRoomRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:ae5406d57167f162ac3ba8882117af35293006309d926172e7ea9f5a6c7613ca",
+          "sha256": "9511e54ff8327ec19faf226437439b9e1e41264a51c166c6b2c8472596a69186"
         }
       ]
     }
@@ -366,12 +374,12 @@
     {
       "path": "FomoxaRelayEdgeCodecs/Handshake.cs",
       "kind": "handshake",
-      "sha256": "b9b751743c04e01bffdb2dd297da30d01eb3929670f0a2e0fdfaf62a20d72234"
+      "sha256": "1ba35af55e3475020c30e5ae2c4f4dd6803c7ea42840c6bc58881d75c9c351dd"
     },
     {
       "path": "FomoxaRelayEdgeCodecs/NetSchema.cs",
       "kind": "net_schema",
-      "sha256": "fd0a382ae1cf10c6bd6342ed415244312df33d23f923092405847aa9edfa27ec"
+      "sha256": "a0a97c54d3a3f08508a9acaa69d2b575b9b658bc9a5e7d155dc06dc35363e54e"
     }
   ]
 }

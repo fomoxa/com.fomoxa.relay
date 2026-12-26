@@ -5,7 +5,7 @@ namespace Fomoxa.Relay.Transports
 {
     public readonly struct RelayPeerIdentity
     {
-        private RelayPeerIdentity(string deviceId, string userId)
+        internal RelayPeerIdentity(string deviceId, string userId)
         {
             DeviceId = deviceId;
             UserId = userId;

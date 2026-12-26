@@ -4,9 +4,9 @@
 // source: Models/Lobby.cs
 // model: QuickJoinRequest
 // codec: rpc
-// fingerprint: sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426
+// fingerprint: sha256:99300b328ea380f32c888bc1b4280436a21d9a6bfe5c7f6fb57cd52211e1e28d
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-24T10:29:23Z
+// generated-at: 2026-12-26T15:10:29Z
 
 namespace FomoxaRelayEdgeCodecs
 {
@@ -20,6 +20,7 @@ namespace FomoxaRelayEdgeCodecs
 /// <item><description><c>Create</c>: <c>bool</c></description></item>
 /// <item><description><c>RoomToken</c>: <c>string</c></description></item>
 /// <item><description><c>Options</c>: <c>RoomOptions</c></description></item>
+/// <item><description><c>HostChange</c>: <c>bool</c></description></item>
 /// </list>
 /// </remarks>
 public static class QuickJoinRequestRpcCodec
@@ -32,7 +33,7 @@ public static class QuickJoinRequestRpcCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0xA7A89CC251B1036E;
+    public const ulong Fingerprint = 0x99300B328EA380F3;
 
     /// <summary>Writes the <c>rpc</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Edge.QuickJoinRequest value)
@@ -42,6 +43,7 @@ public static class QuickJoinRequestRpcCodec
         writer.WriteBool(value.Create);
         writer.WriteString(value.RoomToken);
         RoomOptionsRpcCodec.Encode(writer, value.Options);
+        writer.WriteBool(value.HostChange);
     }
 
     /// <summary>Reads the <c>rpc</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -91,6 +93,7 @@ public static class QuickJoinRequestRpcCodec
         RoomOptionsRpcCodec.Decode(ref reader, ref optionsValue);
         reader.LeaveNested(optionsValueOuter);
         value.Options = optionsValue;
+        value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
     }
 }
 

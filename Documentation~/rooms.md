@@ -97,7 +97,7 @@ public Task CloseTheDoor(RoomOptions current)
 
 ## Leave, and notice the end
 
-`LeaveRoom` stops the connection. When the host leaves, the room ends for everyone. It does not move to another player.
+`LeaveRoom` stops the connection. When the host leaves, the room ends for everyone, unless you let it move to another player as shown below.
 
 Once you are in a room, trouble arrives through the event of the transport. `IsFinal` means that the connection has been stopped, so show your menu again:
 
@@ -115,11 +115,27 @@ private void Tell(RelayTransportError trouble)
 }
 ```
 
+## Let the room outlive its host
+
+Tick **Keep Room When Host Leaves** on the transport and set two functions before the player enters a room. `Save` turns the match into at most 65,536 bytes, and `Restore` builds it from them on the machine of another player:
+
+```csharp
+private void Awake()
+{
+    FomoxaRelay.HostChange.Save = () => System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(this));
+    FomoxaRelay.HostChange.Restore = state => JsonUtility.FromJsonOverwrite(System.Text.Encoding.UTF8.GetString(state), this);
+}
+```
+
+When the host leaves or crashes, one of the other players becomes the host and the rest come back by themselves. The room keeps its code. `HostChange.HostLost` and `HostChange.Returned` tell you when to show and hide a message. Peer ids change, so find players again with `HostChange.IdentityOf(peerId)`.
+
+With this option, `LeaveRoom` on the host hands the room over, and `CloseRoom` ends it for everyone.
+
 ## Keep the server when the room is lost
 
 When a relay server is replaced or the network fails, the host loses its room and the SDK stops the server. Set `FomoxaRelay.Transport.ReopenLostRoom = true`, or tick **Reopen Lost Room** on the transport, to keep it running: every player leaves, the SDK opens a new room with the same options and the latest `SetRoomProperties`, and `OnRoomOpened` gives you the new code. `OnError` reports the loss with `IsFinal` set to `false`.
 
-The players have to find the new room. Give it a property that never changes and let them call `QuickJoin` with a filter for it. A room from matchmaking, a room that was empty for too long and a host you removed in the dashboard are not opened again.
+The players have to find the new room. Give it a property that never changes and let them call `QuickJoin` with a filter for it. It cannot be combined with **Keep Room When Host Leaves**. A room from matchmaking, a room that was empty for too long and a host you removed in the dashboard are not opened again.
 
 ## Cancel
 

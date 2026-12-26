@@ -9,15 +9,17 @@ namespace Fomoxa.Relay.Transports
         private readonly RelayTransportFactory factory;
         private readonly string address;
         private readonly NodeLink link;
+        private readonly RelayRoom room;
         private byte[]? held;
         private bool roomGone;
         private bool closed;
 
-        public RelayClientTransport(RelayTransportFactory factory, string address, NodeLink link)
+        public RelayClientTransport(RelayTransportFactory factory, string address, NodeLink link, RelayRoom room)
         {
             this.factory = factory;
             this.address = address;
             this.link = link;
+            this.room = room;
         }
 
         public TransportKind Kind => TransportKind.Message;
@@ -83,7 +85,7 @@ namespace Fomoxa.Relay.Transports
 
             roomGone = true;
             factory.Forget(address);
-            factory.Report(RelayRole.Client, error, true);
+            factory.Report(RelayRole.Client, error, true, room);
             return ReceiveOutcome.WouldBlock;
         }
     }

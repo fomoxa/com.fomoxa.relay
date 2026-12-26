@@ -83,6 +83,10 @@ namespace Fomoxa.Relay.Edge
         [Network("RoomOptions")]
         [Codec("rpc")]
         public RoomOptions Options { get; set; } = new RoomOptions();
+
+        [Network("bool")]
+        [Codec("rpc")]
+        public bool HostChange { get; set; }
     }
 
     [Network]
@@ -116,6 +120,19 @@ namespace Fomoxa.Relay.Edge
         [Network("string")]
         [Codec("rpc")]
         public string HostKey { get; set; } = "";
+    }
+
+    [Network]
+    [Codec("rpc")]
+    public class TakeOverRoomRequest
+    {
+        [Network("string")]
+        [Codec("rpc")]
+        public string RoomId { get; set; } = "";
+
+        [Network("string")]
+        [Codec("rpc")]
+        public string RoomToken { get; set; } = "";
     }
 
     [Network]

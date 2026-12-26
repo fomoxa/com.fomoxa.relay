@@ -12,6 +12,7 @@
 | Filtered keys | 8 |
 | All of it together, encoded | 512 bytes |
 | Filter or rule | 256 bytes |
+| State saved for the next host | 65,536 bytes |
 
 ## Traffic
 
@@ -27,7 +28,7 @@ The SDK slows down and tries again by itself when it meets one of these limits.
 | One game on one machine | 10 points in a second, 20 at once |
 | Your app | Half its player limit in points a second, at least 50 and at most 2000 |
 
-`ListRooms` and `QuickJoin` cost 4 points, `CreateRoom` and `Enqueue` cost 2, and every other call costs 1.
+`ListRooms` and `QuickJoin` cost 4 points, `CreateRoom`, `Enqueue` and taking over a room cost 2, and every other call costs 1.
 
 ## Players
 

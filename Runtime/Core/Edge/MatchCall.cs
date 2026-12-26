@@ -27,6 +27,7 @@ namespace Fomoxa.Relay.Edge
                 Queue = request.Queue,
                 RoomToken = request.RoomToken,
                 CanHost = request.CanHost,
+                HostChange = request.HostChange,
                 Device = request.Device,
                 Attributes = request.Attributes,
             };

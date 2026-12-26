@@ -25,6 +25,8 @@ namespace Fomoxa.Relay.Transports
             this.runner = runner ?? throw new ArgumentNullException(nameof(runner));
             this.managers = managers ?? throw new ArgumentNullException(nameof(managers));
             Matchmaking = new RelayMatchmaking(this);
+            HostChange = new RelayHostChange(factory, managers);
+            runner.Settles = Settle;
             runner.OnRoomOpened += room => Enter(RelayRole.Host, room);
             runner.OnRoomEntered += room =>
             {
@@ -35,6 +37,8 @@ namespace Fomoxa.Relay.Transports
         }
 
         public RelayMatchmaking Matchmaking { get; }
+
+        public RelayHostChange HostChange { get; }
 
         public RelayRoom? CurrentRoom => factory.Room ?? (managers() is { Server: { State: ServerState.Stopped }, Client: { State: ConnectionState.Started } } ? joined : null);
 
@@ -49,8 +53,9 @@ namespace Fomoxa.Relay.Transports
                 throw new PlatformNotSupportedException("a game in a browser cannot host a room; create the room in another build of the game and join it here");
             }
 
+            HostChange.RequireFunctions();
             RoomOptions wanted = options ?? factory.Settings.Room;
-            var request = new CreateRoomRequest { RoomToken = factory.Settings.RoomToken, Region = factory.Settings.Region, Options = wanted };
+            var request = new CreateRoomRequest { RoomToken = factory.Settings.RoomToken, Region = factory.Settings.Region, Options = wanted, HostChange = factory.Settings.KeepRoomWhenHostLeaves };
             return Begin(
                 RelayRole.Host,
                 asPlayer,
@@ -77,6 +82,11 @@ namespace Fomoxa.Relay.Transports
         public Task<RelayRoom> QuickJoin(string filter = "", RoomOptions? create = null, bool asPlayer = true, CancellationToken cancellation = default)
         {
             RoomOptions? wanted = factory.Settings.CanHost ? create : null;
+            if (wanted != null)
+            {
+                HostChange.RequireFunctions();
+            }
+
             var request = new QuickJoinRequest
             {
                 Region = factory.Settings.Region,
@@ -84,6 +94,7 @@ namespace Fomoxa.Relay.Transports
                 Create = wanted != null,
                 RoomToken = wanted == null ? "" : factory.Settings.RoomToken,
                 Options = wanted ?? new RoomOptions(),
+                HostChange = wanted != null && factory.Settings.KeepRoomWhenHostLeaves,
             };
             return Begin(
                 RelayRole.Client,
@@ -130,6 +141,14 @@ namespace Fomoxa.Relay.Transports
             client.StopConnection();
             server.StopConnection();
             entry?.Cancel();
+            HostChange.End(null);
+        }
+
+        public void CloseRoom()
+        {
+            RelayListener host = factory.Host ?? throw NoOpenRoom();
+            host.EndWithItsHost();
+            LeaveRoom();
         }
 
         public bool Ban(ulong peerId)
@@ -141,13 +160,18 @@ namespace Fomoxa.Relay.Transports
 
         public void Tick()
         {
+            HostChange.Tick();
             RoomEntry? entry = pending;
             if (entry == null)
             {
                 return;
             }
 
-            if (entry.Cancellation.IsCancellationRequested)
+            if (entry.Return != null)
+            {
+                Tick(entry, entry.Return);
+            }
+            else if (entry.Cancellation.IsCancellationRequested)
             {
                 Abandon(entry);
             }
@@ -175,11 +199,17 @@ namespace Fomoxa.Relay.Transports
         internal Task<RelayRoom> FindMatch(string queue, IEnumerable<RoomProperty>? attributes, bool asPlayer, CancellationToken cancellation)
         {
             RelayTransportSettings settings = factory.Settings;
+            if (settings.CanHost)
+            {
+                HostChange.RequireFunctions();
+            }
+
             var request = new EnqueueRequest
             {
                 Queue = queue,
                 RoomToken = settings.CanHost ? settings.RoomToken : "",
                 CanHost = settings.CanHost,
+                HostChange = settings.CanHost && settings.KeepRoomWhenHostLeaves,
                 Device = (byte)settings.Device,
                 Attributes = attributes?.ToList() ?? new List<RoomProperty>(),
             };
@@ -319,9 +349,9 @@ namespace Fomoxa.Relay.Transports
             });
         }
 
-        private void StartHost(RoomEntry entry, CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt = null)
+        private void StartHost(RoomEntry entry, CreateRoomResponse created, RoomOptions? options, TimeSpan? grantEndsAt = null, bool isTakenOver = false)
         {
-            factory.Prepare(created, options, grantEndsAt);
+            factory.Prepare(created, options, grantEndsAt, isTakenOver);
             entry.Server.StartConnection(0);
         }
 
@@ -347,6 +377,137 @@ namespace Fomoxa.Relay.Transports
 
             pending = null;
             entry.Complete(room);
+            if (entry.Return != null)
+            {
+                HostChange.End(room);
+            }
+        }
+
+        private bool Settle(RelayTransportError error)
+        {
+            RoomEntry? entry = pending;
+            if (entry?.Return != null)
+            {
+                Settle(entry, error);
+                return true;
+            }
+
+            bool lostItsHost = error.Role == RelayRole.Client
+                ? error.Error.Code == RelayErrorCode.HostChanging
+                : error.Error.Code == RelayErrorCode.Disconnected && factory.Settings.KeepRoomWhenHostLeaves;
+            if (entry != null || error.Room == null || !error.IsFinal || !lostItsHost)
+            {
+                return false;
+            }
+
+            (ServerManager server, ClientManager client) = managers();
+            entry = new RoomEntry(RelayRole.Client, server, client, true, factory.Now, CancellationToken.None);
+            entry.Return = new RoomReturn(factory, error.Room.RoomId, error.Role == RelayRole.Client && HostChange.MayTakeOver, entry.Cancellation);
+            pending = entry;
+            HostChange.Begin();
+            client.StopConnection();
+            server.StopConnection();
+            return true;
+        }
+
+        private void Settle(RoomEntry entry, RelayTransportError error)
+        {
+            bool isOver = error.IsFinal || error.Error.Code == RelayErrorCode.HostChanging;
+            if (!entry.Started || !isOver)
+            {
+                return;
+            }
+
+            if (error.Role == RelayRole.Client && !EdgeRetry.Allows(error.Error.Code))
+            {
+                GiveUp(entry, error.Error);
+            }
+            else
+            {
+                AskAgain(entry);
+            }
+        }
+
+        private void Tick(RoomEntry entry, RoomReturn way)
+        {
+            if (!entry.Started)
+            {
+                way.Tick();
+                if (way.Error != null)
+                {
+                    GiveUp(entry, way.Error);
+                }
+                else if (way.Claimed != null || way.Joined != null)
+                {
+                    Start(entry, way);
+                }
+            }
+            else if (entry.WasStoppedByCore)
+            {
+                AskAgain(entry);
+            }
+            else if (entry.Role == RelayRole.Host && factory.Listener!.TryTakeState(out byte[]? state))
+            {
+                RestoreGame(entry, way, state);
+            }
+        }
+
+        private void Start(RoomEntry entry, RoomReturn way)
+        {
+            entry.Started = true;
+            entry.Role = way.Claimed != null ? RelayRole.Host : RelayRole.Client;
+            try
+            {
+                if (way.Claimed != null)
+                {
+                    StartHost(entry, way.Claimed, null, factory.Now + RoomReturn.ClaimLifetime, true);
+                }
+                else
+                {
+                    StartClient(entry, way.Joined!);
+                }
+            }
+            finally
+            {
+                factory.ForgetPrepared();
+            }
+        }
+
+        private void RestoreGame(RoomEntry entry, RoomReturn way, byte[]? state)
+        {
+            try
+            {
+                if (state != null)
+                {
+                    HostChange.Restore!(state);
+                }
+
+                factory.Listener!.FinishRestoring();
+            }
+            catch
+            {
+                way.StopHosting();
+                AskAgain(entry);
+                throw;
+            }
+        }
+
+        private void AskAgain(RoomEntry entry)
+        {
+            entry.Started = false;
+            entry.Client.StopConnection();
+            entry.Server.StopConnection();
+            entry.Return!.AskAgain();
+        }
+
+        private void GiveUp(RoomEntry entry, RelayError error)
+        {
+            pending = null;
+            entry.Client.StopConnection();
+            entry.Server.StopConnection();
+            entry.Fail(new RelayException(error));
+            HostChange.End(null);
+            runner.Raise(new RelayTransportError(RelayRole.Client, error, true));
         }
 
         private void Follow(RelayTransportError error)

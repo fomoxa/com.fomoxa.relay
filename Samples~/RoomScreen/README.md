@@ -1,6 +1,6 @@
 # Room Screen
 
-A menu for a game that has none yet. It creates a room, joins one by its code or an invitation, joins quickly, finds a match with other waiting players, lists the open rooms and tells the player why something failed. Inside a room it shrinks to a small bar with the room code, **Copy**, **Invite** and **Leave**. When the room is lost, the menu returns with the reason.
+A menu for a game that has none yet. It creates a room, joins one by its code or an invitation, joins quickly, finds a match with other waiting players, lists the open rooms and tells the player why something failed. Inside a room it shrinks to a small bar with the room code, **Copy**, **Invite** and **Leave**. When the room is lost, the menu returns with the reason. When your game lets a room outlive its host, the bar stays and says that the room is moving to another player.
 
 | File | Contents |
 |---|---|

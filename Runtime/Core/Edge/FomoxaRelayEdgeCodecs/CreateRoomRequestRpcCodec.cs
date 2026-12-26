@@ -4,9 +4,9 @@
 // source: Models/Room.cs
 // model: CreateRoomRequest
 // codec: rpc
-// fingerprint: sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7
+// fingerprint: sha256:7e8c2b1bc70d966cae70944935561022b30e082b33a837b4c14bfb26e61a30d3
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-24T10:29:23Z
+// generated-at: 2026-12-26T15:10:29Z
 
 namespace FomoxaRelayEdgeCodecs
 {
@@ -18,6 +18,7 @@ namespace FomoxaRelayEdgeCodecs
 /// <item><description><c>RoomToken</c>: <c>string</c></description></item>
 /// <item><description><c>Region</c>: <c>string</c></description></item>
 /// <item><description><c>Options</c>: <c>RoomOptions</c></description></item>
+/// <item><description><c>HostChange</c>: <c>bool</c></description></item>
 /// </list>
 /// </remarks>
 public static class CreateRoomRequestRpcCodec
@@ -30,7 +31,7 @@ public static class CreateRoomRequestRpcCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0x2FC651E3A45DCE2A;
+    public const ulong Fingerprint = 0x7E8C2B1BC70D966C;
 
     /// <summary>Writes the <c>rpc</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Edge.CreateRoomRequest value)
@@ -38,6 +39,7 @@ public static class CreateRoomRequestRpcCodec
         writer.WriteString(value.RoomToken);
         writer.WriteString(value.Region);
         RoomOptionsRpcCodec.Encode(writer, value.Options);
+        writer.WriteBool(value.HostChange);
     }
 
     /// <summary>Reads the <c>rpc</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -76,6 +78,7 @@ public static class CreateRoomRequestRpcCodec
         RoomOptionsRpcCodec.Decode(ref reader, ref optionsValue);
         reader.LeaveNested(optionsValueOuter);
         value.Options = optionsValue;
+        value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
     }
 }
 

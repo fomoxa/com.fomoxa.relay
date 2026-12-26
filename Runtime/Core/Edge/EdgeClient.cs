@@ -108,6 +108,7 @@ namespace Fomoxa.Relay.Edge
                 RoomToken = request!.RoomToken,
                 Region = region,
                 Options = request.Options,
+                HostChange = request.HostChange,
             });
 
         public Task<JoinRoomResponse> JoinRoom(JoinRoomRequest request, CancellationToken cancellation = default) =>
@@ -133,6 +134,7 @@ namespace Fomoxa.Relay.Edge
                 Create = request.Create,
                 RoomToken = request.RoomToken,
                 Options = request.Options,
+                HostChange = request.HostChange,
             });
 
         public Task<SetRoomPropertiesResponse> SetRoomProperties(SetRoomPropertiesRequest request, CancellationToken cancellation = default) =>
@@ -145,6 +147,12 @@ namespace Fomoxa.Relay.Edge
             calls.Add(call);
             return call.Answer;
         }
+
+        internal Task<CreateRoomResponse> TakeOverRoom(string roomId, string roomToken, CancellationToken cancellation) =>
+            AskOnce(EdgeMethods.TakeOverRoom, new TakeOverRoomRequest { RoomId = roomId, RoomToken = roomToken }, cancellation);
+
+        internal Task<JoinRoomResponse> ReturnToRoom(string roomId, CancellationToken cancellation) =>
+            AskOnce(EdgeMethods.JoinRoomById, new JoinRoomByIdRequest { RoomId = roomId }, cancellation);
 
         public void Tick()
         {
@@ -210,7 +218,7 @@ namespace Fomoxa.Relay.Edge
         internal static RelayError FromFailure(RelayFailure failure)
         {
             var code = (RelayErrorCode)failure.Code;
-            if (failure.Code == 0 || failure.Code > (ushort)RelayErrorCode.LoginRequired)
+            if (failure.Code == 0 || failure.Code > (ushort)RelayErrorCode.HostChanging)
             {
                 code = RelayErrorCode.Unknown;
             }
@@ -251,6 +259,14 @@ namespace Fomoxa.Relay.Edge
         {
             RequireOpen(request);
             var call = new EdgeCall<TRequest, TResponse>(method, request, region == AutoRegion ? requestIn : null, Now + EdgeRetry.Patience, cancellation);
+            calls.Add(call);
+            return call.Answer;
+        }
+
+        private Task<TResponse> AskOnce<TRequest, TResponse>(UnaryMethod<TRequest, TResponse> method, TRequest request, CancellationToken cancellation)
+        {
+            RequireOpen(request);
+            var call = new EdgeCall<TRequest, TResponse>(method, request, null, Now + EdgeRetry.Patience, cancellation) { WaitsForHost = false };
             calls.Add(call);
             return call.Answer;
         }
@@ -435,6 +451,13 @@ namespace Fomoxa.Relay.Edge
             {
                 Renew(call);
                 call.NotBefore = Now + EdgeRetry.Delay(call.Failures++, settings.Jitter(), error.RetryAfter);
+                return;
+            }
+
+            if (error.Code == RelayErrorCode.HostChanging && !call.WaitsForHost)
+            {
+                Finish(call);
+                call.Refuse(error);
                 return;
             }
 

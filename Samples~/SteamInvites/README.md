@@ -19,4 +19,4 @@ Lets Steam players invite each other into a room of the relay. While a player is
 - Two people have to test this with two Steam accounts on two machines. One account cannot invite itself.
 - On phones and in browsers the component does nothing, so it can stay in a scene that you also build for them.
 - The overlay does not appear in the Editor. Use a build that Steam has started, or one next to a `steam_appid.txt`.
-- When the host leaves, the room ends and **Join game** disappears with it.
+- When the room ends, **Join game** disappears with it.

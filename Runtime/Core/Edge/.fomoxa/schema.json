@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "fingerprint": "sha256:19e5e57b57f0e6082e0894160ad97d10b7576a6b5019422236e08e96a314a08a",
-  "fingerprint_u64": "0x19E5E57B57F0E608",
+  "fingerprint": "sha256:d3dd6729dc6e809703fae411d2a72dc1380677b952599b347abde44583a2a05e",
+  "fingerprint_u64": "0xD3DD6729DC6E8097",
   "models": {
     "AboutRequest": {
       "source": "Models/About.cs",
@@ -72,7 +72,7 @@
     },
     "CreateRoomRequest": {
       "source": "Models/Room.cs",
-      "fingerprint": "sha256:9bf40b4a4631287cbcafbb7db719355de91979ffe634911a405465c4d911dcb0",
+      "fingerprint": "sha256:81a44b56a3b342a2d40c0e9a97a7873a5e1aa0f527440b527357a1feffd55881",
       "codecs": [
         "rpc"
       ],
@@ -97,22 +97,31 @@
           "codecs": [
             "rpc"
           ]
+        },
+        {
+          "name": "HostChange",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
         }
       ],
       "messages": {
         "rpc": {
           "id": "0xEF5AA010",
-          "fingerprint": "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7",
-          "fingerprint_u64": "0x2FC651E3A45DCE2A",
+          "fingerprint": "sha256:7e8c2b1bc70d966cae70944935561022b30e082b33a837b4c14bfb26e61a30d3",
+          "fingerprint_u64": "0x7E8C2B1BC70D966C",
           "prefixes": [
             "sha256:b65d25fdf2638c8f330f11c6c89e298bd31a964160861df81cea7258312d2f46",
             "sha256:866d0972f73d3e894e615bdc0b95807e9f25cac7091a0b3ca0edd3d06219366c",
-            "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7"
+            "sha256:2fc651e3a45dce2a93b053c1aa1e72ff734cd7eec4b378d7fc6c23135a426bc7",
+            "sha256:7e8c2b1bc70d966cae70944935561022b30e082b33a837b4c14bfb26e61a30d3"
           ],
           "prefixes_u64": [
             "0xB65D25FDF2638C8F",
             "0x866D0972F73D3E89",
-            "0x2FC651E3A45DCE2A"
+            "0x2FC651E3A45DCE2A",
+            "0x7E8C2B1BC70D966C"
           ],
           "fields": [
             {
@@ -126,6 +135,10 @@
             {
               "name": "Options",
               "type": "RoomOptions"
+            },
+            {
+              "name": "HostChange",
+              "type": "bool"
             }
           ]
         }
@@ -338,7 +351,7 @@
     },
     "EnqueueRequest": {
       "source": "Models/Matchmaking.cs",
-      "fingerprint": "sha256:dbf3b8bff7057c41a0fd49aa050c3902f67cb4aa07dee982f133f37d2b477184",
+      "fingerprint": "sha256:b5624d71407dc727df12147ff91042310de6f6f349e8461cd99b0f9b30ff284e",
       "codecs": [
         "rpc"
       ],
@@ -384,20 +397,28 @@
           "codecs": [
             "rpc"
           ]
+        },
+        {
+          "name": "HostChange",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
         }
       ],
       "messages": {
         "rpc": {
           "id": "0x26AA26DB",
-          "fingerprint": "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
-          "fingerprint_u64": "0x6AA9784E661DA486",
+          "fingerprint": "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9",
+          "fingerprint_u64": "0xFB9DD54116A4F364",
           "prefixes": [
             "sha256:87a83408d218583ddf5b316f82d380392b0be567f59df1def3403e9bd9a5f6a0",
             "sha256:6e284a905c11cb4043030fbc81cfe3a142d230ebe945fcbf177d39e11792acef",
             "sha256:52accac2fae7e74e10bf1a6c857924036d4c139823d066f0b0f3b25d5410886a",
             "sha256:86d2b9c3f22a7954a6faa8ba9caffa6232095c207bbf71d9443161dc210d08dc",
             "sha256:9e01946d347555a500dc4df31f6ad3b4c233af6a81a2579e5cbde717fcdea9d4",
-            "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b"
+            "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
+            "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9"
           ],
           "prefixes_u64": [
             "0x87A83408D218583D",
@@ -405,7 +426,8 @@
             "0x52ACCAC2FAE7E74E",
             "0x86D2B9C3F22A7954",
             "0x9E01946D347555A5",
-            "0x6AA9784E661DA486"
+            "0x6AA9784E661DA486",
+            "0xFB9DD54116A4F364"
           ],
           "fields": [
             {
@@ -430,6 +452,10 @@
             },
             {
               "name": "CanHost",
+              "type": "bool"
+            },
+            {
+              "name": "HostChange",
               "type": "bool"
             }
           ]
@@ -1336,7 +1362,7 @@
     },
     "QuickJoinRequest": {
       "source": "Models/Lobby.cs",
-      "fingerprint": "sha256:6c9a40c570926558d01ccdb5dd4f947796e16f9e96072365a3fed2f833999e24",
+      "fingerprint": "sha256:fc6c6e813d085d7cf6789ea8468bed523444257a5b3d106fddbecbd8663e39f6",
       "codecs": [
         "rpc"
       ],
@@ -1375,26 +1401,35 @@
           "codecs": [
             "rpc"
           ]
+        },
+        {
+          "name": "HostChange",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
         }
       ],
       "messages": {
         "rpc": {
           "id": "0x5D4B779A",
-          "fingerprint": "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426",
-          "fingerprint_u64": "0xA7A89CC251B1036E",
+          "fingerprint": "sha256:99300b328ea380f32c888bc1b4280436a21d9a6bfe5c7f6fb57cd52211e1e28d",
+          "fingerprint_u64": "0x99300B328EA380F3",
           "prefixes": [
             "sha256:9713ca5510429d9f4b737f24d2f09f7a56a3a54ae7e3378d53fe988795b8a925",
             "sha256:dc59d6210bd2f12696b9ea0a46b35dba6fd46ff8e0b92c74965cb9a722881e83",
             "sha256:2c250c5e019560b5105df9e9d7ff0aac249a87619a6432061515bbc5c0cb4ee5",
             "sha256:5068e1df3dc8f1702ad86369b671072aca9103c666891dd5cc4aea0d94e286e2",
-            "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426"
+            "sha256:a7a89cc251b1036ee820e46b5be5271fea1a90086d5d0b21fa0cc1fdca295426",
+            "sha256:99300b328ea380f32c888bc1b4280436a21d9a6bfe5c7f6fb57cd52211e1e28d"
           ],
           "prefixes_u64": [
             "0x9713CA5510429D9F",
             "0xDC59D6210BD2F126",
             "0x2C250C5E019560B5",
             "0x5068E1DF3DC8F170",
-            "0xA7A89CC251B1036E"
+            "0xA7A89CC251B1036E",
+            "0x99300B328EA380F3"
           ],
           "fields": [
             {
@@ -1416,6 +1451,10 @@
             {
               "name": "Options",
               "type": "RoomOptions"
+            },
+            {
+              "name": "HostChange",
+              "type": "bool"
             }
           ]
         }
@@ -2337,6 +2376,54 @@
           "prefixes": [],
           "prefixes_u64": [],
           "fields": []
+        }
+      }
+    },
+    "TakeOverRoomRequest": {
+      "source": "Models/Room.cs",
+      "fingerprint": "sha256:c8c5cd786bc89ca52b6cc591e9cd174c49978bf3aa300683355109541dba77f7",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "RoomId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RoomToken",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x7C88A012",
+          "fingerprint": "sha256:ae5406d57167f162ac3ba8882117af35293006309d926172e7ea9f5a6c7613ca",
+          "fingerprint_u64": "0xAE5406D57167F162",
+          "prefixes": [
+            "sha256:6112e1cf87242a1289fd5b79a4826f5cc2abdb7e061cf5e569623e47d5bc35c9",
+            "sha256:ae5406d57167f162ac3ba8882117af35293006309d926172e7ea9f5a6c7613ca"
+          ],
+          "prefixes_u64": [
+            "0x6112E1CF87242A12",
+            "0xAE5406D57167F162"
+          ],
+          "fields": [
+            {
+              "name": "RoomId",
+              "type": "string"
+            },
+            {
+              "name": "RoomToken",
+              "type": "string"
+            }
+          ]
         }
       }
     },

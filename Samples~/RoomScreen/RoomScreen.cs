@@ -31,6 +31,7 @@ namespace Fomoxa.Relay.Samples
         private FomoxaRelayTransport relay;
         private NetworkManager manager;
         private RelayMatchmaking search;
+        private RelayHostChange hostChange;
         private RelayRoom room;
         private RelayInvitation invitation;
         private string nextPage;
@@ -300,6 +301,9 @@ namespace Fomoxa.Relay.Samples
             Unwatch();
             relay = used;
             manager = used.NetworkManager;
+            hostChange = FomoxaRelay.HostChange;
+            hostChange.HostLost += WaitForTheNextHost;
+            hostChange.Returned += Return;
             relay.OnError += Follow;
             manager.ClientManager.OnClientConnectionState += Follow;
             manager.ServerManager.OnServerConnectionState += Follow;
@@ -312,22 +316,33 @@ namespace Fomoxa.Relay.Samples
                 return;
             }
 
+            hostChange.HostLost -= WaitForTheNextHost;
+            hostChange.Returned -= Return;
             relay.OnError -= Follow;
             manager.ClientManager.OnClientConnectionState -= Follow;
             manager.ServerManager.OnServerConnectionState -= Follow;
+        }
+
+        private void WaitForTheNextHost() => barStatus.text = "The host left. Moving the room to another player...";
+
+        private void Return(RelayRoom back)
+        {
+            room = back;
+            Show(room);
         }
 
         private void Follow(RelayTransportError error)
         {
             if (error.IsFinal)
             {
+                Close("");
                 Say(Explain(error.Error));
             }
         }
 
         private void Follow(ServerConnectionStateArgs args)
         {
-            if (room != null && room.IsHost && args.State == ServerState.Stopped)
+            if (room != null && room.IsHost && !hostChange.IsChanging && args.State == ServerState.Stopped)
             {
                 Close("");
             }
@@ -335,7 +350,7 @@ namespace Fomoxa.Relay.Samples
 
         private void Follow(ConnectionStateArgs args)
         {
-            if (room == null || room.IsHost)
+            if (room == null || room.IsHost || hostChange.IsChanging)
             {
                 return;
             }

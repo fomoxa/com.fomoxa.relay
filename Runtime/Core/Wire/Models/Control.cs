@@ -205,4 +205,49 @@ namespace Fomoxa.Relay.Wire
         [Codec("wire")]
         public uint SlowFalls { get; set; }
     }
+    [Network]
+    [Codec("wire")]
+    public class BackupPart
+    {
+        [Network("u32")]
+        [Codec("wire")]
+        public uint Number { get; set; }
+
+        [Network("u16")]
+        [Codec("wire")]
+        public ushort Index { get; set; }
+
+        [Network("u16")]
+        [Codec("wire")]
+        public ushort Count { get; set; }
+
+        [Network("bytes")]
+        [Codec("wire")]
+        public byte[] Data { get; set; } = System.Array.Empty<byte>();
+    }
+    [Network]
+    [Codec("wire")]
+    public class BackupPartReceived
+    {
+        [Network("u32")]
+        [Codec("wire")]
+        public uint Number { get; set; }
+
+        [Network("u16")]
+        [Codec("wire")]
+        public ushort Index { get; set; }
+    }
+    [Network]
+    [Codec("wire")]
+    public class BackupWanted
+    {
+        [Network("u16")]
+        [Codec("wire")]
+        public ushort Index { get; set; }
+    }
+    [Network]
+    [Codec("wire")]
+    public class RoomReady
+    {
+    }
 }

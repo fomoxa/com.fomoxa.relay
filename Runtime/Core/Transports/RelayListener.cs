@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Fomoxa.Net.Transports;
@@ -11,6 +12,8 @@ namespace Fomoxa.Relay.Transports
     internal sealed class RelayListener : IListenerTransport
     {
         public static readonly TimeSpan SilenceLimit = TimeSpan.FromSeconds(15);
+        public static readonly TimeSpan WatchedHostSilenceLimit = TimeSpan.FromSeconds(8);
+        public static readonly TimeSpan FarewellLimit = TimeSpan.FromSeconds(0.5);
 
         private readonly RelayTransportFactory factory;
         private readonly CancellationTokenSource cancellation = new CancellationTokenSource();
@@ -21,6 +24,7 @@ namespace Fomoxa.Relay.Transports
         private readonly HashSet<ushort> unsent = new HashSet<ushort>();
         private readonly HashSet<string> banned = new HashSet<string>(StringComparer.Ordinal);
         private readonly PreparedRoom? prepared;
+        private readonly bool mayChangeHosts;
         private Task<CreateRoomResponse>? call;
         private NodeLink? link;
         private RelayRoom? room;
@@ -30,14 +34,24 @@ namespace Fomoxa.Relay.Transports
         private bool opened;
         private bool finished;
         private bool bansNext;
+        private bool stateTaken;
+        private bool restored;
+        private bool endsWithItsHost;
 
         public RelayListener(RelayTransportFactory factory, PreparedRoom? prepared)
         {
             this.factory = factory;
             this.prepared = prepared;
+            mayChangeHosts = factory.Settings.KeepRoomWhenHostLeaves;
             call = prepared == null ? null : Task.FromResult(prepared.Created);
             nextTry = factory.Now;
         }
+
+        internal bool OutlivesItsHost => mayChangeHosts && !endsWithItsHost;
+
+        internal bool HasPlayers => peers.Count > 0;
+
+        private bool IsTakenOver => prepared?.IsTakenOver == true;
 
         private RoomOptions WantedOptions => prepared?.Options ?? factory.Settings.Room;
 
@@ -68,7 +82,8 @@ namespace Fomoxa.Relay.Transports
             }
 
             cancellation.Cancel();
-            link?.Leave();
+            WaitUntilSaved();
+            link?.Leave(OutlivesItsHost ? RelayErrorCode.HostChanging : RelayErrorCode.RoomClosed);
             link?.CloseGracefully();
             End();
         }
@@ -94,6 +109,25 @@ namespace Fomoxa.Relay.Transports
         }
 
         internal void Follow(Task change, RoomOptions wanted) => description?.Follow(change, wanted);
+
+        internal void Keep(byte[] state) => link?.Backup.Save(state);
+
+        internal void EndWithItsHost() => endsWithItsHost = true;
+
+        internal bool TryTakeState(out byte[]? state)
+        {
+            state = null;
+            if (stateTaken || link?.Backup.IsLoaded != true)
+            {
+                return false;
+            }
+
+            stateTaken = true;
+            state = link.Backup.Loaded;
+            return true;
+        }
+
+        internal void FinishRestoring() => restored = true;
 
         internal bool Ban(Action disconnect)
         {
@@ -129,7 +163,7 @@ namespace Fomoxa.Relay.Transports
             {
                 Lose(link.Error);
             }
-            else if (link.IsOpen && link.Silence >= SilenceLimit)
+            else if (link.IsOpen && link.Silence >= (mayChangeHosts ? WatchedHostSilenceLimit : SilenceLimit))
             {
                 Lose(new RelayError(RelayErrorCode.Disconnected));
             }
@@ -137,11 +171,44 @@ namespace Fomoxa.Relay.Transports
             {
                 Lose(new RelayError(RelayErrorCode.Unreachable));
             }
-            else if (link.IsOpen && !opened)
+            else if (link.IsOpen && !opened && IsReady(link))
             {
                 opened = true;
                 description ??= new RoomDescription(WantedOptions);
                 factory.Open(room!, this);
+            }
+        }
+
+        private bool IsReady(NodeLink open)
+        {
+            if (!IsTakenOver)
+            {
+                return true;
+            }
+
+            if (restored)
+            {
+                open.Backup.SayReady();
+            }
+            else
+            {
+                open.Backup.Load();
+            }
+
+            return open.Backup.IsReady;
+        }
+
+        private void WaitUntilSaved()
+        {
+            var waited = Stopwatch.StartNew();
+            while (link != null && !link.Backup.IsSaved && link.Error == null && OutlivesItsHost && waited.Elapsed < FarewellLimit)
+            {
+                link.Tick();
+                while (link.TryReceive(out _, out _))
+                {
+                }
+
+                Thread.Sleep(1);
             }
         }
 
@@ -172,13 +239,13 @@ namespace Fomoxa.Relay.Transports
 
             CreateRoomResponse created = answered.Result;
             room = new RelayRoom(created.RoomId, created.RoomCode, created.HostKey);
-            link = factory.Link(new NodeAddress(created.NodeAddress, created.NodePort, created.NodeWebSocketUrl, created.Grant), RelayRole.Host);
+            link = factory.Link(new NodeAddress(created.NodeAddress, created.NodePort, created.NodeWebSocketUrl, created.Grant), RelayRole.Host, mayChangeHosts ? NodeLink.WatchedHostPingInterval : NodeLink.PingInterval);
         }
 
         private Task<CreateRoomResponse> CreateRoom()
         {
             RelayTransportSettings settings = factory.Settings;
-            var request = new CreateRoomRequest { RoomToken = settings.RoomToken, Region = settings.Region, Options = description?.Current ?? WantedOptions };
+            var request = new CreateRoomRequest { RoomToken = settings.RoomToken, Region = settings.Region, Options = description?.Current ?? WantedOptions, HostChange = mayChangeHosts };
             return factory.Edge.CreateRoom(request, cancellation.Token);
         }
 
@@ -189,6 +256,7 @@ namespace Fomoxa.Relay.Transports
 
         private void Lose(RelayError error)
         {
+            RelayRoom? lost = room;
             if (Reopens(error))
             {
                 CloseRoom();
@@ -208,7 +276,7 @@ namespace Fomoxa.Relay.Transports
                 nextTry = again;
             }
 
-            factory.Report(RelayRole.Host, error, isFinal);
+            factory.Report(RelayRole.Host, error, isFinal, lost);
         }
 
         private void End()

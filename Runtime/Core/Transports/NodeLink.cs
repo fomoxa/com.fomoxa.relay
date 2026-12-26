@@ -12,6 +12,7 @@ namespace Fomoxa.Relay.Transports
         public static readonly TimeSpan OpenTimeout = TimeSpan.FromSeconds(5);
         public static readonly TimeSpan OpeningPingInterval = TimeSpan.FromSeconds(0.5);
         public static readonly TimeSpan PingInterval = TimeSpan.FromSeconds(5);
+        public static readonly TimeSpan WatchedHostPingInterval = TimeSpan.FromSeconds(1);
         private const int LeaveAttempts = 3;
 
         private static readonly byte[] PingMessage = RelayWire.Control(0, new Ping());
@@ -19,6 +20,7 @@ namespace Fomoxa.Relay.Transports
         private readonly NodeAddress node;
         private readonly RelayPlatform platform;
         private readonly Func<TimeSpan> clock;
+        private readonly TimeSpan pingInterval;
         private readonly DirectDoor direct;
         private readonly byte[] outgoing = new byte[RelayWire.HeaderSize + RelayWire.FrameBudget];
         private byte[] incoming = new byte[RelayWire.HeaderSize + RelayWire.FrameBudget];
@@ -30,15 +32,19 @@ namespace Fomoxa.Relay.Transports
         private SmoothedRtt toNode;
         private bool overUdp;
 
-        public NodeLink(NodeDoors doors, NodeAddress node, RelayRole role, RelayPlatform platform, OpenDirectSocket openDirect, Func<TimeSpan> clock)
+        public NodeLink(NodeDoors doors, NodeAddress node, RelayRole role, RelayPlatform platform, OpenDirectSocket openDirect, Func<TimeSpan> clock, TimeSpan pingInterval)
         {
             this.doors = doors;
             this.node = node;
             this.platform = platform;
             this.clock = clock;
+            this.pingInterval = pingInterval;
+            Backup = new RoomBackup(clock, SendControl);
             direct = new DirectDoor(role == RelayRole.Host, node.Address, node.Port, openDirect, clock, SendControl);
             Connect(doors.UdpWorks);
         }
+
+        public RoomBackup Backup { get; }
 
         public bool IsOpen { get; private set; }
 
@@ -57,9 +63,14 @@ namespace Fomoxa.Relay.Transports
             if (transport != null && clock() >= nextPing)
             {
                 pingedAt = clock();
-                nextPing = clock() + (IsOpen ? PingInterval : OpeningPingInterval);
+                nextPing = clock() + (IsOpen ? pingInterval : OpeningPingInterval);
                 transport.Send(PingMessage);
                 Report();
+            }
+
+            if (IsOpen)
+            {
+                Backup.Tick();
             }
         }
 
@@ -128,11 +139,11 @@ namespace Fomoxa.Relay.Transports
             return false;
         }
 
-        public void Leave()
+        public void Leave(RelayErrorCode code)
         {
             for (int attempt = 0; attempt < LeaveAttempts; attempt++)
             {
-                SendControl(new RoomClosed { Code = (ushort)RelayErrorCode.RoomClosed });
+                SendControl(new RoomClosed { Code = (ushort)code });
             }
         }
 
@@ -181,6 +192,15 @@ namespace Fomoxa.Relay.Transports
                 case DirectClosed _:
                     direct.Dispose();
                     return true;
+                case BackupPart part:
+                    Backup.Take(part);
+                    return true;
+                case BackupPartReceived received:
+                    Backup.Take(received);
+                    return true;
+                case RoomReady ready:
+                    Backup.Take(ready);
+                    return true;
                 case PeerLeft left:
                     direct.Close(left.Peer);
                     return false;
@@ -223,7 +243,7 @@ namespace Fomoxa.Relay.Transports
             }
 
             IsOpen = true;
-            nextPing = clock() + PingInterval;
+            nextPing = clock() + pingInterval;
             if (!overUdp)
             {
                 doors.StayOnWebSocket();
