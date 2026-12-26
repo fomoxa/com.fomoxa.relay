@@ -38,6 +38,10 @@ The SDK already tries again for up to 30 seconds when trying again can help. Whe
 | `Kicked` | The player was removed from the room |
 | `Banned` | The player is banned from the room or from the app |
 | `NoMatchFound` | The longest wait of the queue is over |
+| `PartyNotFound` | The party has ended, or the player was away too long and lost the place in it |
+| `PartyFull` | The party already has eight players |
+| `PartySearchStopped` | The party stopped looking for a match, for example because a friend left |
+| `PartyTooLarge` | The party has more players than a match of this queue takes |
 | `Unreachable` | The machine has no connection, or its network blocks the relay |
 | `Disconnected` | The connection was lost |
 | `RegionFull` | The region has no free place right now |

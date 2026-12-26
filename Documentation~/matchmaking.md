@@ -55,6 +55,48 @@ Rules use the language of the [room filters](lobby.md), and add `+`, `-` and `*`
 
 The values come from the player's own machine. A modified game can send any level it likes.
 
+## Parties
+
+A party keeps up to eight friends together, before the match and after it. Everybody enters the match that the leader looks for.
+
+```csharp
+private void Awake() => FomoxaRelay.Party.SearchStarted += Follow;
+
+private async void Follow(Task<RelayRoom> match)
+{
+    try
+    {
+        RelayRoom room = await match;
+        Debug.Log($"In room {room.RoomCode} with the party");
+    }
+    catch (OperationCanceledException)
+    {
+    }
+    catch (RelayException refused)
+    {
+        Debug.Log($"{refused.Error.Message} ({FomoxaRelay.Party.Search})");
+    }
+}
+
+public async Task Create(string playerName)
+{
+    await FomoxaRelay.Party.Create(playerName);
+    GUIUtility.systemCopyBuffer = FomoxaRelay.InvitationTo(FomoxaRelay.Party);
+}
+
+public Task Join(string invitation, string playerName) => FomoxaRelay.Party.Join(invitation, playerName);
+
+public Task Search() => FomoxaRelay.Party.StartSearch();
+```
+
+- `SearchStarted` is raised on every machine of the party, with the search of that machine. The SDK enters the queue by itself.
+- `Changed` is raised when somebody comes or leaves, when another player leads, and when the search changes. `Members` and `Search` have the news.
+- Any player stops the search with `StopSearch`. It also stops when somebody comes, leaves or is lost. `Search` says why.
+- For a queue with a rule, assign `Attributes`: a function that returns the attributes of this player.
+- The rule compares players of different parties only. A party is never split over two matches, and one with as many players as the queue takes is a match by itself.
+- `RelayPeerIdentity.PartyId` tells the host who came together, for example to put friends on one team.
+- After 15 to 25 seconds without a connection a player loses the place in the party, and `Lost` is raised.
+
 ## Who hosts
 
 Only a build with a room token can host, and never a browser. Computers and consoles come before phones and tablets, then the machine with the lowest ping. If no player in the queue can host, no match is made.

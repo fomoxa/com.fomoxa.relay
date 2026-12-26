@@ -73,5 +73,9 @@ namespace Fomoxa.Relay.Wire
         [Network("u32")]
         [Codec("wire")]
         public uint Generation { get; set; }
+
+        [Network("string")]
+        [Codec("wire")]
+        public string PartyId { get; set; } = "";
     }
 }

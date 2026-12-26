@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Fomoxa.Networking;
@@ -19,6 +20,11 @@ namespace Fomoxa.Relay.Samples
         private VisualElement bar;
         private TextField roomName;
         private TextField roomCode;
+        private TextField playerName;
+        private Button findMatch;
+        private VisualElement newParty;
+        private VisualElement partyPanel;
+        private Label partyMembers;
         private ScrollView rooms;
         private Label roomsStatus;
         private Button more;
@@ -32,6 +38,7 @@ namespace Fomoxa.Relay.Samples
         private NetworkManager manager;
         private RelayMatchmaking search;
         private RelayHostChange hostChange;
+        private RelayParty party;
         private RelayRoom room;
         private RelayInvitation invitation;
         private string nextPage;
@@ -48,6 +55,11 @@ namespace Fomoxa.Relay.Samples
             bar = root.Q("bar");
             roomName = root.Q<TextField>("room-name");
             roomCode = root.Q<TextField>("room-code");
+            playerName = root.Q<TextField>("player-name");
+            findMatch = root.Q<Button>("find-match");
+            newParty = root.Q("new-party");
+            partyPanel = root.Q("party");
+            partyMembers = root.Q<Label>("party-members");
             rooms = root.Q<ScrollView>("rooms");
             roomsStatus = root.Q<Label>("rooms-status");
             more = root.Q<Button>("more");
@@ -59,8 +71,11 @@ namespace Fomoxa.Relay.Samples
             follow = root.Q<Button>("follow");
             root.Q<Button>("create").clicked += () => Enter(Create);
             root.Q<Button>("quick-join").clicked += () => Enter(QuickJoin);
-            root.Q<Button>("find-match").clicked += () => Enter(FindMatch);
-            root.Q<Button>("join").clicked += () => Enter(Join);
+            findMatch.clicked += FindMatch;
+            root.Q<Button>("create-party").clicked += () => EnterParty(() => party.Create(playerName.value.Trim()));
+            root.Q<Button>("invite-to-party").clicked += () => Copy(FomoxaRelay.InvitationTo(party));
+            root.Q<Button>("leave-party").clicked += () => party.Leave();
+            root.Q<Button>("join").clicked += Join;
             root.Q<Button>("refresh").clicked += Refresh;
             more.clicked += () => List(nextPage);
             cancel.clicked += FomoxaRelay.LeaveRoom;
@@ -80,9 +95,21 @@ namespace Fomoxa.Relay.Samples
             }
 
             FomoxaRelay.InvitationReceived += Follow;
+            WatchTheParty();
         }
 
-        private void OnDisable() => FomoxaRelay.InvitationReceived -= Follow;
+        private void OnDisable()
+        {
+            FomoxaRelay.InvitationReceived -= Follow;
+            if (party == null)
+            {
+                return;
+            }
+
+            party.Changed -= ShowTheParty;
+            party.Lost -= ExplainTheLoss;
+            party.SearchStarted -= EnterTheMatch;
+        }
 
         private void Update()
         {
@@ -105,8 +132,19 @@ namespace Fomoxa.Relay.Samples
 
         private void OnDestroy() => Unwatch();
 
-        private static string Explain(Exception failure) =>
-            failure is RelayException refused ? Explain(refused.Error) : failure.Message;
+        private string Explain(Exception failure) => failure switch
+        {
+            RelayException { Error: { Code: RelayErrorCode.PartySearchStopped } } => party.Search switch
+            {
+                PartySearchState.Cancelled => "A friend stopped the search",
+                PartySearchState.PlayerLeft => "A friend left the party",
+                PartySearchState.PlayerJoined => "A friend joined the party. Search again to take them along",
+                PartySearchState.PlayerMissing => "A friend was not ready",
+                _ => "",
+            },
+            RelayException refused => Explain(refused.Error),
+            _ => failure.Message,
+        };
 
         private static string Explain(RelayError error) =>
             error.Until == null ? error.Message : $"{error.Message} (until {error.Until.Value.LocalDateTime:g})";
@@ -130,15 +168,120 @@ namespace Fomoxa.Relay.Samples
             return FomoxaRelay.CreateRoom(options);
         }
 
-        private Task<RelayRoom> Join() => RelayInvitation.TryRead(roomCode.value, out RelayInvitation pasted)
-            ? FomoxaRelay.JoinInvitation(pasted.Text)
-            : FomoxaRelay.JoinRoom(roomCode.value);
+        private void Join()
+        {
+            if (RelayInvitation.TryRead(roomCode.value, out RelayInvitation pasted))
+            {
+                Accept(pasted);
+            }
+            else
+            {
+                Enter(() => FomoxaRelay.JoinRoom(roomCode.value));
+            }
+        }
 
-        private Task<RelayRoom> FindMatch()
+        private void Accept(RelayInvitation accepted)
+        {
+            if (accepted.IsToParty)
+            {
+                EnterParty(() => ChangeParty(accepted));
+            }
+            else
+            {
+                Enter(() => FomoxaRelay.JoinInvitation(accepted.Text));
+            }
+        }
+
+        private async void FindMatch()
+        {
+            if (party == null || !party.IsInParty)
+            {
+                Enter(WaitForAMatch);
+                return;
+            }
+
+            try
+            {
+                Say("");
+                await party.StartSearch();
+            }
+            catch (Exception failure)
+            {
+                Say(Explain(failure));
+            }
+        }
+
+        private Task<RelayRoom> WaitForAMatch()
         {
             search = FomoxaRelay.Matchmaking;
             return search.Enqueue();
         }
+
+        private void EnterTheMatch(Task<RelayRoom> match)
+        {
+            search = FomoxaRelay.Matchmaking;
+            Enter(() => match);
+        }
+
+        private Task ChangeParty(RelayInvitation accepted)
+        {
+            if (party.Invitation?.Text == accepted.Text)
+            {
+                return Task.CompletedTask;
+            }
+
+            _ = party.Leave();
+            return party.Join(accepted.Text, playerName.value.Trim());
+        }
+
+        private async void EnterParty(Func<Task> call)
+        {
+            newParty.SetEnabled(false);
+            Say("");
+            try
+            {
+                await call();
+                barStatus.text = room == null ? "" : "You are in the party now";
+            }
+            catch (Exception failure)
+            {
+                Say(Explain(failure));
+            }
+
+            newParty.SetEnabled(true);
+        }
+
+        private void WatchTheParty()
+        {
+            try
+            {
+                party = FomoxaRelay.Party;
+            }
+            catch (InvalidOperationException)
+            {
+                Show(newParty, false);
+                Show(partyPanel, false);
+                return;
+            }
+
+            party.Changed += ShowTheParty;
+            party.Lost += ExplainTheLoss;
+            party.SearchStarted += EnterTheMatch;
+            ShowTheParty();
+        }
+
+        private void ShowTheParty()
+        {
+            Show(newParty, !party.IsInParty);
+            Show(partyPanel, party.IsInParty);
+            findMatch.SetEnabled(!party.IsInParty || party.IsLeader);
+            partyMembers.text = "Party: " + string.Join(", ", party.Members.Select(Describe));
+        }
+
+        private static string Describe(RelayPartyMember member) =>
+            (member.Name.Length > 0 ? member.Name : "Player") + (member.IsLeader ? " (leader)" : "") + (member.IsYou ? " (you)" : "");
+
+        private void ExplainTheLoss(RelayError error) => Say(Explain(error));
 
         private async void Enter(Func<Task<RelayRoom>> call)
         {
@@ -163,6 +306,12 @@ namespace Fomoxa.Relay.Samples
 
         private void Follow(RelayInvitation received)
         {
+            if (received.IsToParty)
+            {
+                EnterParty(() => ChangeParty(received));
+                return;
+            }
+
             if (room != null && room.RoomId == received.RoomId)
             {
                 return;

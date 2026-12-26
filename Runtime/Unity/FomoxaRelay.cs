@@ -26,6 +26,8 @@ namespace Fomoxa.Relay
 
         public static RelayHostChange HostChange => Transport.Rooms.HostChange;
 
+        public static RelayParty Party => Transport.Rooms.Party;
+
         public static RelayPlayers Players => Transport.Players;
 
         public static Task<RelayRoom> CreateRoom(RoomOptions? options = null, bool asPlayer = true, CancellationToken cancellation = default) =>
@@ -59,6 +61,21 @@ namespace Fomoxa.Relay
                 throw new ArgumentNullException(nameof(room));
             }
 
+            return ToShare(room.Invitation);
+        }
+
+        public static string InvitationTo(RelayParty party)
+        {
+            if (party == null)
+            {
+                throw new ArgumentNullException(nameof(party));
+            }
+
+            return ToShare(party.Invitation ?? throw new InvalidOperationException("this game is not in a party; call Create or Join first"));
+        }
+
+        private static string ToShare(RelayInvitation invitation)
+        {
             FomoxaRelaySettings? settings = Transport.Settings;
             string page = settings == null ? "" : settings.InvitePage;
             if (page.Length == 0 && FomoxaRelayTransport.RunsInBrowser)
@@ -66,7 +83,7 @@ namespace Fomoxa.Relay
                 page = Application.absoluteURL.Split('?', '#')[0];
             }
 
-            return page.Length == 0 ? room.Invitation.Text : room.Invitation.LinkOn(page);
+            return page.Length == 0 ? invitation.Text : invitation.LinkOn(page);
         }
 
         public static bool ReceiveInvitation(string text)

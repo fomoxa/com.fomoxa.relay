@@ -64,6 +64,11 @@ Button:disabled {
     -unity-font-style: bold;
 }
 
+.members {
+    margin: 4px;
+    white-space: normal;
+}
+
 .rooms {
     max-height: 220px;
 }

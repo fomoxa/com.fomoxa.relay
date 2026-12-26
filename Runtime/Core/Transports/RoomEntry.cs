@@ -38,6 +38,10 @@ namespace Fomoxa.Relay.Transports
 
         public bool IsMatch { get; set; }
 
+        public string PartyId { get; set; } = "";
+
+        public TimeSpan? RefusedAt { get; set; }
+
         public Task Answer { get; set; } = Task.CompletedTask;
 
         public Action Start { get; set; } = () => { };
@@ -68,6 +72,12 @@ namespace Fomoxa.Relay.Transports
         {
             Close();
             entered.SetException(error);
+        }
+
+        public void Stop(Exception reason)
+        {
+            cancellation.Cancel();
+            Fail(reason);
         }
 
         public void Cancel()

@@ -12,6 +12,7 @@ namespace Fomoxa.Relay.Transports
     public sealed class RelayRooms : IDisposable
     {
         internal static readonly TimeSpan MatchGrantLifetime = TimeSpan.FromSeconds(15);
+        internal static readonly TimeSpan ReasonPatience = TimeSpan.FromSeconds(2);
 
         private readonly RelayTransportFactory factory;
         private readonly RelayTransportRunner runner;
@@ -26,6 +27,7 @@ namespace Fomoxa.Relay.Transports
             this.managers = managers ?? throw new ArgumentNullException(nameof(managers));
             Matchmaking = new RelayMatchmaking(this);
             HostChange = new RelayHostChange(factory, managers);
+            Party = new RelayParty(factory, this);
             runner.Settles = Settle;
             runner.OnRoomOpened += room => Enter(RelayRole.Host, room);
             runner.OnRoomEntered += room =>
@@ -40,11 +42,22 @@ namespace Fomoxa.Relay.Transports
 
         public RelayHostChange HostChange { get; }
 
+        public RelayParty Party { get; }
+
         public RelayRoom? CurrentRoom => factory.Room ?? (managers() is { Server: { State: ServerState.Stopped }, Client: { State: ConnectionState.Started } } ? joined : null);
 
         internal RoomEntry? Match => pending?.IsMatch == true ? pending : null;
 
         internal TimeSpan Now => factory.Now;
+
+        internal bool IsFree
+        {
+            get
+            {
+                (ServerManager server, ClientManager client) = managers();
+                return pending == null && server.State == ServerState.Stopped && client.State == ConnectionState.Stopped;
+            }
+        }
 
         public Task<RelayRoom> CreateRoom(RoomOptions? options = null, bool asPlayer = true, CancellationToken cancellation = default)
         {
@@ -74,10 +87,17 @@ namespace Fomoxa.Relay.Transports
             return Begin(RelayRole.Client, true, cancellation, token => factory.Join(roomCode, token), StartClient);
         }
 
-        public Task<RelayRoom> JoinInvitation(string text, CancellationToken cancellation = default) =>
-            RelayInvitation.TryRead(text, out RelayInvitation? invitation)
-                ? JoinRoom(invitation.RoomId, cancellation)
-                : Task.FromException<RelayRoom>(new RelayException(new RelayError(RelayErrorCode.InvalidRequest, "the invitation is not valid")));
+        public Task<RelayRoom> JoinInvitation(string text, CancellationToken cancellation = default)
+        {
+            bool isInvitation = RelayInvitation.TryRead(text, out RelayInvitation? invitation);
+            if (isInvitation && !invitation!.IsToParty)
+            {
+                return JoinRoom(invitation.RoomId, cancellation);
+            }
+
+            string reason = isInvitation ? "this invitation is to a party, not to a room" : "the invitation is not valid";
+            return Task.FromException<RelayRoom>(new RelayException(new RelayError(RelayErrorCode.InvalidRequest, reason)));
+        }
 
         public Task<RelayRoom> QuickJoin(string filter = "", RoomOptions? create = null, bool asPlayer = true, CancellationToken cancellation = default)
         {
@@ -161,6 +181,7 @@ namespace Fomoxa.Relay.Transports
         public void Tick()
         {
             HostChange.Tick();
+            Party.Tick();
             RoomEntry? entry = pending;
             if (entry == null)
             {
@@ -191,12 +212,41 @@ namespace Fomoxa.Relay.Transports
 
         public void Dispose()
         {
+            Party.Dispose();
             RoomEntry? entry = pending;
             pending = null;
             entry?.Cancel();
         }
 
-        internal Task<RelayRoom> FindMatch(string queue, IEnumerable<RoomProperty>? attributes, bool asPlayer, CancellationToken cancellation)
+        internal void RequireReadyForMatch(Task<RelayRoom>? replaced)
+        {
+            if (factory.Settings.CanHost)
+            {
+                HostChange.RequireFunctions();
+            }
+
+            if (pending != null && (pending.Started || pending.Entered != replaced))
+            {
+                throw AlreadyEntering();
+            }
+
+            (ServerManager server, ClientManager client) = managers();
+            RequireNoRoom(server, client);
+        }
+
+        internal void StopMatch(Task<RelayRoom> match, RelayError reason)
+        {
+            RoomEntry? entry = pending;
+            if (entry == null || entry.Started || entry.Entered != match)
+            {
+                return;
+            }
+
+            pending = null;
+            entry.Stop(new RelayException(reason));
+        }
+
+        internal Task<RelayRoom> FindMatch(EnqueueRequest request, bool asPlayer, string partyId, CancellationToken cancellation)
         {
             RelayTransportSettings settings = factory.Settings;
             if (settings.CanHost)
@@ -204,15 +254,10 @@ namespace Fomoxa.Relay.Transports
                 HostChange.RequireFunctions();
             }
 
-            var request = new EnqueueRequest
-            {
-                Queue = queue,
-                RoomToken = settings.CanHost ? settings.RoomToken : "",
-                CanHost = settings.CanHost,
-                HostChange = settings.CanHost && settings.KeepRoomWhenHostLeaves,
-                Device = (byte)settings.Device,
-                Attributes = attributes?.ToList() ?? new List<RoomProperty>(),
-            };
+            request.RoomToken = settings.CanHost ? settings.RoomToken : "";
+            request.CanHost = settings.CanHost;
+            request.HostChange = settings.CanHost && settings.KeepRoomWhenHostLeaves;
+            request.Device = (byte)settings.Device;
             Task<RelayRoom> entered = Begin(
                 RelayRole.Client,
                 asPlayer,
@@ -220,8 +265,12 @@ namespace Fomoxa.Relay.Transports
                 token => factory.Edge.FindMatch(request, settings.Region, token),
                 StartMatch);
             pending!.IsMatch = true;
+            pending.PartyId = partyId;
             return entered;
         }
+
+        private static InvalidOperationException AlreadyEntering() =>
+            new InvalidOperationException("the game is already entering a room; wait for that call or call LeaveRoom first");
 
         private static InvalidOperationException NoOpenRoom() =>
             new InvalidOperationException("this game is not the host of an open room");
@@ -238,7 +287,7 @@ namespace Fomoxa.Relay.Transports
         {
             if (pending != null)
             {
-                throw new InvalidOperationException("the game is already entering a room; wait for that call or call LeaveRoom first");
+                throw AlreadyEntering();
             }
 
             (ServerManager server, ClientManager client) = managers();
@@ -259,10 +308,17 @@ namespace Fomoxa.Relay.Transports
                 return;
             }
 
-            entry.Started = true;
-            if (entry.Answer.Status != TaskStatus.RanToCompletion)
+            RelayError? refused = entry.Answer.Status == TaskStatus.RanToCompletion ? null : RelayErrors.Of(entry.Answer);
+            if (refused?.Code == RelayErrorCode.PartySearchStopped)
             {
-                runner.Raise(new RelayTransportError(entry.Role, RelayErrors.Of(entry.Answer), true));
+                StopWhenThePartyKnowsWhy(entry, refused);
+                return;
+            }
+
+            entry.Started = true;
+            if (refused != null)
+            {
+                runner.Raise(new RelayTransportError(entry.Role, refused, true));
                 return;
             }
 
@@ -279,6 +335,18 @@ namespace Fomoxa.Relay.Transports
             {
                 factory.ForgetPrepared();
             }
+        }
+
+        private void StopWhenThePartyKnowsWhy(RoomEntry entry, RelayError refused)
+        {
+            entry.RefusedAt ??= factory.Now;
+            if (Party.IsSearchingFor(entry.Entered) && factory.Now < entry.RefusedAt + ReasonPatience)
+            {
+                return;
+            }
+
+            pending = null;
+            entry.Fail(new RelayException(refused));
         }
 
         private void StartFound(RoomEntry entry, QuickJoinResponse found, RoomOptions options)
@@ -315,6 +383,7 @@ namespace Fomoxa.Relay.Transports
         {
             entry.Renew(factory.Now);
             entry.Role = found.Host ? RelayRole.Host : RelayRole.Client;
+            HostChange.Remember(found.RoomId, entry.PartyId);
             Matchmaking.Announce(new RelayRoom(found.RoomId, found.RoomCode, found.HostKey));
             if (pending != entry)
             {

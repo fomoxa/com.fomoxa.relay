@@ -72,7 +72,14 @@ private async void Accept(RelayInvitation invitation)
 {
     try
     {
-        await FomoxaRelay.JoinInvitation(invitation.Text);
+        if (invitation.IsToParty)
+        {
+            await FomoxaRelay.Party.Join(invitation.Text);
+        }
+        else
+        {
+            await FomoxaRelay.JoinInvitation(invitation.Text);
+        }
     }
     catch (RelayException refused)
     {
@@ -81,7 +88,7 @@ private async void Accept(RelayInvitation invitation)
 }
 ```
 
-An invitation can also arrive while the player is in another room. Ask before you call `LeaveRoom`. When another program hands your game an invitation, pass its text to `ReceiveInvitation`, and it takes the same way.
+The same event brings invitations to a [party](matchmaking.md), which `JoinInvitation` refuses. An invitation can also arrive while the player is in another room. Ask before you call `LeaveRoom`. When another program hands your game an invitation, pass its text to `ReceiveInvitation`, and it takes the same way.
 
 ## Change a room
 

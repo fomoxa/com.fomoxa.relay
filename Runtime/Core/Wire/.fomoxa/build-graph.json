@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "schema_fingerprint": "sha256:06229cbb834bdb9d5b6fafd200988ad308f208365a0b14a73cd18aa5b83bcf41",
+  "schema_fingerprint": "sha256:0e564229b16006008e32addaa7128ced622bb9889b2a4734b1d94e38cc6901e1",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "Models/Control.cs": {
@@ -123,8 +123,8 @@
           "path": "FomoxaRelayWireCodecs/PeerJoinedWireCodec.cs",
           "model": "PeerJoined",
           "codec": "wire",
-          "fingerprint": "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3",
-          "sha256": "81988c688afdbbb40b6daeb6046d026295cd24f40614459b777ec75b80759b6f"
+          "fingerprint": "sha256:e4be38ebbf7b78c5fbdb6b5a0f1283f9908c77895959d21b242dab3fe49a18aa",
+          "sha256": "5bf70967540e90e1c93d2e18d9f29d39b8ae474b7f34a9160836bf0da871df81"
         },
         {
           "path": "FomoxaRelayWireCodecs/PeerLeftWireCodec.cs",
@@ -179,8 +179,8 @@
           "path": "FomoxaRelayWireCodecs/RelayGrantDataWireCodec.cs",
           "model": "RelayGrantData",
           "codec": "wire",
-          "fingerprint": "sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5",
-          "sha256": "c37f188d775107b93c86512774b713af90ebc5f968c59f51f688c9fc58c062fc"
+          "fingerprint": "sha256:f0aec17d23319574eaaf7e733e1f246006f71c62e2f8df907b8ce7444fd20862",
+          "sha256": "42223ae0c57601b62b179d6b1626f79e3204fed2d1994187128f8a3bfab2271d"
         }
       ]
     }
@@ -194,7 +194,7 @@
     {
       "path": "FomoxaRelayWireCodecs/Handshake.cs",
       "kind": "handshake",
-      "sha256": "bbeb74f8fd0cbb9b744d054cae1fe242dafbcad50073682c725cd60546487274"
+      "sha256": "bdffd54184d03b08896e061afdc810b6d6be519e17cbae26a45e6abdf8b5ef89"
     }
   ]
 }

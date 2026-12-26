@@ -30,6 +30,9 @@ namespace Fomoxa.Relay.Edge
                 HostChange = request.HostChange,
                 Device = request.Device,
                 Attributes = request.Attributes,
+                Party = request.Party,
+                MemberKey = request.MemberKey,
+                PartySearch = request.PartySearch,
             };
             if (region != EdgeClient.AutoRegion && !NeedsPings)
             {

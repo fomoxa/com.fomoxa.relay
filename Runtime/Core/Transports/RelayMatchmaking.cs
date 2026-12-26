@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Fomoxa.Relay.Edge;
@@ -42,7 +43,8 @@ namespace Fomoxa.Relay.Transports
                 throw new ArgumentException("matchmaking needs the name of a queue", nameof(queue));
             }
 
-            return rooms.FindMatch(queue, attributes, asPlayer, cancellation);
+            var ticket = new EnqueueRequest { Queue = queue, Attributes = attributes?.ToList() ?? new List<RoomProperty>() };
+            return rooms.FindMatch(ticket, asPlayer, "", cancellation);
         }
 
         internal void Announce(RelayRoom room) => MatchFound?.Invoke(room);

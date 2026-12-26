@@ -4,9 +4,9 @@
 // source: Models/Matchmaking.cs
 // model: EnqueueRequest
 // codec: rpc
-// fingerprint: sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9
+// fingerprint: sha256:b07b9422764ca686fad664c50ecc040823a1e6b66336503ea5680d65a3f29092
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-26T15:10:29Z
+// generated-at: 2026-12-26T19:00:42Z
 
 namespace FomoxaRelayEdgeCodecs
 {
@@ -22,6 +22,9 @@ namespace FomoxaRelayEdgeCodecs
 /// <item><description><c>RegionPings</c>: <c>Array&lt;RegionPing&gt;</c></description></item>
 /// <item><description><c>CanHost</c>: <c>bool</c></description></item>
 /// <item><description><c>HostChange</c>: <c>bool</c></description></item>
+/// <item><description><c>Party</c>: <c>string</c></description></item>
+/// <item><description><c>MemberKey</c>: <c>string</c></description></item>
+/// <item><description><c>PartySearch</c>: <c>u32</c></description></item>
 /// </list>
 /// </remarks>
 public static class EnqueueRequestRpcCodec
@@ -34,7 +37,7 @@ public static class EnqueueRequestRpcCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0xFB9DD54116A4F364;
+    public const ulong Fingerprint = 0xB07B9422764CA686;
 
     /// <summary>Writes the <c>rpc</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Edge.EnqueueRequest value)
@@ -54,6 +57,9 @@ public static class EnqueueRequestRpcCodec
         }
         writer.WriteBool(value.CanHost);
         writer.WriteBool(value.HostChange);
+        writer.WriteString(value.Party);
+        writer.WriteString(value.MemberKey);
+        writer.WriteU32(value.PartySearch);
     }
 
     /// <summary>Reads the <c>rpc</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -128,6 +134,27 @@ public static class EnqueueRequestRpcCodec
         value.RegionPings = regionPingsValueList;
         value.CanHost = reader.FieldAbsent() ? false : reader.ReadBool();
         value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
+        var partyValue = value.Party;
+        if (reader.FieldAbsent())
+        {
+            partyValue = "";
+        }
+        else
+        {
+            reader.ReadString(ref partyValue);
+        }
+        value.Party = partyValue;
+        var memberKeyValue = value.MemberKey;
+        if (reader.FieldAbsent())
+        {
+            memberKeyValue = "";
+        }
+        else
+        {
+            reader.ReadString(ref memberKeyValue);
+        }
+        value.MemberKey = memberKeyValue;
+        value.PartySearch = reader.FieldAbsent() ? 0 : reader.ReadU32();
     }
 }
 

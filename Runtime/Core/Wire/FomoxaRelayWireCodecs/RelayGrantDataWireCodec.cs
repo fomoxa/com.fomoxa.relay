@@ -4,9 +4,9 @@
 // source: Models/Grant.cs
 // model: RelayGrantData
 // codec: wire
-// fingerprint: sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5
+// fingerprint: sha256:f0aec17d23319574eaaf7e733e1f246006f71c62e2f8df907b8ce7444fd20862
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-26T15:10:14Z
+// generated-at: 2026-12-26T19:00:42Z
 
 namespace FomoxaRelayWireCodecs
 {
@@ -32,6 +32,7 @@ namespace FomoxaRelayWireCodecs
 /// <item><description><c>LobbyVersion</c>: <c>u64</c></description></item>
 /// <item><description><c>HostChange</c>: <c>bool</c></description></item>
 /// <item><description><c>Generation</c>: <c>u32</c></description></item>
+/// <item><description><c>PartyId</c>: <c>string</c></description></item>
 /// </list>
 /// </remarks>
 public static class RelayGrantDataWireCodec
@@ -44,7 +45,7 @@ public static class RelayGrantDataWireCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0x7654DD886DFE6C38;
+    public const ulong Fingerprint = 0xF0AEC17D23319574;
 
     /// <summary>Writes the <c>wire</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Wire.RelayGrantData value)
@@ -66,6 +67,7 @@ public static class RelayGrantDataWireCodec
         writer.WriteU64(value.LobbyVersion);
         writer.WriteBool(value.HostChange);
         writer.WriteU32(value.Generation);
+        writer.WriteString(value.PartyId);
     }
 
     /// <summary>Reads the <c>wire</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -159,6 +161,16 @@ public static class RelayGrantDataWireCodec
         value.LobbyVersion = reader.FieldAbsent() ? 0 : reader.ReadU64();
         value.HostChange = reader.FieldAbsent() ? false : reader.ReadBool();
         value.Generation = reader.FieldAbsent() ? 0 : reader.ReadU32();
+        var partyIdValue = value.PartyId;
+        if (reader.FieldAbsent())
+        {
+            partyIdValue = "";
+        }
+        else
+        {
+            reader.ReadString(ref partyIdValue);
+        }
+        value.PartyId = partyIdValue;
     }
 }
 

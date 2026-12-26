@@ -59,5 +59,23 @@ namespace Fomoxa.Relay.Edge.Services
 
         [ServerStream(Details = new[] { typeof(RelayFailure) })]
         void WatchTicket(ItemStream<MatchFound> stream, WatchTicketRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
+        PartyJoined CreateParty(CreatePartyRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
+        PartyJoined JoinParty(JoinPartyRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
+        void LeaveParty(LeavePartyRequest request);
+
+        [ServerStream(Details = new[] { typeof(RelayFailure) })]
+        void WatchParty(ItemStream<PartyState> stream, WatchPartyRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
+        StartPartySearchResponse StartPartySearch(StartPartySearchRequest request);
+
+        [Unary(Details = new[] { typeof(RelayFailure) })]
+        void StopPartySearch(StopPartySearchRequest request);
     }
 }

@@ -99,6 +99,8 @@ namespace Fomoxa.Relay
 
         public RelayRoom? CurrentRoom => rooms?.CurrentRoom;
 
+        public RelayParty? Party => rooms?.Party;
+
         internal RelayRooms Rooms
         {
             get

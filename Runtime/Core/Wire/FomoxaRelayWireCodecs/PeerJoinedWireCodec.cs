@@ -4,9 +4,9 @@
 // source: Models/Control.cs
 // model: PeerJoined
 // codec: wire
-// fingerprint: sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3
+// fingerprint: sha256:e4be38ebbf7b78c5fbdb6b5a0f1283f9908c77895959d21b242dab3fe49a18aa
 // fomoxac-version: 0.2.4
-// generated-at: 2026-12-24T10:29:23Z
+// generated-at: 2026-12-26T19:00:42Z
 
 namespace FomoxaRelayWireCodecs
 {
@@ -18,6 +18,7 @@ namespace FomoxaRelayWireCodecs
 /// <item><description><c>Peer</c>: <c>u16</c></description></item>
 /// <item><description><c>DeviceId</c>: <c>string</c></description></item>
 /// <item><description><c>UserId</c>: <c>string</c></description></item>
+/// <item><description><c>PartyId</c>: <c>string</c></description></item>
 /// </list>
 /// </remarks>
 public static class PeerJoinedWireCodec
@@ -30,7 +31,7 @@ public static class PeerJoinedWireCodec
 
     /// <summary>This message's wire-contract fingerprint - the same value
     /// <c>Handshake.cs</c> publishes, and the one a peer compares against.</summary>
-    public const ulong Fingerprint = 0x2124EF9B971C8199;
+    public const ulong Fingerprint = 0xE4BE38EBBF7B78C5;
 
     /// <summary>Writes the <c>wire</c> fields of <paramref name="value"/>, in declaration order.</summary>
     public static void Encode(Writer writer, Fomoxa.Relay.Wire.PeerJoined value)
@@ -38,6 +39,7 @@ public static class PeerJoinedWireCodec
         writer.WriteU16(value.Peer);
         writer.WriteString(value.DeviceId);
         writer.WriteString(value.UserId);
+        writer.WriteString(value.PartyId);
     }
 
     /// <summary>Reads the <c>wire</c> fields into <paramref name="value"/>, in declaration order.</summary>
@@ -72,6 +74,16 @@ public static class PeerJoinedWireCodec
             reader.ReadString(ref userIdValue);
         }
         value.UserId = userIdValue;
+        var partyIdValue = value.PartyId;
+        if (reader.FieldAbsent())
+        {
+            partyIdValue = "";
+        }
+        else
+        {
+            reader.ReadString(ref partyIdValue);
+        }
+        value.PartyId = partyIdValue;
     }
 }
 

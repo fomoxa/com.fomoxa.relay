@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "fingerprint": "sha256:d3dd6729dc6e809703fae411d2a72dc1380677b952599b347abde44583a2a05e",
-  "fingerprint_u64": "0xD3DD6729DC6E8097",
+  "fingerprint": "sha256:2fa14cfb7b9f207322c5212c936a0cf0dfe229c6805fc250c10ec08188de5f69",
+  "fingerprint_u64": "0x2FA14CFB7B9F2073",
   "models": {
     "AboutRequest": {
       "source": "Models/About.cs",
@@ -65,6 +65,54 @@
             {
               "name": "Regions",
               "type": "Array<RelayRegion>"
+            }
+          ]
+        }
+      }
+    },
+    "CreatePartyRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:809ec0218e39913ffd64c0101094d54e8c8de2cda8c1dd4e6bc8902a859babe8",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x05147562",
+          "fingerprint": "sha256:85b96b5a245d507808f946b5df30d478a89b6a22a6e4df94e0f76105407bba71",
+          "fingerprint_u64": "0x85B96B5A245D5078",
+          "prefixes": [
+            "sha256:d1dbdb2220faccf9b10fd67eea74cd687beb725ea1c0f2a65cb9d6bf3de67159",
+            "sha256:85b96b5a245d507808f946b5df30d478a89b6a22a6e4df94e0f76105407bba71"
+          ],
+          "prefixes_u64": [
+            "0xD1DBDB2220FACCF9",
+            "0x85B96B5A245D5078"
+          ],
+          "fields": [
+            {
+              "name": "MemberKey",
+              "type": "string"
+            },
+            {
+              "name": "Name",
+              "type": "string"
             }
           ]
         }
@@ -351,7 +399,7 @@
     },
     "EnqueueRequest": {
       "source": "Models/Matchmaking.cs",
-      "fingerprint": "sha256:b5624d71407dc727df12147ff91042310de6f6f349e8461cd99b0f9b30ff284e",
+      "fingerprint": "sha256:1af15b428b70c8dea70769180730bbde38cd2d4a66d31ae7eeb43e4dc4a25e5c",
       "codecs": [
         "rpc"
       ],
@@ -404,13 +452,34 @@
           "codecs": [
             "rpc"
           ]
+        },
+        {
+          "name": "Party",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PartySearch",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
         }
       ],
       "messages": {
         "rpc": {
           "id": "0x26AA26DB",
-          "fingerprint": "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9",
-          "fingerprint_u64": "0xFB9DD54116A4F364",
+          "fingerprint": "sha256:b07b9422764ca686fad664c50ecc040823a1e6b66336503ea5680d65a3f29092",
+          "fingerprint_u64": "0xB07B9422764CA686",
           "prefixes": [
             "sha256:87a83408d218583ddf5b316f82d380392b0be567f59df1def3403e9bd9a5f6a0",
             "sha256:6e284a905c11cb4043030fbc81cfe3a142d230ebe945fcbf177d39e11792acef",
@@ -418,7 +487,10 @@
             "sha256:86d2b9c3f22a7954a6faa8ba9caffa6232095c207bbf71d9443161dc210d08dc",
             "sha256:9e01946d347555a500dc4df31f6ad3b4c233af6a81a2579e5cbde717fcdea9d4",
             "sha256:6aa9784e661da486e6cc6609a7dedcd193f1b3124840608073c99f207e56af2b",
-            "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9"
+            "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9",
+            "sha256:54d6c50762d795eb75cafe8adcc277612c7dd8ca881f169960336894f0b538ca",
+            "sha256:9ae3a29a1bcfc1ec3c358f002a2cb894cae3f1d093919487d70630eb7d16646d",
+            "sha256:b07b9422764ca686fad664c50ecc040823a1e6b66336503ea5680d65a3f29092"
           ],
           "prefixes_u64": [
             "0x87A83408D218583D",
@@ -427,7 +499,10 @@
             "0x86D2B9C3F22A7954",
             "0x9E01946D347555A5",
             "0x6AA9784E661DA486",
-            "0xFB9DD54116A4F364"
+            "0xFB9DD54116A4F364",
+            "0x54D6C50762D795EB",
+            "0x9AE3A29A1BCFC1EC",
+            "0xB07B9422764CA686"
           ],
           "fields": [
             {
@@ -457,6 +532,18 @@
             {
               "name": "HostChange",
               "type": "bool"
+            },
+            {
+              "name": "Party",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
+              "type": "string"
+            },
+            {
+              "name": "PartySearch",
+              "type": "u32"
             }
           ]
         }
@@ -707,6 +794,67 @@
         }
       }
     },
+    "JoinPartyRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:18506749d8eb96715435b58201a6d50c152ceac6d0159603fb5fd348285dbf5e",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Party",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x3DD9F932",
+          "fingerprint": "sha256:39fc0c190cd6737b69855aba17d6e6650e180249df7403ceeb0092784656598a",
+          "fingerprint_u64": "0x39FC0C190CD6737B",
+          "prefixes": [
+            "sha256:4d980c4e6a58d1b42b7e417ef2a8c35f552b4aaa53f0cee3e98a4f41f9e39841",
+            "sha256:3984c6c01559861a122b004fd19080294c062a25d68d50533e738c9feb068382",
+            "sha256:39fc0c190cd6737b69855aba17d6e6650e180249df7403ceeb0092784656598a"
+          ],
+          "prefixes_u64": [
+            "0x4D980C4E6A58D1B4",
+            "0x3984C6C01559861A",
+            "0x39FC0C190CD6737B"
+          ],
+          "fields": [
+            {
+              "name": "Party",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
+              "type": "string"
+            },
+            {
+              "name": "Name",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
     "JoinRoomByIdRequest": {
       "source": "Models/Room.cs",
       "fingerprint": "sha256:26ea0d40d0476a542dc92f91928e385160813dd53eb92265d9a94b5385185c37",
@@ -872,6 +1020,54 @@
             {
               "name": "Grant",
               "type": "bytes"
+            }
+          ]
+        }
+      }
+    },
+    "LeavePartyRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:4354fec03024717535e364d3814b5831a8f2bafb14d7710a6e4fb03065ab2807",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Invitation",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x7639EE1E",
+          "fingerprint": "sha256:09ca5968487d164c0e96dc993ff2e996a4d26dd3218f3ec1c717b9b45eda732c",
+          "fingerprint_u64": "0x09CA5968487D164C",
+          "prefixes": [
+            "sha256:175ae37ba357268c6ccabe95c9658dabc61938054708f606203768ddffaf1421",
+            "sha256:09ca5968487d164c0e96dc993ff2e996a4d26dd3218f3ec1c717b9b45eda732c"
+          ],
+          "prefixes_u64": [
+            "0x175AE37BA357268C",
+            "0x09CA5968487D164C"
+          ],
+          "fields": [
+            {
+              "name": "Invitation",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
+              "type": "string"
             }
           ]
         }
@@ -1354,6 +1550,228 @@
             },
             {
               "name": "HostKey",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PartyJoined": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:28ba9caf9ee4cf14d41f6dec8a070b7566dfb7e15c0c22152a8457873bb341b0",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Invitation",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PartyCode",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "PartyId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0x7A4B9947",
+          "fingerprint": "sha256:ae8f1bd2ce2471f705e178c4582160bf2a7aa7ef8caee09ab6d0cc5648db0dca",
+          "fingerprint_u64": "0xAE8F1BD2CE2471F7",
+          "prefixes": [
+            "sha256:98bc11f1d5a85cc53aeead5e71691df4eda72c42678c986cde73e634ac2e8e45",
+            "sha256:6884b59ddc815520eaa011861f957d35e9ab851f93c1a82e17086c6d821aad52",
+            "sha256:ae8f1bd2ce2471f705e178c4582160bf2a7aa7ef8caee09ab6d0cc5648db0dca"
+          ],
+          "prefixes_u64": [
+            "0x98BC11F1D5A85CC5",
+            "0x6884B59DDC815520",
+            "0xAE8F1BD2CE2471F7"
+          ],
+          "fields": [
+            {
+              "name": "Invitation",
+              "type": "string"
+            },
+            {
+              "name": "PartyCode",
+              "type": "string"
+            },
+            {
+              "name": "PartyId",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "PartyMember": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:25d09b532b115d812c5aa170d4d957fafabe26247389478ec90a41386646efb3",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Name",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Leader",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "You",
+          "type": "bool",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xA05992A4",
+          "fingerprint": "sha256:be9d1d30f2893ec6e6412a605c28074b0ef92a8b066dbc23aeda85745dbf91ae",
+          "fingerprint_u64": "0xBE9D1D30F2893EC6",
+          "prefixes": [
+            "sha256:cf72e04505f83785a4f29461f2daaf2ea8131f7f61b4a0082d0c45e841e47821",
+            "sha256:1b5de3e017288eb8b927bfcb33093c1e0cdcda7e1a92feb8de8fd9f7feee30bd",
+            "sha256:250d9c6a943a9fb1c3ea44fc18db51a6f69dc7df617f395102fbec900af0f51e",
+            "sha256:be9d1d30f2893ec6e6412a605c28074b0ef92a8b066dbc23aeda85745dbf91ae"
+          ],
+          "prefixes_u64": [
+            "0xCF72E04505F83785",
+            "0x1B5DE3E017288EB8",
+            "0x250D9C6A943A9FB1",
+            "0xBE9D1D30F2893EC6"
+          ],
+          "fields": [
+            {
+              "name": "Name",
+              "type": "string"
+            },
+            {
+              "name": "UserId",
+              "type": "string"
+            },
+            {
+              "name": "Leader",
+              "type": "bool"
+            },
+            {
+              "name": "You",
+              "type": "bool"
+            }
+          ]
+        }
+      }
+    },
+    "PartyState": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:35818317a18184808dd878510c7ab67dd04cd13e08366415b8fde46aa06668be",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Members",
+          "type": "Array<PartyMember>",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Search",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "SearchState",
+          "type": "u8",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Queue",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Region",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xA2607246",
+          "fingerprint": "sha256:9c131c0f9cf9a588c94c0cad4a2a7d82ad3fcfebe29cf8f0171d06c8e49189cb",
+          "fingerprint_u64": "0x9C131C0F9CF9A588",
+          "prefixes": [
+            "sha256:96f57949ccf34e3e526339a889ee6f6bbc4f76dbdc5fae2e05b88dcc439c33b4",
+            "sha256:2648fd47509b399f16f661c6011cdf981fb502b3aa4afd702373b02c2a11c18d",
+            "sha256:2ffcdec291e36e12b9a781845d2b672e276347be2c09069702d4bfde06e3e166",
+            "sha256:c75791dbebff0e73c457ae423bb7b4f1ccb9799ed8996317174f58c3ec3e6b1e",
+            "sha256:9c131c0f9cf9a588c94c0cad4a2a7d82ad3fcfebe29cf8f0171d06c8e49189cb"
+          ],
+          "prefixes_u64": [
+            "0x96F57949CCF34E3E",
+            "0x2648FD47509B399F",
+            "0x2FFCDEC291E36E12",
+            "0xC75791DBEBFF0E73",
+            "0x9C131C0F9CF9A588"
+          ],
+          "fields": [
+            {
+              "name": "Members",
+              "type": "Array<PartyMember>"
+            },
+            {
+              "name": "Search",
+              "type": "u32"
+            },
+            {
+              "name": "SearchState",
+              "type": "u8"
+            },
+            {
+              "name": "Queue",
+              "type": "string"
+            },
+            {
+              "name": "Region",
               "type": "string"
             }
           ]
@@ -2379,6 +2797,176 @@
         }
       }
     },
+    "StartPartySearchRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:a051d9ea4e9bd8be0ebb88a44fb129a8782f7bbb3570ee97af42335b45a845fb",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Invitation",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Queue",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "RegionPings",
+          "type": "Array<RegionPing>",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xA0138B5A",
+          "fingerprint": "sha256:f3c2693926e3fe8f5f4da8082fbb56ddbe1cfc18f981a2f3a6e9fc1642d45ea1",
+          "fingerprint_u64": "0xF3C2693926E3FE8F",
+          "prefixes": [
+            "sha256:0653b81e626057133a7581ac9fc7d65cf6dba95ad4bd09358f4434543d796ac8",
+            "sha256:a8b8abc97f79f38c97391e9ed3528e77b1b1556eb9586416337de6ee306199de",
+            "sha256:a19e3836d571e22e23d2c67520fbbdcb3e79ea9a4a5599642308a664d7f214c1",
+            "sha256:f3c2693926e3fe8f5f4da8082fbb56ddbe1cfc18f981a2f3a6e9fc1642d45ea1"
+          ],
+          "prefixes_u64": [
+            "0x0653B81E62605713",
+            "0xA8B8ABC97F79F38C",
+            "0xA19E3836D571E22E",
+            "0xF3C2693926E3FE8F"
+          ],
+          "fields": [
+            {
+              "name": "Invitation",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
+              "type": "string"
+            },
+            {
+              "name": "Queue",
+              "type": "string"
+            },
+            {
+              "name": "RegionPings",
+              "type": "Array<RegionPing>"
+            }
+          ]
+        }
+      }
+    },
+    "StartPartySearchResponse": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:a6df5024a3c8bd41d0ecde76908dc16d0bd4ebecb079bba86f3c9ba21163cc5f",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Search",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xD6B6D431",
+          "fingerprint": "sha256:55ba9d9af8037a4ff05b4f73b2a060e8cfa5a72aeafbc5dd6aaa3dd3990c2908",
+          "fingerprint_u64": "0x55BA9D9AF8037A4F",
+          "prefixes": [
+            "sha256:55ba9d9af8037a4ff05b4f73b2a060e8cfa5a72aeafbc5dd6aaa3dd3990c2908"
+          ],
+          "prefixes_u64": [
+            "0x55BA9D9AF8037A4F"
+          ],
+          "fields": [
+            {
+              "name": "Search",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
+    "StopPartySearchRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:46bcea4e8603be860794cf3cfb58f74fd731fb860f292c962bad7332285aa237",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Invitation",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "Search",
+          "type": "u32",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xF76441CA",
+          "fingerprint": "sha256:8a4a3b3f355f36ec8c4902c887249a4cd8dbad979b55f02e66c114bb8fb96212",
+          "fingerprint_u64": "0x8A4A3B3F355F36EC",
+          "prefixes": [
+            "sha256:055331ba0eba6dd2208e30df54f1d5111b6ce0e326675fdbb308471e4134c2a7",
+            "sha256:a8360d0652656204dbe872012b6bb8b19c55aab6a22406c769388474c35f7a31",
+            "sha256:8a4a3b3f355f36ec8c4902c887249a4cd8dbad979b55f02e66c114bb8fb96212"
+          ],
+          "prefixes_u64": [
+            "0x055331BA0EBA6DD2",
+            "0xA8360D0652656204",
+            "0x8A4A3B3F355F36EC"
+          ],
+          "fields": [
+            {
+              "name": "Invitation",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
+              "type": "string"
+            },
+            {
+              "name": "Search",
+              "type": "u32"
+            }
+          ]
+        }
+      }
+    },
     "TakeOverRoomRequest": {
       "source": "Models/Room.cs",
       "fingerprint": "sha256:c8c5cd786bc89ca52b6cc591e9cd174c49978bf3aa300683355109541dba77f7",
@@ -2456,6 +3044,54 @@
           "fields": [
             {
               "name": "Provider",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "WatchPartyRequest": {
+      "source": "Models/Party.cs",
+      "fingerprint": "sha256:f36b28f7d209e19cdbef11f1b8ed58984735de2823ff38f2f72082af8bef3774",
+      "codecs": [
+        "rpc"
+      ],
+      "fields": [
+        {
+          "name": "Invitation",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        },
+        {
+          "name": "MemberKey",
+          "type": "string",
+          "codecs": [
+            "rpc"
+          ]
+        }
+      ],
+      "messages": {
+        "rpc": {
+          "id": "0xA05EF5AF",
+          "fingerprint": "sha256:8411921438cd5eeef2777388db989a41d548168a5bdcf8ccc0970b658d1edf86",
+          "fingerprint_u64": "0x8411921438CD5EEE",
+          "prefixes": [
+            "sha256:dd1011f0e59a78a1c14238e26865650ac194945e8eb158ff0b74dffda9dba3b8",
+            "sha256:8411921438cd5eeef2777388db989a41d548168a5bdcf8ccc0970b658d1edf86"
+          ],
+          "prefixes_u64": [
+            "0xDD1011F0E59A78A1",
+            "0x8411921438CD5EEE"
+          ],
+          "fields": [
+            {
+              "name": "Invitation",
+              "type": "string"
+            },
+            {
+              "name": "MemberKey",
               "type": "string"
             }
           ]

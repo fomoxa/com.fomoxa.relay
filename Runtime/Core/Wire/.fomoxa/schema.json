@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "fingerprint": "sha256:06229cbb834bdb9d5b6fafd200988ad308f208365a0b14a73cd18aa5b83bcf41",
-  "fingerprint_u64": "0x06229CBB834BDB9D",
+  "fingerprint": "sha256:0e564229b16006008e32addaa7128ced622bb9889b2a4734b1d94e38cc6901e1",
+  "fingerprint_u64": "0x0E564229B1600600",
   "models": {
     "BackupPart": {
       "source": "Models/Control.cs",
@@ -691,7 +691,7 @@
     },
     "PeerJoined": {
       "source": "Models/Control.cs",
-      "fingerprint": "sha256:9c10feab48f4321590c40139068dbe5a63e9a1e79ab4f8720e9b4ec8b2597b67",
+      "fingerprint": "sha256:23352ed2ea13a4f32f1fe0a10dc51a0dcbf035d1c5c77a2c17d1a3f93531b3a3",
       "codecs": [
         "wire"
       ],
@@ -716,22 +716,31 @@
           "codecs": [
             "wire"
           ]
+        },
+        {
+          "name": "PartyId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
         }
       ],
       "messages": {
         "wire": {
           "id": "0xDF428B4E",
-          "fingerprint": "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3",
-          "fingerprint_u64": "0x2124EF9B971C8199",
+          "fingerprint": "sha256:e4be38ebbf7b78c5fbdb6b5a0f1283f9908c77895959d21b242dab3fe49a18aa",
+          "fingerprint_u64": "0xE4BE38EBBF7B78C5",
           "prefixes": [
             "sha256:45dbd9622bb6bde7de6dd1bdd4d2479886cedfee07028e15f295cfd1fb43b003",
             "sha256:37fff69c70299aa666fdb270bc12cd1bb93eb81779fe288d028d2a78a4ac7e18",
-            "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3"
+            "sha256:2124ef9b971c81999d186f8c85a42d5e8fe350aafdbaa32aa1e9d6ac1708e0e3",
+            "sha256:e4be38ebbf7b78c5fbdb6b5a0f1283f9908c77895959d21b242dab3fe49a18aa"
           ],
           "prefixes_u64": [
             "0x45DBD9622BB6BDE7",
             "0x37FFF69C70299AA6",
-            "0x2124EF9B971C8199"
+            "0x2124EF9B971C8199",
+            "0xE4BE38EBBF7B78C5"
           ],
           "fields": [
             {
@@ -744,6 +753,10 @@
             },
             {
               "name": "UserId",
+              "type": "string"
+            },
+            {
+              "name": "PartyId",
               "type": "string"
             }
           ]
@@ -871,7 +884,7 @@
     },
     "RelayGrantData": {
       "source": "Models/Grant.cs",
-      "fingerprint": "sha256:6dee2dea8ebb3ffa89b0240688e542ff364faf2e73da1659889f01d7bf66addc",
+      "fingerprint": "sha256:3db156964aa592f1747ce3a9278880c5413b2b351f48c2a94445df432a013312",
       "codecs": [
         "wire"
       ],
@@ -994,13 +1007,20 @@
           "codecs": [
             "wire"
           ]
+        },
+        {
+          "name": "PartyId",
+          "type": "string",
+          "codecs": [
+            "wire"
+          ]
         }
       ],
       "messages": {
         "wire": {
           "id": "0x4A20A008",
-          "fingerprint": "sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5",
-          "fingerprint_u64": "0x7654DD886DFE6C38",
+          "fingerprint": "sha256:f0aec17d23319574eaaf7e733e1f246006f71c62e2f8df907b8ce7444fd20862",
+          "fingerprint_u64": "0xF0AEC17D23319574",
           "prefixes": [
             "sha256:80ad9675a8cd678152785974cd7530f71841bf397ead55d388ca3d2c2e2cbe25",
             "sha256:7c44e69481761396b38d0172884cad669b7d1238d02b74ab3b96fe4556e85e28",
@@ -1018,7 +1038,8 @@
             "sha256:867202725a77d205ccac5859f7a046a984d017e2ed2549809a5a41d792fb541a",
             "sha256:bc0ca2c81c54ab01c46de7c4dffd92e70a1dfce66b81dce4a73cd9cb2ec59a85",
             "sha256:fe11db9c1400e7140fcf32e9419c77714ac30f0dfe69f44d05f52bd7194c9821",
-            "sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5"
+            "sha256:7654dd886dfe6c3822a788516273ac2da0c8f47720d2d483b126963b266107f5",
+            "sha256:f0aec17d23319574eaaf7e733e1f246006f71c62e2f8df907b8ce7444fd20862"
           ],
           "prefixes_u64": [
             "0x80AD9675A8CD6781",
@@ -1037,7 +1058,8 @@
             "0x867202725A77D205",
             "0xBC0CA2C81C54AB01",
             "0xFE11DB9C1400E714",
-            "0x7654DD886DFE6C38"
+            "0x7654DD886DFE6C38",
+            "0xF0AEC17D23319574"
           ],
           "fields": [
             {
@@ -1107,6 +1129,10 @@
             {
               "name": "Generation",
               "type": "u32"
+            },
+            {
+              "name": "PartyId",
+              "type": "string"
             }
           ]
         }

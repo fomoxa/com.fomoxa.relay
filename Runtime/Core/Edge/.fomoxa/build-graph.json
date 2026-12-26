@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generator": "fomoxac 0.2.4",
-  "schema_fingerprint": "sha256:d3dd6729dc6e809703fae411d2a72dc1380677b952599b347abde44583a2a05e",
+  "schema_fingerprint": "sha256:2fa14cfb7b9f207322c5212c936a0cf0dfe229c6805fc250c10ec08188de5f69",
   "sha256_of": "each file with its `// generated-at:` line emptied, so an unchanged schema keeps an unchanged digest",
   "sources": {
     "../../../../../vendor/unity/com.fomoxa.rpc/Runtime/Fomoxa.Rpc/SystemModels/FRpc.cs": {
@@ -191,8 +191,8 @@
           "path": "FomoxaRelayEdgeCodecs/EnqueueRequestRpcCodec.cs",
           "model": "EnqueueRequest",
           "codec": "rpc",
-          "fingerprint": "sha256:fb9dd54116a4f3642a4a170996bb7e1c7cf2f92e811e3f7acf38489404304df9",
-          "sha256": "9e11ef63ffa62808dcd5f6f311fe92bb12a2e96392c22881302527052c5835d1"
+          "fingerprint": "sha256:b07b9422764ca686fad664c50ecc040823a1e6b66336503ea5680d65a3f29092",
+          "sha256": "94228cc3ae08f9ec65d2663839e97271b6e961afa2f4fcf7eb9c750e423c0420"
         },
         {
           "path": "FomoxaRelayEdgeCodecs/EnqueueResponseRpcCodec.cs",
@@ -221,6 +221,92 @@
           "codec": "rpc",
           "fingerprint": "sha256:cefd4d0000fd5e7feea906bc204dd4b1490ea4e3856f31929a3cd3c1458ccfb8",
           "sha256": "4329e7a9b2e3c599f10f089e7f363027c0a14b8e30458eae816e240a813f71ff"
+        }
+      ]
+    },
+    "Models/Party.cs": {
+      "models": [
+        "CreatePartyRequest",
+        "JoinPartyRequest",
+        "LeavePartyRequest",
+        "PartyJoined",
+        "PartyMember",
+        "PartyState",
+        "StartPartySearchRequest",
+        "StartPartySearchResponse",
+        "StopPartySearchRequest",
+        "WatchPartyRequest"
+      ],
+      "outputs": [
+        {
+          "path": "FomoxaRelayEdgeCodecs/CreatePartyRequestRpcCodec.cs",
+          "model": "CreatePartyRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:85b96b5a245d507808f946b5df30d478a89b6a22a6e4df94e0f76105407bba71",
+          "sha256": "627e2af3b1a27fecf36067d2a56a5d07e4fe560adc149e2c2ce8593e3ff995cf"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/JoinPartyRequestRpcCodec.cs",
+          "model": "JoinPartyRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:39fc0c190cd6737b69855aba17d6e6650e180249df7403ceeb0092784656598a",
+          "sha256": "5e7d694ac3fd2aff96a9ff14788e7609fd56045b4e4c075b32e800935d968c16"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/LeavePartyRequestRpcCodec.cs",
+          "model": "LeavePartyRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:09ca5968487d164c0e96dc993ff2e996a4d26dd3218f3ec1c717b9b45eda732c",
+          "sha256": "cacd00da460eb37ea7cca76914ae6215486b55ef3106415d9155f1b8be001fe0"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/PartyJoinedRpcCodec.cs",
+          "model": "PartyJoined",
+          "codec": "rpc",
+          "fingerprint": "sha256:ae8f1bd2ce2471f705e178c4582160bf2a7aa7ef8caee09ab6d0cc5648db0dca",
+          "sha256": "50e26d3cff90bfa6e37376c710883208604189d0790a269edf786c32665962ed"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/PartyMemberRpcCodec.cs",
+          "model": "PartyMember",
+          "codec": "rpc",
+          "fingerprint": "sha256:be9d1d30f2893ec6e6412a605c28074b0ef92a8b066dbc23aeda85745dbf91ae",
+          "sha256": "e62b93580d6b760a5c0a54ad1b2ede9b08a91d5f5470fdc7d948657fc91197c4"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/PartyStateRpcCodec.cs",
+          "model": "PartyState",
+          "codec": "rpc",
+          "fingerprint": "sha256:9c131c0f9cf9a588c94c0cad4a2a7d82ad3fcfebe29cf8f0171d06c8e49189cb",
+          "sha256": "5fc2d19a3993db8546a45d30b3edff94ace15daec27e41993f4cffd3d780ffa3"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/StartPartySearchRequestRpcCodec.cs",
+          "model": "StartPartySearchRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:f3c2693926e3fe8f5f4da8082fbb56ddbe1cfc18f981a2f3a6e9fc1642d45ea1",
+          "sha256": "3d6ad7341a2656f387183d60899f67a7ecc48c663d073478b253a453c471fd05"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/StartPartySearchResponseRpcCodec.cs",
+          "model": "StartPartySearchResponse",
+          "codec": "rpc",
+          "fingerprint": "sha256:55ba9d9af8037a4ff05b4f73b2a060e8cfa5a72aeafbc5dd6aaa3dd3990c2908",
+          "sha256": "0cff12f77f011d2077d4956f150a26eaf46744ce652e4105f703908a872d9621"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/StopPartySearchRequestRpcCodec.cs",
+          "model": "StopPartySearchRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:8a4a3b3f355f36ec8c4902c887249a4cd8dbad979b55f02e66c114bb8fb96212",
+          "sha256": "d3e42d49d3f73f0c93c4a6e18cbbdbf13c57bd3a05a2009228846eedd5838be8"
+        },
+        {
+          "path": "FomoxaRelayEdgeCodecs/WatchPartyRequestRpcCodec.cs",
+          "model": "WatchPartyRequest",
+          "codec": "rpc",
+          "fingerprint": "sha256:8411921438cd5eeef2777388db989a41d548168a5bdcf8ccc0970b658d1edf86",
+          "sha256": "e0c9e577ab6ad5c6725978efc184377ac4ecd7de7852623d37300f477bcbdd82"
         }
       ]
     },
@@ -374,12 +460,12 @@
     {
       "path": "FomoxaRelayEdgeCodecs/Handshake.cs",
       "kind": "handshake",
-      "sha256": "1ba35af55e3475020c30e5ae2c4f4dd6803c7ea42840c6bc58881d75c9c351dd"
+      "sha256": "3134e2689ccee9d364da7d484585f320585092dfa550bf9f9753624d46dd3970"
     },
     {
       "path": "FomoxaRelayEdgeCodecs/NetSchema.cs",
       "kind": "net_schema",
-      "sha256": "a0a97c54d3a3f08508a9acaa69d2b575b9b658bc9a5e7d155dc06dc35363e54e"
+      "sha256": "dfff20dd1f53b73435f0b9e28121c829f4a7075b48aa8d36ee45ba7801b92e91"
     }
   ]
 }

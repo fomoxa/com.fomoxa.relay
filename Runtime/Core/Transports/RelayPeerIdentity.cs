@@ -5,15 +5,18 @@ namespace Fomoxa.Relay.Transports
 {
     public readonly struct RelayPeerIdentity
     {
-        internal RelayPeerIdentity(string deviceId, string userId)
+        internal RelayPeerIdentity(string deviceId, string userId, string partyId)
         {
             DeviceId = deviceId;
             UserId = userId;
+            PartyId = partyId;
         }
 
         public string DeviceId { get; }
 
         public string UserId { get; }
+
+        public string PartyId { get; }
 
         public static bool TryRead(ReadOnlyMemory<byte> connectionData, out RelayPeerIdentity identity)
         {
@@ -23,7 +26,7 @@ namespace Fomoxa.Relay.Transports
                 return false;
             }
 
-            identity = new RelayPeerIdentity(joined.DeviceId, joined.UserId);
+            identity = new RelayPeerIdentity(joined.DeviceId, joined.UserId, joined.PartyId);
             return true;
         }
     }

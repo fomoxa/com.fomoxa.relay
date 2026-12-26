@@ -13,6 +13,17 @@
                 </ui:VisualElement>
                 <ui:Button name="quick-join" text="Quick join" />
                 <ui:Button name="find-match" text="Find match" />
+                <ui:VisualElement name="new-party" class="line">
+                    <ui:TextField name="player-name" class="field" max-length="20" placeholder-text="Your name" />
+                    <ui:Button name="create-party" class="action" text="Create party" />
+                </ui:VisualElement>
+                <ui:VisualElement name="party">
+                    <ui:Label name="party-members" class="members" enable-rich-text="false" />
+                    <ui:VisualElement class="line">
+                        <ui:Button name="invite-to-party" class="field" text="Copy party invitation" />
+                        <ui:Button name="leave-party" class="action" text="Leave party" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
                 <ui:VisualElement class="line">
                     <ui:Label class="title" text="Rooms" />
                     <ui:Button name="refresh" class="action" text="Refresh" />

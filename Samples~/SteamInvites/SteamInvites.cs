@@ -38,8 +38,8 @@ namespace Fomoxa.Relay.Samples
 
         private void Update()
         {
-            RelayRoom room = relay.CurrentRoom;
-            Show(room == null ? "" : room.Invitation.Text);
+            RelayInvitation invitation = relay.Party?.Invitation ?? relay.CurrentRoom?.Invitation;
+            Show(invitation == null ? "" : invitation.Text);
         }
 
         private void OnApplicationQuit() => shown = "";

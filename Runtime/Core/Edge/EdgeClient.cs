@@ -154,6 +154,34 @@ namespace Fomoxa.Relay.Edge
         internal Task<JoinRoomResponse> ReturnToRoom(string roomId, CancellationToken cancellation) =>
             AskOnce(EdgeMethods.JoinRoomById, new JoinRoomByIdRequest { RoomId = roomId }, cancellation);
 
+        internal Task<PartyJoined> CreateParty(CreatePartyRequest request, CancellationToken cancellation) =>
+            Begin(EdgeMethods.CreateParty, request, cancellation);
+
+        internal Task<PartyJoined> JoinParty(JoinPartyRequest request, CancellationToken cancellation) =>
+            Begin(EdgeMethods.JoinParty, request, cancellation);
+
+        internal Task LeaveParty(LeavePartyRequest request) =>
+            Begin(EdgeMethods.LeaveParty, request, CancellationToken.None);
+
+        internal Task WatchParty(WatchPartyRequest request, Action<PartyState> seen, CancellationToken cancellation)
+        {
+            RequireOpen(request);
+            var watch = new PartyWatch(request, seen, settings.WatchTimeout, Now + EdgeRetry.Patience, cancellation);
+            calls.Add(watch);
+            return watch.Lost;
+        }
+
+        internal Task StartPartySearch(StartPartySearchRequest request, string region, CancellationToken cancellation)
+        {
+            RequireOpen(request);
+            var search = new PartySearchCall(request, region, Now + EdgeRetry.Patience, cancellation);
+            calls.Add(search);
+            return search.Answer;
+        }
+
+        internal Task StopPartySearch(StopPartySearchRequest request, CancellationToken cancellation) =>
+            Begin(EdgeMethods.StopPartySearch, request, cancellation);
+
         public void Tick()
         {
             if (disposed)
@@ -218,7 +246,7 @@ namespace Fomoxa.Relay.Edge
         internal static RelayError FromFailure(RelayFailure failure)
         {
             var code = (RelayErrorCode)failure.Code;
-            if (failure.Code == 0 || failure.Code > (ushort)RelayErrorCode.HostChanging)
+            if (failure.Code == 0 || failure.Code > (ushort)RelayErrorCode.PartyTooLarge)
             {
                 code = RelayErrorCode.Unknown;
             }

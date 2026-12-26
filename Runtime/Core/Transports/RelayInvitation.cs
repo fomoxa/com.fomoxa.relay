@@ -9,13 +9,19 @@ namespace Fomoxa.Relay.Transports
 
         internal const string RoomIdPrefix = "room_";
 
+        internal const string PartyPrefix = "party_";
+
         private const int LongestId = 64;
 
-        internal RelayInvitation(string roomId) => RoomId = roomId;
+        internal RelayInvitation(string id) => Id = id;
 
-        public string RoomId { get; }
+        public bool IsToParty => Id.StartsWith(PartyPrefix, StringComparison.Ordinal);
 
-        public string Text => $"{Key}={RoomId}";
+        public string RoomId => IsToParty ? "" : Id;
+
+        public string Text => $"{Key}={Id}";
+
+        internal string Id { get; }
 
         public static bool TryRead(string? text, [NotNullWhen(true)] out RelayInvitation? invitation)
         {
@@ -25,7 +31,7 @@ namespace Fomoxa.Relay.Transports
             for (int found = read.IndexOf(start, StringComparison.Ordinal); found >= 0; found = read.IndexOf(start, found + start.Length, StringComparison.Ordinal))
             {
                 string id = IdAt(read, found + start.Length);
-                if ((found == 0 || !IsPartOfAName(read[found - 1])) && IsRoomId(id))
+                if ((found == 0 || !IsPartOfAName(read[found - 1])) && (IsId(id, RoomIdPrefix) || IsId(id, PartyPrefix)))
                 {
                     invitation = new RelayInvitation(id);
                     return true;
@@ -61,8 +67,8 @@ namespace Fomoxa.Relay.Transports
             return text.Substring(from, end - from);
         }
 
-        private static bool IsRoomId(string id) =>
-            id.StartsWith(RoomIdPrefix, StringComparison.Ordinal) && id.Length > RoomIdPrefix.Length && id.Length <= LongestId;
+        private static bool IsId(string id, string prefix) =>
+            id.StartsWith(prefix, StringComparison.Ordinal) && id.Length > prefix.Length && id.Length <= LongestId;
 
         private static bool IsPartOfAName(char symbol) =>
             symbol is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '_';

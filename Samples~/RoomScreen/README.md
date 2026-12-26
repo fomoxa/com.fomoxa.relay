@@ -1,6 +1,6 @@
 # Room Screen
 
-A menu for a game that has none yet. It creates a room, joins one by its code or an invitation, joins quickly, finds a match with other waiting players, lists the open rooms and tells the player why something failed. Inside a room it shrinks to a small bar with the room code, **Copy**, **Invite** and **Leave**. When the room is lost, the menu returns with the reason. When your game lets a room outlive its host, the bar stays and says that the room is moving to another player.
+A menu for a game that has none yet. It creates a room, joins one by its code or an invitation, joins quickly, finds a match with other waiting players, gathers friends in a party, lists the open rooms and tells the player why something failed. Inside a room it shrinks to a small bar with the room code, **Copy**, **Invite** and **Leave**. When the room is lost, the menu returns with the reason. When your game lets a room outlive its host, the bar stays and says that the room is moving to another player.
 
 | File | Contents |
 |---|---|
@@ -21,6 +21,8 @@ The files are yours after the import: change the texts, the style or the behavio
 **Quick join** takes the fullest room with a free place and creates one when there is none. A created room uses the options in the Inspector of `FomoxaRelayTransport`; the screen only sets its name.
 
 **Find match** waits for other players in the queue `default`, shows how long, and enters the room of the match by itself. The queue starts a match from two players. At least one of them must run a build that can host: the settings hold a room token and the game does not run in a browser.
+
+**Create party** starts a party with the name in the field next to it. **Copy party invitation** gives the text for the friends, who paste it into the field for the room code. The leader clicks **Find match**, and everybody in the party enters the same match. The party stays together until its players leave it.
 
 **Invite** copies an invitation: a link when the settings have an **Invite Page** or the game runs in a browser, and a short text otherwise. A friend opens the link, or pastes the text into the field for the room code. A player who receives an invitation inside another room is asked before the screen leaves that room.
 

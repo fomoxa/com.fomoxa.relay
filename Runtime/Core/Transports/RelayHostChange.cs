@@ -17,6 +17,7 @@ namespace Fomoxa.Relay.Transports
         private PeerIdentities? identities;
         private ServerManager? server;
         private ExceptionDispatchInfo? lastSaveFailure;
+        private (string RoomId, string PartyId) match = ("", "");
 
         internal RelayHostChange(RelayTransportFactory factory, Func<(ServerManager Server, ClientManager Client)> managers)
         {
@@ -70,6 +71,8 @@ namespace Fomoxa.Relay.Transports
             }
         }
 
+        internal void Remember(string roomId, string partyId) => match = (roomId, partyId);
+
         internal void Begin()
         {
             IsChanging = true;
@@ -115,7 +118,8 @@ namespace Fomoxa.Relay.Transports
             }
 
             server = managers().Server;
-            var own = new RelayPeerIdentity(factory.Edge.DeviceId, factory.Edge.Player.UserId);
+            string partyId = match.RoomId == listener.PreparedRoomId ? match.PartyId : "";
+            var own = new RelayPeerIdentity(factory.Edge.DeviceId, factory.Edge.Player.UserId, partyId);
             identities = new PeerIdentities(server.Authenticator, own);
             server.Authenticator = identities;
             server.OnServerConnectionState += Follow;

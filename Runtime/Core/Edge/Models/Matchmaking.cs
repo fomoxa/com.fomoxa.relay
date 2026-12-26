@@ -47,6 +47,18 @@ namespace Fomoxa.Relay.Edge
         [Network("bool")]
         [Codec("rpc")]
         public bool HostChange { get; set; }
+
+        [Network("string")]
+        [Codec("rpc")]
+        public string Party { get; set; } = "";
+
+        [Network("string")]
+        [Codec("rpc")]
+        public string MemberKey { get; set; } = "";
+
+        [Network("u32")]
+        [Codec("rpc")]
+        public uint PartySearch { get; set; }
     }
 
     [Network]

@@ -51,6 +51,8 @@ namespace Fomoxa.Relay.Transports
 
         internal bool HasPlayers => peers.Count > 0;
 
+        internal string PreparedRoomId => prepared?.Created.RoomId ?? "";
+
         private bool IsTakenOver => prepared?.IsTakenOver == true;
 
         private RoomOptions WantedOptions => prepared?.Options ?? factory.Settings.Room;

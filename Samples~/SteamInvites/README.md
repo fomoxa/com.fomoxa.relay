@@ -1,6 +1,6 @@
 # Steam Invites
 
-Lets Steam players invite each other into a room of the relay. While a player is in a room, friends see **Join game** next to their name in Steam. `Invite` opens the invite window of the Steam overlay. An accepted invitation arrives in `FomoxaRelay.InvitationReceived`, whether the game was running or not.
+Lets Steam players invite each other into a room or a party of the relay. While a player is in one, friends see **Join game** next to their name in Steam. In a party, the invitation leads to the party. `Invite` opens the invite window of the Steam overlay. An accepted invitation arrives in `FomoxaRelay.InvitationReceived`, whether the game was running or not.
 
 ## You need
 
@@ -10,8 +10,8 @@ Lets Steam players invite each other into a room of the relay. While a player is
 ## Use it
 
 1. Add `SteamInvites` to an object in the scene of your menu and drag your `FomoxaRelayTransport` into **Relay**.
-2. Call `Invite` from a button. `CanInvite` tells whether the player is in a room.
-3. Listen to `FomoxaRelay.InvitationReceived` and call `FomoxaRelay.JoinInvitation`. The Room Screen sample already does.
+2. Call `Invite` from a button. `CanInvite` tells whether the player is in a room or a party.
+3. Listen to `FomoxaRelay.InvitationReceived` and call `FomoxaRelay.Party.Join` when `IsToParty` is set, and `FomoxaRelay.JoinInvitation` otherwise. The Room Screen sample already does.
 4. In Steamworks, open **Installation > General** of your app and turn on **Use launch command line**. Steam then hands the invitation to the game directly and shows no warning about launch arguments.
 
 ## Good to know
@@ -19,4 +19,4 @@ Lets Steam players invite each other into a room of the relay. While a player is
 - Two people have to test this with two Steam accounts on two machines. One account cannot invite itself.
 - On phones and in browsers the component does nothing, so it can stay in a scene that you also build for them.
 - The overlay does not appear in the Editor. Use a build that Steam has started, or one next to a `steam_appid.txt`.
-- When the room ends, **Join game** disappears with it.
+- When the room and the party are over, **Join game** disappears.

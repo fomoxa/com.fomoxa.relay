@@ -17,6 +17,10 @@ namespace Fomoxa.Relay.Wire
         [Network("string")]
         [Codec("wire")]
         public string UserId { get; set; } = "";
+
+        [Network("string")]
+        [Codec("wire")]
+        public string PartyId { get; set; } = "";
     }
 
     [Network]
