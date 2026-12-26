@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Fomoxa.Networking;
 using Fomoxa.Networking.Sessions;
@@ -26,10 +27,12 @@ namespace Fomoxa.Relay.Samples
         private Label message;
         private Label openedCode;
         private Label barStatus;
+        private Button follow;
         private FomoxaRelayTransport relay;
         private NetworkManager manager;
         private RelayMatchmaking search;
         private RelayRoom room;
+        private RelayInvitation invitation;
         private string nextPage;
         private int listing;
 
@@ -52,18 +55,20 @@ namespace Fomoxa.Relay.Samples
             message = root.Q<Label>("message");
             openedCode = root.Q<Label>("opened-code");
             barStatus = root.Q<Label>("bar-status");
+            follow = root.Q<Button>("follow");
             root.Q<Button>("create").clicked += () => Enter(Create);
             root.Q<Button>("quick-join").clicked += () => Enter(QuickJoin);
             root.Q<Button>("find-match").clicked += () => Enter(FindMatch);
-            root.Q<Button>("join").clicked += () => Enter(() => FomoxaRelay.JoinRoom(roomCode.value));
+            root.Q<Button>("join").clicked += () => Enter(Join);
             root.Q<Button>("refresh").clicked += Refresh;
             more.clicked += () => List(nextPage);
             cancel.clicked += FomoxaRelay.LeaveRoom;
-            root.Q<Button>("copy").clicked += Copy;
+            root.Q<Button>("copy").clicked += () => Copy(room.RoomCode);
+            root.Q<Button>("invite").clicked += () => Copy(FomoxaRelay.InvitationTo(room));
+            follow.clicked += Accept;
             root.Q<Button>("leave").clicked += Leave;
             bool inBrowser = Application.platform == RuntimePlatform.WebGLPlayer;
             Show(root.Q("new-room"), !inBrowser);
-            Show(root.Q("copy"), !inBrowser);
             SetBusy(busy);
             Say(said);
             Show(room);
@@ -72,7 +77,11 @@ namespace Fomoxa.Relay.Samples
             {
                 Refresh();
             }
+
+            FomoxaRelay.InvitationReceived += Follow;
         }
+
+        private void OnDisable() => FomoxaRelay.InvitationReceived -= Follow;
 
         private void Update()
         {
@@ -85,6 +94,11 @@ namespace Fomoxa.Relay.Samples
             else if (state == MatchmakingState.Entering)
             {
                 waitStatus.text = "Match found, entering the room...";
+            }
+
+            if (invitation != null && room == null && actions.enabledSelf)
+            {
+                EnterTheInvitedRoom();
             }
         }
 
@@ -99,6 +113,13 @@ namespace Fomoxa.Relay.Samples
         private static void Show(VisualElement element, bool visible) =>
             element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")]
+        private static extern void RoomScreenCopy(string text);
+#else
+        private static void RoomScreenCopy(string text) => GUIUtility.systemCopyBuffer = text;
+#endif
+
         private static Task<RelayRoom> QuickJoin() => FomoxaRelay.QuickJoin(create: FomoxaRelay.Transport.Room);
 
         private Task<RelayRoom> Create()
@@ -107,6 +128,10 @@ namespace Fomoxa.Relay.Samples
             options.Name = roomName.value.Trim();
             return FomoxaRelay.CreateRoom(options);
         }
+
+        private Task<RelayRoom> Join() => RelayInvitation.TryRead(roomCode.value, out RelayInvitation pasted)
+            ? FomoxaRelay.JoinInvitation(pasted.Text)
+            : FomoxaRelay.JoinRoom(roomCode.value);
 
         private Task<RelayRoom> FindMatch()
         {
@@ -135,6 +160,44 @@ namespace Fomoxa.Relay.Samples
             SetBusy(false);
         }
 
+        private void Follow(RelayInvitation received)
+        {
+            if (room != null && room.RoomId == received.RoomId)
+            {
+                return;
+            }
+
+            invitation = received;
+            if (room != null)
+            {
+                Show(room);
+            }
+            else if (!actions.enabledSelf)
+            {
+                FomoxaRelay.LeaveRoom();
+            }
+        }
+
+        private void Accept()
+        {
+            RelayInvitation accepted = invitation;
+            Leave();
+            invitation = accepted;
+        }
+
+        private void EnterTheInvitedRoom()
+        {
+            NetworkManager used = FomoxaRelay.Transport.NetworkManager;
+            if (used.ClientManager.State != ConnectionState.Stopped || used.ServerManager.State != ServerState.Stopped)
+            {
+                return;
+            }
+
+            string accepted = invitation.Text;
+            invitation = null;
+            Enter(() => FomoxaRelay.JoinInvitation(accepted));
+        }
+
         private void Leave()
         {
             FomoxaRelay.LeaveRoom();
@@ -149,14 +212,15 @@ namespace Fomoxa.Relay.Samples
             }
 
             room = null;
+            invitation = null;
             Say(reason);
             Show(room);
             Refresh();
         }
 
-        private void Copy()
+        private void Copy(string text)
         {
-            GUIUtility.systemCopyBuffer = room.RoomCode;
+            RoomScreenCopy(text);
             barStatus.text = "Copied";
         }
 
@@ -215,7 +279,8 @@ namespace Fomoxa.Relay.Samples
             Show(menu, entered == null);
             Show(bar, entered != null);
             openedCode.text = entered == null ? "" : entered.RoomCode;
-            barStatus.text = "";
+            barStatus.text = invitation == null ? "" : "You are invited to another room";
+            Show(follow, invitation != null);
         }
 
         private void SetBusy(bool busy)

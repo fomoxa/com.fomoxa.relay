@@ -11,8 +11,6 @@ namespace Fomoxa.Relay.Transports
 {
     public sealed class RelayTransportFactory : ITransportFactory
     {
-        private const string RoomIdPrefix = "room_";
-
         private readonly NodeDoors doors;
         private string? enteredAddress;
         private PreparedRoom? preparedRoom;
@@ -66,7 +64,7 @@ namespace Fomoxa.Relay.Transports
         }
 
         internal Task<JoinRoomResponse> Join(string address, CancellationToken cancellation) =>
-            address.StartsWith(RoomIdPrefix, StringComparison.Ordinal)
+            address.StartsWith(RelayInvitation.RoomIdPrefix, StringComparison.Ordinal)
                 ? Edge.JoinRoomById(new JoinRoomByIdRequest { RoomId = address }, cancellation)
                 : Edge.JoinRoom(new JoinRoomRequest { RoomCode = address }, cancellation);
 

@@ -12,6 +12,9 @@ namespace Fomoxa.Relay
     public static class FomoxaRelay
     {
         private static FomoxaRelayTransport? transport;
+        private static RelayInvitation? received;
+
+        public static event Action<RelayInvitation>? InvitationReceived;
 
         public static FomoxaRelayTransport Transport
         {
@@ -29,6 +32,9 @@ namespace Fomoxa.Relay
         public static Task<RelayRoom> JoinRoom(string roomCode, CancellationToken cancellation = default) =>
             Transport.Rooms.JoinRoom(roomCode, cancellation);
 
+        public static Task<RelayRoom> JoinInvitation(string invitation, CancellationToken cancellation = default) =>
+            Transport.Rooms.JoinInvitation(invitation, cancellation);
+
         public static Task<RelayRoom> QuickJoin(string filter = "", RoomOptions? create = null, bool asPlayer = true, CancellationToken cancellation = default) =>
             Transport.Rooms.QuickJoin(filter, create, asPlayer, cancellation);
 
@@ -42,8 +48,64 @@ namespace Fomoxa.Relay
 
         public static bool Ban(ulong peerId) => Transport.Rooms.Ban(peerId);
 
+        public static string InvitationTo(RelayRoom room)
+        {
+            if (room == null)
+            {
+                throw new ArgumentNullException(nameof(room));
+            }
+
+            FomoxaRelaySettings? settings = Transport.Settings;
+            string page = settings == null ? "" : settings.InvitePage;
+            if (page.Length == 0 && FomoxaRelayTransport.RunsInBrowser)
+            {
+                page = Application.absoluteURL.Split('?', '#')[0];
+            }
+
+            return page.Length == 0 ? room.Invitation.Text : room.Invitation.LinkOn(page);
+        }
+
+        public static bool ReceiveInvitation(string text)
+        {
+            if (!RelayInvitation.TryRead(text, out RelayInvitation? invitation))
+            {
+                return false;
+            }
+
+            received = invitation;
+            return true;
+        }
+
+        internal static void DeliverInvitation()
+        {
+            if (received == null || InvitationReceived == null)
+            {
+                return;
+            }
+
+            RelayInvitation invitation = received;
+            received = null;
+            InvitationReceived(invitation);
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ForgetTheTransport() => transport = null;
+        private static void StartAfresh()
+        {
+            transport = null;
+            received = null;
+            InvitationReceived = null;
+            ReceiveInvitation(LaunchText());
+        }
+
+        private static string LaunchText()
+        {
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                return Application.absoluteURL;
+            }
+
+            return Application.isMobilePlatform || Application.isConsolePlatform ? "" : string.Join(" ", Environment.GetCommandLineArgs());
+        }
 
         private static FomoxaRelayTransport FindTransport()
         {

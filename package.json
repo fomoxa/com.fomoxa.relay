@@ -19,6 +19,11 @@
       "displayName": "Room Screen",
       "description": "A menu built with UI Toolkit: create a room, join by code, quick join, list the open rooms and explain errors. Drop its prefab into a scene that has a FomoxaRelayTransport.",
       "path": "Samples~/RoomScreen"
+    },
+    {
+      "displayName": "Steam Invites",
+      "description": "Join game and the invite window of Steam for rooms of the relay. Needs Steamworks.NET.",
+      "path": "Samples~/SteamInvites"
     }
   ],
   "dependencies": {

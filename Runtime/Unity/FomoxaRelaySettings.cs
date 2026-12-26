@@ -13,6 +13,7 @@ namespace Fomoxa.Relay
         [SerializeField] private string appId = "";
         [SerializeField] private string roomToken = "";
         [SerializeField] private string region = AutoRegion;
+        [SerializeField] private string invitePage = "";
         [SerializeField] private string cloudAddress = "";
         [SerializeField] private ushort cloudPort = EdgeClientSettings.DefaultCloudPort;
         [SerializeField] private bool cloudTls = true;
@@ -41,6 +42,12 @@ namespace Fomoxa.Relay
         {
             get => string.IsNullOrEmpty(region) ? AutoRegion : region;
             set => region = value ?? AutoRegion;
+        }
+
+        public string InvitePage
+        {
+            get => invitePage;
+            set => invitePage = value ?? "";
         }
 
         public string CloudAddress

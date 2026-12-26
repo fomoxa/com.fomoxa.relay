@@ -8,7 +8,7 @@
                     <ui:Button name="create" class="action" text="Create room" />
                 </ui:VisualElement>
                 <ui:VisualElement class="line">
-                    <ui:TextField name="room-code" class="field" placeholder-text="Room code" />
+                    <ui:TextField name="room-code" class="field" placeholder-text="Room code or invitation" />
                     <ui:Button name="join" class="action" text="Join" />
                 </ui:VisualElement>
                 <ui:Button name="quick-join" text="Quick join" />
@@ -28,8 +28,10 @@
         <ui:VisualElement name="bar" class="bar">
             <ui:Label name="opened-code" class="code" />
             <ui:Button name="copy" text="Copy" />
+            <ui:Button name="invite" text="Invite" />
             <ui:Button name="leave" text="Leave" />
             <ui:Label name="bar-status" class="quiet" />
+            <ui:Button name="follow" text="Join the other room" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

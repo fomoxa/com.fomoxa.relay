@@ -15,6 +15,8 @@ namespace Fomoxa.Relay.Transports
 
         public string HostKey { get; }
 
+        public RelayInvitation Invitation => new RelayInvitation(RoomId);
+
         public bool IsHost => HostKey.Length > 0;
     }
 }

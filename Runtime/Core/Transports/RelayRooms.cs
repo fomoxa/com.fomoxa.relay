@@ -17,6 +17,7 @@ namespace Fomoxa.Relay.Transports
         private readonly RelayTransportRunner runner;
         private readonly Func<(ServerManager Server, ClientManager Client)> managers;
         private RoomEntry? pending;
+        private RelayRoom? joined;
 
         public RelayRooms(RelayTransportFactory factory, RelayTransportRunner runner, Func<(ServerManager Server, ClientManager Client)> managers)
         {
@@ -25,11 +26,17 @@ namespace Fomoxa.Relay.Transports
             this.managers = managers ?? throw new ArgumentNullException(nameof(managers));
             Matchmaking = new RelayMatchmaking(this);
             runner.OnRoomOpened += room => Enter(RelayRole.Host, room);
-            runner.OnRoomEntered += room => Enter(RelayRole.Client, room);
+            runner.OnRoomEntered += room =>
+            {
+                joined = room;
+                Enter(RelayRole.Client, room);
+            };
             runner.OnError += Follow;
         }
 
         public RelayMatchmaking Matchmaking { get; }
+
+        public RelayRoom? CurrentRoom => factory.Room ?? (managers() is { Server: { State: ServerState.Stopped }, Client: { State: ConnectionState.Started } } ? joined : null);
 
         internal RoomEntry? Match => pending?.IsMatch == true ? pending : null;
 
@@ -61,6 +68,11 @@ namespace Fomoxa.Relay.Transports
 
             return Begin(RelayRole.Client, true, cancellation, token => factory.Join(roomCode, token), StartClient);
         }
+
+        public Task<RelayRoom> JoinInvitation(string text, CancellationToken cancellation = default) =>
+            RelayInvitation.TryRead(text, out RelayInvitation? invitation)
+                ? JoinRoom(invitation.RoomId, cancellation)
+                : Task.FromException<RelayRoom>(new RelayException(new RelayError(RelayErrorCode.InvalidRequest, "the invitation is not valid")));
 
         public Task<RelayRoom> QuickJoin(string filter = "", RoomOptions? create = null, bool asPlayer = true, CancellationToken cancellation = default)
         {

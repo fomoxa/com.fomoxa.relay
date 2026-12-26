@@ -83,6 +83,8 @@ namespace Fomoxa.Relay
 
         public RelayRoom? OpenedRoom => factory?.Room;
 
+        public RelayRoom? CurrentRoom => rooms?.CurrentRoom;
+
         internal RelayRooms Rooms
         {
             get
@@ -101,7 +103,7 @@ namespace Fomoxa.Relay
             }
         }
 
-        private static bool RunsInBrowser => BrowserOverride ?? Application.platform == RuntimePlatform.WebGLPlayer;
+        internal static bool RunsInBrowser => BrowserOverride ?? Application.platform == RuntimePlatform.WebGLPlayer;
 
         public override ITransportFactory CreateFactory()
         {
@@ -181,6 +183,7 @@ namespace Fomoxa.Relay
         {
             runner?.Tick();
             rooms?.Tick();
+            FomoxaRelay.DeliverInvitation();
             UdpBlocked |= factory != null && factory.UdpBlocked;
         }
 

@@ -45,6 +45,44 @@ public async Task EnterRoom(string code)
 
 A code has six characters. Players may type it in lower case, with spaces or dashes, and may take `O` for `0` or `I` for `1`.
 
+## Invite a friend
+
+`InvitationTo` makes a text that a player can send to a friend. Anyone who has it can enter the room while it is open and has a free place.
+
+```csharp
+public void Share(RelayRoom room) => GUIUtility.systemCopyBuffer = FomoxaRelay.InvitationTo(room);
+```
+
+| Where the game runs | What the text is |
+|---|---|
+| The settings have an **Invite Page** | A link to that page with the invitation, such as `https://example.com/play?fomoxa_join=room_…` |
+| A browser, without an **Invite Page** | A link to the page that the game runs on, without its query |
+| Anywhere else | Only the invitation, `fomoxa_join=room_…` |
+
+`JoinInvitation` takes the whole text, also with words around it, and enters the room. A text without an invitation is refused with `InvalidRequest`.
+
+A game that is opened through a link in a browser, or started with the invitation as an argument, receives it in `InvitationReceived`. The event waits until somebody listens and a `FomoxaRelayTransport` is in the scene, so listen when your menu is ready:
+
+```csharp
+private void OnEnable() => FomoxaRelay.InvitationReceived += Accept;
+
+private void OnDisable() => FomoxaRelay.InvitationReceived -= Accept;
+
+private async void Accept(RelayInvitation invitation)
+{
+    try
+    {
+        await FomoxaRelay.JoinInvitation(invitation.Text);
+    }
+    catch (RelayException refused)
+    {
+        Debug.Log(refused.Error.Message);
+    }
+}
+```
+
+An invitation can also arrive while the player is in another room. Ask before you call `LeaveRoom`. When another program hands your game an invitation, pass its text to `ReceiveInvitation`, and it takes the same way.
+
 ## Change a room
 
 Only the host can do this. The call replaces the name, `Visible`, `Open`, the properties and the filtered keys all at once, so pass the ones you want to keep. `MaxPlayers` and `EmptyRoomMs` cannot change.
