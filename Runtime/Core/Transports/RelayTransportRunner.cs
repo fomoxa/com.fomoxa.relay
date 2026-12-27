@@ -7,6 +7,7 @@ namespace Fomoxa.Relay.Transports
     public sealed class RelayTransportRunner : IDisposable
     {
         private readonly EdgeClient edge;
+        private readonly RelayTransportFactory factory;
         private readonly Action<RelayRole> stop;
         private readonly Queue<Action> raised = new Queue<Action>();
         private bool disposed;
@@ -15,11 +16,7 @@ namespace Fomoxa.Relay.Transports
         {
             this.edge = edge ?? throw new ArgumentNullException(nameof(edge));
             this.stop = stop ?? throw new ArgumentNullException(nameof(stop));
-            if (factory == null)
-            {
-                throw new ArgumentNullException(nameof(factory));
-            }
-
+            this.factory = factory ?? throw new ArgumentNullException(nameof(factory));
             factory.OnRoomOpened += room => raised.Enqueue(() => OnRoomOpened?.Invoke(room));
             factory.OnRoomEntered += room => raised.Enqueue(() => OnRoomEntered?.Invoke(room));
             factory.OnError += error => raised.Enqueue(() => Raise(error));
@@ -36,6 +33,7 @@ namespace Fomoxa.Relay.Transports
         public void Tick()
         {
             edge.Tick();
+            factory.Tick();
             while (!disposed && raised.Count > 0)
             {
                 raised.Dequeue()();
@@ -46,6 +44,7 @@ namespace Fomoxa.Relay.Transports
         {
             disposed = true;
             edge.Dispose();
+            factory.Shutdown();
         }
 
         internal void Raise(RelayTransportError error)

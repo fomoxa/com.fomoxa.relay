@@ -147,7 +147,17 @@ namespace Fomoxa.Relay.Transports
             }
         }
 
-        public void CloseGracefully() => transport?.CloseGracefully();
+        public void CloseGracefully()
+        {
+            if (transport == null || overUdp)
+            {
+                transport?.CloseGracefully();
+                return;
+            }
+
+            doors.SeeOut(transport, clock());
+            transport = null;
+        }
 
         public void Dispose()
         {

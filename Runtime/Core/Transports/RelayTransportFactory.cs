@@ -88,6 +88,10 @@ namespace Fomoxa.Relay.Transports
             preparedEntry = null;
         }
 
+        internal void Tick() => doors.Tick(Now);
+
+        internal void Shutdown() => doors.Dispose();
+
         internal void Enter(string address, RelayRoom room)
         {
             enteredAddress = address;
