@@ -107,9 +107,18 @@ namespace Fomoxa.Relay.Transports
             return ConnectStatus.Pending;
         }
 
+        private static bool WaitsForTheOldPlace(RelayErrorCode code) => code switch
+        {
+            RelayErrorCode.RoomFull => true,
+            RelayErrorCode.RoomNotFound => true,
+            RelayErrorCode.QuotaExceeded => true,
+            RelayErrorCode.AppLocked => true,
+            _ => false,
+        };
+
         private ConnectStatus Refuse(RelayError error)
         {
-            if (left != null && (error.Code == RelayErrorCode.RoomFull || error.Code == RelayErrorCode.RoomNotFound))
+            if (left != null && WaitsForTheOldPlace(error.Code))
             {
                 TimeSpan next = factory.Now + EdgeRetry.Delay(failures++, factory.Settings.Jitter(), error.RetryAfter);
                 if (next < rejoinEnds)
