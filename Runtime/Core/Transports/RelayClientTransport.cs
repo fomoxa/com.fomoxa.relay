@@ -55,7 +55,11 @@ namespace Fomoxa.Relay.Transports
             return link.Error == null ? ReceiveOutcome.WouldBlock : End(link.Error);
         }
 
-        public void CloseGracefully() => link.CloseGracefully();
+        public void CloseGracefully()
+        {
+            link.CloseGracefully();
+            Dispose();
+        }
 
         public void Dispose()
         {

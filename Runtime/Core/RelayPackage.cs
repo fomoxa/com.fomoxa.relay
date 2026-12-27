@@ -4,9 +4,9 @@ namespace Fomoxa.Relay
 {
     public static class RelayPackage
     {
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
 
-        public const string CoreVersion = "0.12.1";
+        public const string CoreVersion = "0.12.2";
 
         internal static void CheckCore(string projectCore)
         {

@@ -1,6 +1,6 @@
 {
   "name": "com.fomoxa.relay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Fomoxa Relay",
   "description": "Rooms over the Fomoxa Relay cloud for games built on com.fomoxa.networking.",
   "unity": "6000.5",
@@ -27,8 +27,8 @@
     }
   ],
   "dependencies": {
-    "com.fomoxa.networking": "0.12.1",
-    "com.fomoxa.rpc": "0.1.18",
+    "com.fomoxa.networking": "0.12.2",
+    "com.fomoxa.rpc": "0.1.19",
     "com.unity.modules.jsonserialize": "1.0.0"
   }
 }

@@ -6,8 +6,8 @@ The package is a transport for [`com.fomoxa.networking`](https://github.com/fomo
 
 | | |
 |---|---|
-| Version | 0.1.0 |
-| Needs | `com.fomoxa.networking` 0.12.1 and `com.fomoxa.rpc` 0.1.18 |
+| Version | 0.1.1 |
+| Needs | `com.fomoxa.networking` 0.12.2 and `com.fomoxa.rpc` 0.1.19 |
 | Unity | 6000.5 or later |
 | Platforms | The same as `com.fomoxa.networking`, except that a WebGL build cannot host rooms, only join them |
 | License | Source-available, for use with the Fomoxa Relay cloud only |
@@ -19,9 +19,9 @@ The Fomoxa Relay cloud is not open to the public yet. The package compiles witho
 The relay depends on two packages that are not in Unity's own registry, and Unity cannot find them by itself. Add all three to the `dependencies` of `Packages/manifest.json`:
 
 ```json
-"com.fomoxa.networking": "https://github.com/fomoxa/com.fomoxa.networking.git#0.12.1",
-"com.fomoxa.rpc": "https://github.com/fomoxa/com.fomoxa.rpc.git#0.1.18",
-"com.fomoxa.relay": "https://github.com/fomoxa/com.fomoxa.relay.git"
+"com.fomoxa.networking": "https://github.com/fomoxa/com.fomoxa.networking.git#0.12.2",
+"com.fomoxa.rpc": "https://github.com/fomoxa/com.fomoxa.rpc.git#0.1.19",
+"com.fomoxa.relay": "https://github.com/fomoxa/com.fomoxa.relay.git#0.1.1"
 ```
 
 Git must be installed on your machine.
